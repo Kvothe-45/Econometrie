@@ -2,6 +2,8 @@
 Variable cible : https://data.worldhappiness.report/map
 Il manque la générosité et il faut choisir une année 
 
+Page des étapes de présentations du projet : https://foad.univ-rennes.fr/pluginfile.php/2829306/mod_resource/content/3/Proposition_FichierType.html
+
 Liste des jeux de données : 
 
 https://data.who.int/indicators/i/48D9B0C/C64284D
