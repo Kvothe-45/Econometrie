@@ -15,7 +15,29 @@ getwd()
 setwd(dirname(rstudioapi::getActiveDocumentContext()$path)) ## configure le chemin du dossier automatiquement
 
 library(FactoMineR)
+
+
 ```
+
+premier code a supprimer -> sert a voir ou on va
+
+```{r setup, include=FALSE}
+
+table <- read.csv2("bonheur_table.csv")
+
+head(table)
+attach(table)
+
+```
+```{r setup, include=FALSE}
+
+reg <- lm(Ladder_Score ~ GDP_Per_Capita_PPP + Healthy_Life_Exp + Unemployment_Rate +Inflation_Rate + Civil_Liberties + HDI)
+
+summary(reg)
+
+
+```
+
 
 DACHEZ - Sidney
 
