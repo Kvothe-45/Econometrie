@@ -1,0 +1,143 @@
+
+test graphique et code projet eco
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(cache = TRUE) #Activer le cache des chunks pour accélérer les recompilations
+options("install.lock"=FALSE) #Désactiver le verrouillage d’installation des packages
+getwd()
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path)) ## configure le chemin du dossier automatiquement
+
+
+library(FactoMineR)  # ACP
+library(ggplot2)     # graphiques
+library(gridExtra)   # plusieurs graphiques dans une même fenêtre
+library(corrplot)    # matrice de corrélation
+library(knitr)       # tableaux
+
+# Importation des données (le fichier doit être dans le même dossier que ce document)
+bonheur <- read.csv("bonheur_2021.csv")
+
+
+```
+
+
+
+```{r, include=FALSE, echo=FALSE}
+
+#Taux de corrélation entre les deux variables est de 95% : 
+cor(bonheur$Civil_Liberties,bonheur$Political_Rights, use = "complete.obs")
+liberties <- cbind(bonheur$Civil_Liberties,bonheur$Political_Rights)
+
+# Calcule l'ACP en ne gardant que la 1re dimension
+liberties_pca <- PCA(liberties, ncp = 1)
+liberties_pca$eig
+
+data <- bonheur
+# Extraie la 1re composante sous forme de vecteur numérique et le rajoute dans la table en tant variable liberte
+data$liberte <- liberties_pca$ind$coord[, 1]
+
+#Suppression des anciennes variables
+data$Political_Rights <- NULL
+data$Civil_Liberties <- NULL
+names(data)
+
+#nombre et proportion de valeurs manquante pour la variable taxe. 
+sum(is.na(data$Tax_Revenue_PIB))
+sum(is.na(data$Tax_Revenue_PIB))/length(data$bonheur)
+
+data$Tax_Revenue_PIB <- NULL
+names(data)
+
+#on enlève également la variable Suicide_taux_100k car elle apparait plus comme une conséquence plutôt qu'une cause 
+data$Suicide_taux_100k <- NULL
+names(data)
+
+#On regarde si notre jeux de donnée contient encore des valeurs manquantes
+anyNA(data)
+sum(is.na(data))
+sum(!complete.cases(data))
+
+#Il en contient 10 donc nous supprimons les lignes (pays) concernés
+data <- na.omit(data)
+anyNA(data)
+
+```
+
+```{r}
+
+ggplot(data, aes(x = PIB_hab, y = bonheur)) +
+    geom_point(color = "blue") +
+    geom_smooth(method = "lm", color = "red") +
+    geom_smooth(method = "loess", color = "green", linetype = "dashed") +
+    labs(title = "Bonheur vs PIB/hab", x = "PIB_hab", y = "Bonheur") 
+
+  
+  
+  
+ggplot(data, aes(x = log(PIB_hab), y = bonheur)) +
+    geom_point(color = "blue") +
+    geom_smooth(method = "lm", color = "red") +
+    geom_smooth(method = "loess", color = "green", linetype = "dashed") +
+    labs(title = "Bonheur vs PIB/hab", x = "PIB_hab", y = "Bonheur") 
+
+
+```
+
+
+
+
+```{r}
+
+# Fonction de nuage de points (inspirée de graph_TD dans le TD5)
+creer_scatter <- function(var_name, titre, label_x) {
+  ggplot(data, aes(x = .data[[var_name]], y = bonheur)) +
+    geom_point(alpha = 0.65, color = "#2b5c8f", size = 1.8) +
+    geom_smooth(method = "lm", se = FALSE, color = "#d9534f", linewidth = 0.9) +
+    geom_smooth(method = "loess", se = FALSE, color = "#f0ad4e", linetype = "dashed", linewidth = 0.8) +
+    labs(title = titre, x = label_x, y = "Bonheur") +
+    theme_minimal(base_size = 9)
+}
+
+s1 <- creer_scatter("PIB_hab", "A. Bonheur vs PIB/hab", "PIB/hab ($ PPA)")
+s2 <- creer_scatter("esperance_vie", "B. Bonheur vs Espérance de vie", "Années")
+s3 <- creer_scatter("Controle_Corruption", "C. Bonheur vs Corruption", "Score (0-100)")
+s4 <- creer_scatter("liberte", "D. Bonheur vs Liberté (ACP)", "Indice Dim. 1")
+s5 <- creer_scatter("taux_chomage", "E. Bonheur vs Chômage", "Taux (%)")
+s6 <- creer_scatter("taux_inflation", "F. Bonheur vs Inflation", "Taux (%)")
+s7 <- creer_scatter("Taux_migration_annuel_net", "G. Bonheur vs Migration", "Pour 1 000 hab.")
+
+grid.arrange(s1, s2, s3, s4, s5, s6, s7, ncol = 3)
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
