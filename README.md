@@ -16,6 +16,7 @@ Pour la version HTML : AUCUN
 Pour la version R (original) : 
 
 -R
+
 -RStudio
 
 Assurez-vous que les bibliothèques suivantes sont installées avant de compiler le document :
