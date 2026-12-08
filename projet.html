@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="DACHEZ - Sidney, GERARD - Clement">
+<meta name="dcterms.date" content="2026-12-08">
+
+<title>A la recherche du bonheur</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="projet_files/libs/clipboard/clipboard.min.js"></script>
+<script src="projet_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="projet_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="projet_files/libs/quarto-html/popper.min.js"></script>
+<script src="projet_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="projet_files/libs/quarto-html/anchor.min.js"></script>
+<link href="projet_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="projet_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="projet_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="projet_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="projet_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">A la recherche du bonheur</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>DACHEZ - Sidney, GERARD - Clement </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 8, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="https://eco.univ-rennes.fr/master-mathematiques-appliquees-statistique"><strong>Master 1 MAS - Université de Rennes</strong></a></p>
+<p><span style="color:red;">Pensez à numéroter vos tables et graphiques, cela vous permet de faire des rappels dans votre texte. Attention également au titre et à la bonne définition des axes. Chaque graphique est commenté, il est parfois préférable de les regrouper au sein d’une même fenêtre pour que le rapport soit plus agréable à lire. N’hésitez pas à faire des sélections de graphiques intéressants plutôt que de les présenter d’une manière mécanique. Il ne faut pas utiliser le code de vos variables dans vos commentaires mais revenir sur leur signification.</span></p>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<blockquote class="blockquote">
+<p>« Le secret du bonheur ne consiste pas à rechercher toujours plus, mais à développer la capacité d’apprécier avec moins. » — Dan Millman</p>
+</blockquote>
+<p>Si cette réflexion vise d’abord l’épanouissement personnel, elle éclaire directement les impasses de nos modèles économiques. De la même façon qu’un individu ne trouve pas uniquement le bonheur dans l’accumulation de richesse, évaluer le niveau de développement d’un pays seulement à travers son produit intérieur brut (PIB) montre vite ses limites. Si la richesse matérielle produite par habitant reste un repère économique central, elle ne renseigne ni sur l’état de santé de la population, ni sur la sécurité de l’emploi, ni sur la qualité des institutions.</p>
+<p>Depuis les travaux de Richard Easterlin en 1974 (cités par Di Tella et al., 2003 ; Senik, 2014), un courant entier de la littérature cherche à compléter cette approche en s’intéressant directement au bien-être déclaré par les habitants. Comme le synthétise Claudia Senik (2014) dans <em>L’Économie du bonheur</em>, ces données subjectives issues d’enquêtes standardisées ne relèvent pas seulement de la psychologie : elles obéissent à des régularités empiriques mesurables, à commencer par une relation positive mais concave entre niveau de revenu et satisfaction de vie d’un pays à l’autre. Dans ce travail, nous nous demandons dans quelle mesure les écarts de satisfaction de vie entre pays en 2021 s’expliquent par des facteurs macroéconomiques, sanitaires, démographiques et institutionnels.</p>
+<p>L’intérêt de ce sujet tient d’abord au contexte particulier de l’année 2021, marquée par les suites économiques et sociales de la pandémie de Covid-19, avec des situations très contrastées selon les pays en matière d’emploi, d’inflation ou de protection sociale. Sur le plan économique, comprendre ce qui pèse réellement sur la satisfaction moyenne d’une population aide à arbitrer entre plusieurs priorités publiques : faut-il privilégier la croissance du revenu par habitant, la lutte contre le chômage et la hausse des prix, l’investissement dans la santé ou encore la qualité des institutions ?</p>
+<p>Pour construire nos hypothèses, nous nous appuyons sur deux références principales qui guident nos choix tout au long de l’étude. D’une part, le chapitre 2 du <em>World Happiness Report</em> (Helliwell et al., 2026) montre que plus des trois quarts des différences internationales d’évaluation de vie s’expliquent par six grands facteurs : le logarithme du PIB par habitant, le soutien social, l’espérance de vie en bonne santé, la liberté de faire ses choix de vie, la générosité et la perception de la corruption. Toutefois, quatre de ces indicateurs provenant du même sondage que la mesure du bonheur, les auteurs soulignent le risque de biais lié à une source déclarative commune. Notre démarche consiste donc à mobiliser des indicateurs institutionnels objectifs externes (contrôle de la corruption, libertés civiles et droits politiques) et à compléter ce cadre par des variables macroéconomiques et démographiques. D’autre part, l’article de Di Tella, MacCulloch et Oswald (2003) établit qu’à revenu constant, la conjoncture pèse directement sur le bien-être national : une hausse du chômage (y compris via la crainte de perdre son emploi) ou de l’inflation dégrade la satisfaction déclarée, tandis qu’un système de protection sociale généreux tend à atténuer le coût de ces chocs. Les auteurs valident également la fiabilité des scores de bonheur en montrant qu’ils sont négativement liés aux taux nationaux de suicide.</p>
+<p>À partir de ces travaux, nous formulons les hypothèses suivantes : le revenu par habitant, l’espérance de vie en bonne santé, le contrôle de la corruption, les libertés civiles et politiques, les recettes fiscales (retenues au départ comme mesure de la capacité redistributive de l’État) et le solde migratoire net devraient exercer un effet positif sur le bonheur moyen d’un pays. À l’inverse, le taux de chômage et le taux d’inflation devraient avoir un impact négatif.</p>
+<p>L’objectif de ce projet est donc de constituer une base de données internationale cohérente sur 2021 en croisant plusieurs sources officielles, puis d’estimer le poids respectif de ces déterminants à l’aide d’un modèle de régression linéaire. En plus de cette estimation principale, nous vérifierons la robustesse de nos résultats face aux problèmes classiques rencontrés sur ce type de données par pays, comme la colinéarité entre variables, les valeurs extrêmes, l’hétéroscédasticité ou la forme non linéaire du revenu. Nous compléterons enfin le travail par deux autres analyses : une comparaison avec l’indice de développement humain (IDH) et l’étude du lien entre bonheur déclaré et mortalité par suicide.</p>
+<p>Ce rapport s’organise en quatre parties. La section 2 présente le cadre méthodologique, l’équation économétrique et la méthode des moindres carrés ordinaires. La section 3 décrit le cadre des données, le prétraitement réalisé ainsi que les analyses descriptives univariées et bivariées. La section 4 détaille et discute les résultats de la modélisation, les tests de robustesse et les analyses complémentaires. Enfin, la section 5 synthétise les principaux enseignements de l’étude et en présente les limites.</p>
+</section>
+<section id="cadre-méthodologique" class="level1">
+<h1>Cadre méthodologique</h1>
+<section id="le-modèle-de-régression-linéaire-et-lestimation-par-les-mco" class="level2">
+<h2 class="anchored" data-anchor-id="le-modèle-de-régression-linéaire-et-lestimation-par-les-mco">Le modèle de régression linéaire et l’estimation par les MCO</h2>
+<p>Afin d’expliquer le bonheur à travers différentes variables, nous avons mis en place un modèle de régression linéaire multiple. Autrement dit, nous construisons une équation qui exprime le score de bonheur en fonction d’une constante <span class="math inline">\(\beta_0\)</span>, additionnée à des coefficients <span class="math inline">\(\beta_1, \beta_2, \dots, \beta_p\)</span> chacun associés à une variable explicative différente <span class="math inline">\(X_{1i}, X_{2i}, \dots, X_{pi}\)</span> (par exemple la richesse du pays ou l’espérance de vie en bonne santé). Notre modèle contient tout de même un terme d’erreur aléatoire <span class="math inline">\(\varepsilon_i\)</span>, qui correspond à la part du bonheur que nos variables n’arrivent pas à expliquer :</p>
+<p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \cdots + \beta_p X_{pi} + \varepsilon_i\]</span></p>
+<p>où <span class="math inline">\(Y_i\)</span> est le score national moyen de bonheur du pays <span class="math inline">\(i\)</span>.</p>
+<p>Le choix de la régression linéaire s’explique par la nature de notre variable à expliquer. Alors que Di Tella, MacCulloch et Oswald (2003) recourent à un modèle <em>Probit</em> ordonné pour traiter des réponses individuelles réparties en quelques catégories ordonnées, nous travaillons ici sur une moyenne nationale continue comprise entre 0 et 10. L’estimation par les moindres carrés ordinaires (MCO) est donc directement adaptée et rejoint la méthode employée dans le <em>World Happiness Report</em> (Helliwell et al., 2026). Elle consiste à minimiser la somme des carrés des résidus, c’est-à-dire la somme des écarts au carré entre les valeurs observées <span class="math inline">\(Y_i\)</span> et les valeurs prédites par notre modèle <span class="math inline">\(\hat{Y}_i\)</span>.</p>
+<p>Cette méthode repose sur plusieurs hypothèses :</p>
+<ol type="1">
+<li>Linéarité : le bonheur s’écrit bien comme une combinaison linéaire des variables explicatives (éventuellement transformées), augmentée d’une erreur.</li>
+<li>Absence de colinéarité parfaite : aucune variable explicative ne peut s’écrire exactement comme une combinaison linéaire des autres.</li>
+<li>Erreurs centrées : les erreurs sont en moyenne nulles, <span class="math inline">\(E(\varepsilon \mid X) = 0\)</span>.</li>
+<li>Erreurs non corrélées et de variance constante : <span class="math inline">\(V(\varepsilon \mid X) = \sigma^2 I_n\)</span>. Autrement dit, la covariance entre les erreurs de deux pays différents est nulle et la variance des erreurs est la même pour tous les pays (homoscédasticité).</li>
+<li>Normalité des erreurs : <span class="math inline">\(\varepsilon \mid X \sim \mathcal{N}(0, \sigma^2 I_n)\)</span>. Cette hypothèse n’est pas nécessaire pour calculer les coefficients, mais elle l’est pour que les tests statistiques et les intervalles de confiance soient exacts à taille d’échantillon finie.</li>
+</ol>
+<p>Lorsque les hypothèses 1 à 4 sont respectées, l’estimateur des MCO est sans biais, c’est-à-dire que <span class="math inline">\(E(\hat\beta) = \beta\)</span> (en moyenne, nous retrouvons les vrais coefficients), et il est de variance minimale parmi les estimateurs linéaires sans biais (théorème de Gauss-Markov).</p>
+<p>Après nettoyage de la base de données (détaillé en section 3.2), notre modèle initial retient sept facteurs explicatifs et s’écrit :</p>
+<p><span class="math display">\[\text{Bonheur}_i = \beta_0 + \beta_1 \text{PIB}_i + \beta_2 \text{EspVie}_i + \beta_3 \text{Chômage}_i + \beta_4 \text{Inflation}_i + \beta_5 \text{Corruption}_i + \beta_6 \text{Libertés}_i + \sum_{k=2}^{4} \gamma_k \mathbb{1}_{\{\text{Mig}_i = Q_k\}} + \varepsilon_i\]</span></p>
+<p>où <span class="math inline">\(\text{Libertés}_i\)</span> désigne l’indice synthétique issu de l’ACP sur les libertés civiles et les droits politiques, et <span class="math inline">\(\mathbb{1}_{\{\text{Mig}_i = Q_k\}}\)</span> sont des variables indicatrices représentant les quartiles du solde migratoire net (le premier quartile <span class="math inline">\(Q_1\)</span> servant de référence). Trois variables présentes dans la base initiale ne figurent pas dans cette équation principale : les recettes fiscales, écartées en raison d’un trop grand nombre de données manquantes ; l’indice de développement humain (IDH), réservé aux analyses complémentaires pour éviter une redondance mécanique avec le PIB par habitant et l’espérance de vie ; et le taux de suicide, qui pose un problème de causalité inverse et sera également étudié à part. Enfin, la pertinence d’une transformation logarithmique du PIB par habitant (<span class="math inline">\(\ln(\text{PIB}_i)\)</span>) sera évaluée à partir de l’analyse descriptive bivariée.</p>
+</section>
+<section id="stratégie-de-sélection-et-de-validation-du-modèle" class="level2">
+<h2 class="anchored" data-anchor-id="stratégie-de-sélection-et-de-validation-du-modèle">Stratégie de sélection et de validation du modèle</h2>
+<p>Une fois le modèle estimé, nous réalisons plusieurs tests pour évaluer sa qualité, sélectionner les variables les plus pertinentes et vérifier la validité des hypothèses des MCO.</p>
+<p><strong>Les tests de significativité et la qualité d’ajustement.</strong> Pour chaque variable explicative, nous utilisons le test de Student (<span class="math inline">\(t\)</span>) afin de vérifier si son coefficient est statistiquement différent de zéro (effet propre significatif sur le bonheur). La significativité d’ensemble du modèle est contrôlée par le test global de Fisher (<span class="math inline">\(F\)</span>). Parallèlement, la première mesure utilisée pour comparer la performance des modèles est le coefficient de détermination <span class="math inline">\(R^2\)</span> ajusté : inférieur ou égal à 1, il indique la part de la variation du bonheur expliquée par le modèle tout en tenant compte du nombre de variables, ce qui évite de favoriser artificiellement un modèle trop chargé.</p>
+<p><strong>Le test de modèles emboîtés (test de Fisher).</strong> Nous l’utilisons pour déterminer si le modèle complet contient trop de variables explicatives. Le principe consiste à comparer le modèle complet à un modèle réduit (dont toutes les variables sont contenues dans le modèle complet). L’hypothèse nulle est que les variables retirées n’ont conjointement aucun effet sur le bonheur : si elle n’est pas rejetée, le modèle plus petit est préférable.</p>
+<p><strong>La sélection des variables.</strong> Nous utilisons un algorithme pas à pas mixant les méthodes <em>backward</em> et <em>forward</em>, en comparant les modèles à l’aide du critère BIC (complété par l’AIC). Ce critère récompense les modèles qui expliquent bien la variation du bonheur, tout en pénalisant ceux qui comportent trop de variables afin d’éviter le surapprentissage : plus le BIC est petit, meilleur est le modèle.</p>
+<ul>
+<li>La méthode <em>backward</em> (descendante) part du modèle complet, calcule le BIC de chaque modèle obtenu en retirant une variable, retient celui dont le BIC est le plus faible, puis recommence jusqu’à ce qu’aucun retrait n’améliore le BIC.</li>
+<li>La méthode <em>forward</em> (ascendante) fait l’inverse : on part d’un modèle ne contenant que la constante et on ajoute pas à pas la variable qui améliore le plus le BIC, jusqu’à ce qu’aucun ajout ne l’améliore.</li>
+<li>La méthode mixte (<em>both</em>) alterne les deux : à chaque étape, elle peut ajouter une variable ou en retirer une.</li>
+</ul>
+<p><strong>Les valeurs extrêmes.</strong> Afin de repérer des pays atypiques susceptibles de peser fortement sur les résultats, nous utilisons la distance de Cook, qui mesure l’influence de chaque observation sur les coefficients estimés (de combien ils changeraient si ce pays était retiré). Nous repérons graphiquement les pays dépassant le seuil usuel de <span class="math inline">\(4/n\)</span> (où <span class="math inline">\(n\)</span> est le nombre de pays), puis nous vérifions la sensibilité de nos estimations en comparant les résultats avec et sans ces observations influentes.</p>
+<p>Enfin, trois points de vigilance portant sur les résidus et les variables explicatives peuvent nous amener à ajuster la méthode d’estimation :</p>
+<ul>
+<li><p>La normalité des résidus : nous vérifions si les résidus suivent une loi normale grâce au test de Shapiro-Wilk (l’hypothèse nulle est la normalité des résidus).</p></li>
+<li><p>L’homoscédasticité : si les erreurs n’ont pas toutes la même variance, le modèle présente de l’hétéroscédasticité, ce qui fausse les écarts-types habituels. Pour la détecter, nous effectuons le test de Breusch-Pagan et le test de White (l’hypothèse nulle est l’homoscédasticité). En cas d’hétéroscédasticité, deux solutions existent : la méthode des moindres carrés généralisés (MCG), qui pondère les observations et modifie les coefficients (mais suppose de connaître la forme de la variance), ou la correction de White, qui conserve les coefficients des MCO et corrige uniquement les écarts-types pour fiabiliser les tests de significativité.</p></li>
+<li><p>La colinéarité : nos variables explicatives ne doivent pas être trop corrélées entre elles, sinon leurs effets se mélangent et les coefficients deviennent instables.</p></li>
+</ul>
+<p>Notons enfin que nos données portent sur différents pays observés à une même date (année 2021) : il n’y a donc pas d’ordre temporel entre les observations et nous ne testons pas l’autocorrélation des erreurs (test de Durbin-Watson), qui n’a de sens que pour des séries temporelles.</p>
+</section>
+</section>
+<section id="analyse-des-données" class="level1">
+<h1>Analyse des données</h1>
+<section id="cadre-des-données" class="level2">
+<h2 class="anchored" data-anchor-id="cadre-des-données">Cadre des données</h2>
+<p>L’étude porte sur des données recueillies pour la seule année 2021 et couvre l’ensemble des grandes régions du monde. L’individu statistique retenu est le pays. L’échantillon de départ compte 149 pays, ce qui correspond exactement au périmètre géographique couvert par le <em>World Happiness Report 2021</em>. Chaque ligne de la base rassemble donc les indicateurs économiques, sanitaires, démographiques et institutionnels d’un même pays pour cette année, issus de plusieurs organismes internationaux.</p>
+<p>La variable que nous cherchons à expliquer est le score national moyen de bonheur, issu du <em>Gallup World Poll</em> et publié dans le <em>World Happiness Report</em>. Chaque année, l’institut Gallup interroge un échantillon d’environ 1 000 personnes par pays, puis applique une pondération afin de construire une moyenne nationale représentative de la population résidente. Si le rapport suit trois dimensions du bien-être subjectif (les évaluations de vie, les émotions positives et les émotions négatives), le classement mondial repose uniquement sur les évaluations de vie mesurées par l’échelle de Cantril : les personnes interrogées doivent situer leur vie actuelle sur une échelle allant de 0 (la pire vie possible) à 10 (la meilleure vie possible). Ce choix suit la pratique du <em>World Happiness Report</em>, qui privilégie cette évaluation globale aux émotions ressenties la veille, jugées plus instables d’un jour à l’autre. Précisons également que ce classement ne correspond pas à un indice composite calculé à partir de variables économiques, mais reflète directement les réponses des individus ; les six facteurs du rapport (logarithme du PIB par habitant, soutien social, espérance de vie en bonne santé, liberté de choix, générosité et perception de la corruption) n’interviennent qu’a posteriori dans une régression explicative.</p>
+<p>Pour expliquer les écarts entre pays à partir d’indicateurs objectifs et macroéconomiques, nous avons initialement collecté neuf séries couvrant quatre dimensions, toutes exprimées en grandeurs rapportées à la taille du pays afin d’autoriser les comparaisons internationales :</p>
+<ol type="1">
+<li>Macroéconomie : la richesse matérielle est mesurée par le PIB par habitant en parité de pouvoir d’achat (PPA) et en dollars internationaux constants de 2021, afin de neutraliser les écarts de niveau des prix entre pays.</li>
+<li>Conjoncture et action publique : le taux de chômage (en pourcentage de la population active), le taux d’inflation annuel des prix à la consommation (en pourcentage) et les recettes fiscales rapportées au PIB (en pourcentage du PIB). Cette dernière variable fera l’objet d’un arbitrage lors du nettoyage des données en raison d’un nombre élevé de valeurs manquantes.</li>
+<li>Santé et démographie : l’espérance de vie en bonne santé à la naissance (en années), qui mesure le nombre moyen d’années vécues sans incapacité majeure, et le taux annuel de migration nette (pour 1 000 habitants), qui reflète l’attractivité migratoire d’un territoire.</li>
+<li>Institutions et gouvernance : le score de contrôle de la corruption de la Banque mondiale, gradué de 0 (corruption très élevée) à 100 (intégrité maximale), ainsi que les deux indicateurs de <em>Freedom House</em> mesurant respectivement les libertés civiles (sur 60) et les droits politiques (sur 40, avec des valeurs pouvant descendre jusqu’à -2 dans les régimes les plus répressifs).</li>
+</ol>
+<p>Deux variables supplémentaires figurent dans la table de départ en vue des analyses complémentaires présentées en fin de rapport : l’indice de développement humain (compris entre 0 et 1), qui agrège revenu, santé et éducation, et le taux brut de mortalité par suicide (en nombre de décès pour 100 000 habitants). Le Tableau 1 récapitule l’ensemble de ces séries, leurs définitions, leurs unités et leurs organismes producteurs.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 23%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Code de la série</th>
+<th style="text-align: left;">Définition</th>
+<th style="text-align: center;">Unité</th>
+<th style="text-align: right;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cantril Ladder</td>
+<td style="text-align: left;">Score national moyen d’évaluation de la vie (variable à expliquer)</td>
+<td style="text-align: center;">Note de 0 à 10</td>
+<td style="text-align: right;">World Happiness Report (<em>Gallup World Poll</em>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NY.GDP.PCAP.PP.KD</td>
+<td style="text-align: left;">PIB par habitant en parité de pouvoir d’achat (prix constants 2021)</td>
+<td style="text-align: center;">Dollars int. 2021</td>
+<td style="text-align: right;">Banque mondiale (WDI)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">WHOSIS_000002</td>
+<td style="text-align: left;">Espérance de vie en bonne santé à la naissance</td>
+<td style="text-align: center;">Années</td>
+<td style="text-align: right;">OMS (<em>Global Health Observatory</em>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SL.UEM.TOTL.ZS</td>
+<td style="text-align: left;">Taux de chômage total (estimation modélisée OIT)</td>
+<td style="text-align: center;">% de la pop. active</td>
+<td style="text-align: right;">Banque mondiale (WDI) / OIT</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FP.CPI.TOTL.ZG</td>
+<td style="text-align: left;">Variation annuelle des prix à la consommation (inflation)</td>
+<td style="text-align: center;">% annuel</td>
+<td style="text-align: right;">Banque mondiale (WDI) / FMI</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GC.TAX.TOTL.GD.ZS</td>
+<td style="text-align: left;">Recettes fiscales de l’administration centrale</td>
+<td style="text-align: center;">% du PIB</td>
+<td style="text-align: right;">Banque mondiale (WDI) / FMI</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">GOV_WGI_CC_SC</td>
+<td style="text-align: left;">Contrôle de la corruption (0 = très corrompu, 100 = intègre)</td>
+<td style="text-align: center;">Score de 0 à 100</td>
+<td style="text-align: right;">Banque mondiale (WGI)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FH_FIW (CL)</td>
+<td style="text-align: left;">Score de libertés civiles (expression, association, État de droit)</td>
+<td style="text-align: center;">Score de 0 à 60</td>
+<td style="text-align: right;">Freedom House (via Data360)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FH_FIW (PR)</td>
+<td style="text-align: left;">Score de droits politiques (processus électoral, pluralisme)</td>
+<td style="text-align: center;">Score de -2 à 40</td>
+<td style="text-align: right;">Freedom House (via Data360)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Net migration rate</td>
+<td style="text-align: left;">Solde migratoire annuel rapporté à la population moyenne</td>
+<td style="text-align: center;">Pour 1 000 habitants</td>
+<td style="text-align: right;">Nations Unies (via <em>Our World in Data</em>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HDI</td>
+<td style="text-align: left;">Indice de développement humain (analyse complémentaire)</td>
+<td style="text-align: center;">Indice de 0 à 1</td>
+<td style="text-align: right;">PNUD (via <em>Our World in Data</em>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SDGSUICIDE</td>
+<td style="text-align: left;">Taux brut de mortalité par suicide (analyse complémentaire)</td>
+<td style="text-align: center;">Décès pour 100 000 hab.</td>
+<td style="text-align: right;">OMS (<em>Global Health Observatory</em>)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tableau 1 : Présentation des variables, unités et sources de la base de données (année 2021).</em></p>
+</section>
+<section id="prétraitement-et-nettoyage-des-données" class="level2">
+<h2 class="anchored" data-anchor-id="prétraitement-et-nettoyage-des-données">Prétraitement et nettoyage des données</h2>
+<p>Avant d’effectuer de quelconques analyses, nous avons dû effectuer du prétraitement sur nos données, à cause de valeurs manquantes et de deux variables fortement corrélées.</p>
+<p><strong>Variable des recettes fiscales.</strong> Nous avons supprimé la variable « taxe » car elle contenait trop de valeurs manquantes (26.8% des pays). Nous avons préféré ne pas utiliser d’autres méthodes pour la conserver car cela aurait trop impacté notre modèle :</p>
+<ul>
+<li>en supprimant les pays avec des données manquantes, nous aurions réduit trop fortement notre jeu de données, perdant près d’un quart de celui ci.</li>
+<li>remplacer les valeurs manquantes par la moyenne (ou par une autre méthode de simulation) aurait faussé notre modèle.</li>
+</ul>
+<p><strong>Variable de suicide.</strong> Nous avons également retiré la variable du taux de suicide pour 100 000 habitants, car elle est plus une conséquence qu’une cause du bonheur : les personnes se suicident parce qu’elles ne sont pas heureuses, et non l’inverse. L’inclure dans le modèle reviendrait à expliquer le bonheur par lui-même.</p>
+<p><strong>Variables de libertés.</strong> Les libertés civiles et les droits politiques sont très fortement corrélés (corrélation de 95%). Nous avons donc réalisé une analyse en composantes principales (ACP) sur ces deux variables, et nous avons gardé uniquement la première composante, qui résume 97.69 % de leur information. Nous l’appelons « liberte ». Même si cela rend l’interprétation de cette nouvelle variable plus compliquée, cela permet de réduire le nombre de dimensions de notre modèle et d’éviter un problème de colinéarité.</p>
+<p>Notre jeux de donnée contenait encore 10 pays avec des données manquantes, nous avons donc décidé de les supprimer de notre dataset pour pouvoir effectuer des analyses facilement par la suite.</p>
+<p>Enfin, nous avons remplacer la variable Taux_migration_annuel_net par classe_migration qui regroupe les valeurs du taux de migration annuel en quartiles Q1(0-0.25), Q2(0.25-0.5), Q3(0.5-0.75) et Q4(0.75-1). Cela permet de regrouper plus facilement les pays en fonction de leurs taux migratoire.</p>
+</section>
+<section id="analyse-descriptive-univariée-des-données" class="level2">
+<h2 class="anchored" data-anchor-id="analyse-descriptive-univariée-des-données">Analyse descriptive univariée des données</h2>
+<p>Nous décrivons ici les données telles qu’elles seront utilisées dans la modélisation, après nettoyage, avec 139 pays, 8 variables explicatives (PIB_hab, esperance_vie, taux_chomage, taux_inflation, Controle_Corruption, IDH, classe_migration et liberte), 1 variable cible (bonheur) et une colonne contenant le nom des pays.</p>
+<p>Toutes les variables sont quantitative continue (numériques), à l’exception des noms des pays qui est une variable qualitative nominale et la classe_migration qui est qualitative oridnale (facteur).</p>
+<p>Notre jeux de données contient : Des indicateurs à dispersion modérée : Le score de bonheur s’étend de 2,52 à 7,84 (médiane : 5,58 ; moyenne : 5,57), suggérant une distribution relativement symétrique. L’IDH (médiane : 0,76 ; moyenne : 0,74) et l’esperance_vie (médiane : 63,58 ; moyenne : 62,64) présentent également des écarts limités entre moyenne et médiane.</p>
+<p>Des variables fortement asymétriques à droite : Le PIB_hab (médiane : 17 846 ; moyenne : 26 392 ; maximum : 136 772), le taux_chomage (médiane : 5,65 % ; moyenne : 7,55 % ; maximum : 34,01 %) et surtout le taux_inflation (médiane : 3,84 % ; moyenne : 7,09 % ; maximum : 154,76 %) subissent l’influence de valeurs extrêmes élevées.</p>
+<p>Nous avons croisé le score de bonheur, le produit intérieur brut (PIB) par habitant et le taux de chômage selon les quatre quartiles du taux de migration annuel net, afin d’observer comment ces indicateurs évoluent d’un profil migratoire à l’autre :</p>
+<p>Bonheur et classes migratoires : Le score de bonheur médian est très proche entre les trois premiers quartiles (5,28 en Q1, 5,14 en Q2 et 5,33 en Q3), mais il augmente nettement dans le dernier quartile des pays à forte immigration nette (médiane de 6,49 et moyenne de 6,41).</p>
+<p>PIB par habitant et classes migratoires : On retrouve le même décrochage pour la richesse : le PIB par habitant médian atteint 50 652 dans le quatrième quartile, contre seulement 8 623 à 16 713 dans les trois premiers. La relation entre richesse et migration n’est toutefois pas linéaire : le PIB médian est plus faible dans le deuxième quartile (8 623) que dans le premier (13 507), où la moyenne (19 280) est tirée vers le haut par un pays atypique (133 990).</p>
+<p>Taux de chômage et classes migratoires : Le taux de chômage varie peu selon les classes migratoires, avec des médianes proches (entre 5,18 % en Q3 et 6,62 % en Q1). On note simplement une dispersion plus forte dans le premier quartile (troisième quartile à 13,69 %) et une valeur extrême dans le quatrième (34,01 %).</p>
+<p>Ces trois croisements montrent que les pays du quatrième quartile migratoire se distinguent nettement par un niveau de richesse et un score de bonheur beaucoup plus élevés, tandis que le chômage ne permet pas de différencier les groupes. Pour la suite de notre modélisation, ces écarts justifient de tester des effets non linéaires (comme le logarithme du PIB par habitant) et de surveiller l’influence des pays atypiques.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="projet_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Afin de disposer d’une vue générale de nos données, nous avons représenté la distribution de toutes nos variables quantitatives. L’observation de ces histogrammes permet de distinguer trois profils de répartition parmi les pays de notre échantillon :</p>
+<p>-Une distribution proche de la symétrie : Le score de bonheur (variable à expliquer) présente une répartition relativement centrée autour de valeurs intermédiaires (entre 4,5 et 6,5), sans déséquilibre marqué.</p>
+<p>-Des distributions concentrées vers les valeurs élevées : L’indice de développement humain (IDH) et l’espérance de vie montrent une majorité de pays regroupés dans la partie haute de l’échelle (IDH supérieur à 0,7 et espérance de vie supérieure à 60 ans), tandis que l’indice synthétique de libertés s’étale de façon assez homogène sur l’ensemble de son intervalle, avec un léger pic sur les valeurs les plus élevées.</p>
+<p>-De fortes asymétries à droite : Le produit intérieur brut par habitant, le taux de chômage, le taux d’inflation et, dans une moindre mesure, le contrôle de la corruption se caractérisent par une forte concentration de pays dans les valeurs faibles et un étalement vers la droite dû à quelques valeurs extrêmes très élevées (notamment autour de 150 % pour l’inflation).</p>
+<p>Ces graphiques confirment l’intérêt d’envisager une transformation logarithmique sur les variables les plus asymétriques (comme le revenu par habitant) et de rester attentifs à l’influence des pays atypiques lors de l’estimation de notre modèle linéaire.</p>
+</section>
+<section id="analyse-descriptive-bivariée-des-données" class="level2">
+<h2 class="anchored" data-anchor-id="analyse-descriptive-bivariée-des-données">Analyse descriptive bivariée des données</h2>
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="projet_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Ce premier graphique est représent bien nos attentes précédentes, l’impact du PIB sur le bonheur semble ralentir plus le PIB augmente. Nous pouvons constater que la droite de régression ici en rouge, bien que positive, ne peut pas représenter les relations entre les deux variables. Nous avons donc décider de représenter le même graphique en prenant le logarithme du PIB.</p>
+<p>Ce deuxième graphique permet de représenter une corrélation positive entre le logarithme du PIB par habitant et le bonheur. La droite de régression linéaire permet de représenter de façon plus précise et pour toutes les valeurs le lien entre les deux valeurs.</p>
+<p>Les 2 derniers graphiques ont corrélation positive qui peuvent se représenter également avec une droite de régression.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-bonheur-pib" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bonheur-pib-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="projet_files/figure-html/fig-bonheur-pib-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bonheur-pib-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Relation entre le score de bonheur et le PIB par habitant.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La matrice des corrélations linéaires met en évidence deux enseignements majeurs pour la construction de notre modèle :</p>
+<p>Des liens forts et positifs avec le bonheur : Le score de bonheur est fortement et positivement corrélé à l’indice de développement humain (0,80), à l’espérance de vie (0,77), au produit intérieur brut par habitant (0,74), au contrôle de la corruption (0,70) et, plus modérément, à l’indice de libertés (0,57). À l’inverse, le taux d’inflation (-0,25) et le taux de chômage (-0,22) présentent des corrélations négatives faibles avec le bonheur.</p>
+<p>Un risque marqué de multicolinéarité entre variables explicatives : Plusieurs indicateurs de développement et de gouvernance sont très fortement corrélés entre eux, notamment l’espérance de vie et l’indice de développement humain (0,90, ce qui peut s’expliquer dans le fait que l’IDH est calculé en partie à l’aide de l’espérance de vie), le produit intérieur brut par habitant avec l’indice de développement humain (0,81) et le contrôle de la corruption (0,81), ainsi que le contrôle de la corruption avec l’indice de développement humain (0,74) et l’indice de libertés (0,71).</p>
+<p>Ces corrélations élevées entre variables explicatives risquent de provoquer un problème de colinéarité dans la régression multiple, ce qui nous imposera une certaine vigilance quand au résultat.</p>
+</section>
+</section>
+<section id="analyse-et-discussion-des-résultats" class="level1">
+<h1><strong>Analyse et discussion des résultats</strong></h1>
+<section id="modélisation-principale" class="level2">
+<h2 class="anchored" data-anchor-id="modélisation-principale">Modélisation principale</h2>
+<p>Présentation et interprétation des résultats obtenus : utiliser un tableau récapitulatif des modèles principaux testés</p>
+</section>
+<section id="robustesse-des-résultats" class="level2">
+<h2 class="anchored" data-anchor-id="robustesse-des-résultats">Robustesse des résultats</h2>
+<p>Hypothèses des MCO - nomalités / hétéroscédasticité / …</p>
+</section>
+<section id="analyses-complémentaires" class="level2">
+<h2 class="anchored" data-anchor-id="analyses-complémentaires">Analyses complémentaires</h2>
+<ul>
+<li><p>Transformation de variables / effets non linéaires</p></li>
+<li><p>Changement structurel</p></li>
+<li><p>Effets croisés de variables</p></li>
+</ul>
+</section>
+</section>
+<section id="conclusion-générale-et-perspectives" class="level1">
+<h1><strong>Conclusion générale et perspectives</strong></h1>
+<p>Rappel de la problématique et de la méthodologie</p>
+<p>Synthèse des résultats principaux</p>
+<p>Contributions du mémoire, apports scientifiques et/ou applicatifs</p>
+<p>Perspectives d’amélioration ou de recherche future</p>
+</section>
+<section id="bibliographie---source-des-données" class="level1">
+<h1>Bibliographie - Source des données</h1>
+<ul>
+<li><p><a href="https://ec.europa.eu/eurostat/fr/web/main/data" class="uri">https://ec.europa.eu/eurostat/fr/web/main/data</a></p></li>
+<li><p><a href="https://statistiques-locales.insee.fr/#c=home" class="uri">https://statistiques-locales.insee.fr/#c=home</a></p></li>
+</ul>
+<p><br>
+</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

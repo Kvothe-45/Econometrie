@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD:projet.qmd
 title: "Les déterminants internationaux du bonheur en 2021"
 date: today
 lang: fr
@@ -14,6 +15,23 @@ format:
 ```{r setup, include=FALSE}
 knitr::opts_chunk\$set(cache = TRUE) # Activer le cache des chunks pour accélérer les recompilations
 options("install.lock" = FALSE)     # Désactiver le verrouillage d'installation des packages
+=======
+title: "A la recherche du bonheur"
+author: "DACHEZ - Sidney, GERARD - Clement"
+date: "`r Sys.Date()`"
+output:
+  rmdformats::robobook:
+    highlight: kate
+    number_sections: TRUE
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(cache = TRUE) #Activer le cache des chunks pour accélérer les recompilations
+options("install.lock"=FALSE) #Désactiver le verrouillage d’installation des packages
+getwd()
+#setwd(dirname(rstudioapi::getActiveDocumentContext()$path)) ## configure le chemin du dossier automatiquement
+>>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 
 if (interactive() && rstudioapi::isAvailable()) {
   setwd(dirname(rstudioapi::getActiveDocumentContext()\$path)) # Configure le dossier en mode interactif sans faire planter Render
@@ -24,17 +42,19 @@ library(ggplot2)     # graphiques
 library(gridExtra)   # plusieurs graphiques dans une même fenêtre
 library(corrplot)    # matrice de corrélation
 library(knitr)       # tableaux
+<<<<<<< HEAD:projet.qmd
 library(pastecs)     # tableaux descriptifs
 library(dplyr)       # manipulation de données (%>%, select)
 library(tidyr)       # mise en forme des données (pivot_longer)
+=======
+library(pastecs)     # Tableaux descriptifs
+library(tidyverse)
+>>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 
 # Importation des données (le fichier doit être dans le même dossier que ce document)
 bonheur <- read.csv("bonheur_2021.csv")
 ```
 
-DACHEZ - Sidney
-
-GERARD - Clement
 
 [**Master 1 MAS - Université de Rennes**](https://eco.univ-rennes.fr/master-mathematiques-appliquees-statistique)
 
@@ -105,8 +125,11 @@ Une fois le modèle estimé, nous réalisons plusieurs tests pour évaluer sa qu
 Enfin, trois points de vigilance portant sur les résidus et les variables explicatives peuvent nous amener à ajuster la méthode d'estimation :
 
 - La normalité des résidus : nous vérifions si les résidus suivent une loi normale grâce au test de Shapiro-Wilk (l'hypothèse nulle est la normalité des résidus).
+
 - L'homoscédasticité : si les erreurs n'ont pas toutes la même variance, le modèle présente de l'hétéroscédasticité, ce qui fausse les écarts-types habituels. Pour la détecter, nous effectuons le test de Breusch-Pagan et le test de White (l'hypothèse nulle est l'homoscédasticité). En cas d'hétéroscédasticité, deux solutions existent : la méthode des moindres carrés généralisés (MCG), qui pondère les observations et modifie les coefficients (mais suppose de connaître la forme de la variance), ou la correction de White, qui conserve les coefficients des MCO et corrige uniquement les écarts-types pour fiabiliser les tests de significativité.
-- La colinéarité : nos variables explicatives ne doivent pas être trop corrélées entre elles, sinon leurs effets se mélangent et les coefficients deviennent instables. En complément de la matrice de corrélation, nous calculons le facteur d'inflation de la variance (VIF), en restant vigilants au-delà de 5 (et en considérant le problème critique au-delà de 10).
+
+- La colinéarité : nos variables explicatives ne doivent pas être trop corrélées entre elles, sinon leurs effets se mélangent et les coefficients deviennent instables. 
+
 
 Notons enfin que nos données portent sur différents pays observés à une même date (année 2021) : il n'y a donc pas d'ordre temporel entre les observations et nous ne testons pas l'autocorrélation des erreurs (test de Durbin-Watson), qui n'a de sens que pour des séries temporelles.
 
@@ -148,10 +171,18 @@ Deux variables supplémentaires figurent dans la table de départ en vue des ana
 
 Avant d'effectuer de quelconques analyses, nous avons dû effectuer du prétraitement sur nos données, à cause de valeurs manquantes et de deux variables fortement corrélées.
 
+<<<<<<< HEAD:projet.qmd
 ```{r pretraitement, include=FALSE, echo=FALSE}
 # Taux de corrélation entre les deux variables est de 95% :
 cor(bonheur$Civil_Liberties, bonheur$Political_Rights, use = "complete.obs")
 liberties <- cbind(bonheur$Civil_Liberties, bonheur$Political_Rights)
+=======
+```{r include=FALSE, echo=FALSE}
+
+#Taux de corrélation entre les deux variables est de 95% : 
+cor(bonheur$Civil_Liberties,bonheur$Political_Rights, use = "complete.obs")
+liberties <- cbind(bonheur$Civil_Liberties,bonheur$Political_Rights)
+>>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 
 # Calcule l'ACP en ne gardant que la 1re dimension
 liberties_pca <- PCA(liberties, ncp = 1, graph = FALSE)
@@ -223,8 +254,16 @@ Notre jeu de données contient : Des indicateurs à dispersion modérée : Le sc
 
 Des variables fortement asymétriques à droite : Le PIB_hab (médiane : 17 846 ; moyenne : 26 392 ; maximum : 136 772), le taux_chomage (médiane : 5,65 % ; moyenne : 7,55 % ; maximum : 34,01 %) et surtout le taux_inflation (médiane : 3,84 % ; moyenne : 7,09 % ; maximum : 154,76 %) subissent l'influence de valeurs extrêmes élevées.
 
+<<<<<<< HEAD:projet.qmd
 ```{r desc-globale}
 # Première analyse
+=======
+```{r include=FALSE, echo=FALSE}
+
+#Première analyse
+
+#head(data)
+>>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 NROW(data)
 NCOL(data)
 names(data)
@@ -232,7 +271,8 @@ lapply(data, class)
 summary(data[-1])
 ```
 
-```{r desc-migration}
+```{r include=FALSE, echo=FALSE}
+
 cat("Analyse du bonheur en fonction des classes migratoires\n\n")
 tapply(data$bonheur, data$classe_migration, summary)
 
@@ -253,8 +293,9 @@ Taux de chômage et classes migratoires : Le taux de chômage varie peu selon le
 
 Ces trois croisements montrent que les pays du quatrième quartile migratoire se distinguent nettement par un niveau de richesse et un score de bonheur beaucoup plus élevés, tandis que le chômage ne permet pas de différencier les groupes. Pour la suite de notre modélisation, ces écarts justifient de tester des effets non linéaires (comme le logarithme du PIB par habitant) et de surveiller l'influence des pays atypiques.
 
-```{r hist-variables}
-names(data)
+
+```{r echo=FALSE}
+
 
 TD1_long <- data %>%
   select(bonheur, PIB_hab, esperance_vie, taux_chomage, taux_inflation, Controle_Corruption, IDH, liberte) %>%
@@ -274,8 +315,14 @@ ggplot(TD1_long, aes(x = Valeur)) +
   ) +
   theme_minimal()
 
+<<<<<<< HEAD:projet.qmd
 data[which.max(data\$taux_inflation), ]
 data[which.max(data\$taux_chomage), ]
+=======
+#data[which.max(data$taux_inflation),]
+#data[which.max(data$taux_chomage),]
+
+>>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 ```
 
 Afin de disposer d'une vue générale de nos données, nous avons représenté la distribution de toutes nos variables quantitatives. L'observation de ces histogrammes permet de distinguer trois profils de répartition parmi les pays de notre échantillon :
@@ -288,11 +335,14 @@ Ces graphiques confirment l'intérêt d'envisager une transformation logarithmiq
 
 ## Analyse descriptive bivariée des données
 
+<<<<<<< HEAD:projet.qmd
 Vous devez décrire vos données vis à vis de votre variable à expliquer
 
 - corrélation vis à vis de Y
 - nuage de point vis à vis de Y
 - Corrélation entre les variables explicatives
+=======
+>>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 
 ```{r bivar-nuages, echo=FALSE}
 g_pib_brut <- ggplot(data, aes(x = PIB_hab, y = bonheur)) +
@@ -360,7 +410,11 @@ Ces corrélations élevées entre variables explicatives risquent de provoquer u
 
 Présentation et interprétation des résultats obtenus : utiliser un tableau récapitulatif des modèles principaux testés
 
+<<<<<<< HEAD:projet.qmd
 ```{r mod-principal, echo=FALSE}
+=======
+```{r include=FALSE, echo=FALSE}
+>>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 mod_complet <- lm(bonheur ~ PIB_hab + esperance_vie + taux_chomage + taux_inflation + Controle_Corruption + IDH + classe_migration + liberte, data = data)
 
 summary(mod_complet)
@@ -390,3 +444,8 @@ Perspectives d'amélioration ou de recherche future
 
 - <https://ec.europa.eu/eurostat/fr/web/main/data>
 - <https://statistiques-locales.insee.fr/#c=home>
+<<<<<<< HEAD:projet.qmd
+=======
+
+\
+>>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
