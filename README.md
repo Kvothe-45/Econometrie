@@ -14,7 +14,9 @@ S'inscrivant dans la lignée des travaux sur l'économie du bonheur (Easterlin, 
 Pour la version HTML : AUCUN
 
 Pour la version R (original) : 
+
 -R
+
 -RStudio
 
 Assurez-vous que les bibliothèques suivantes sont installées avant de compiler le document :
