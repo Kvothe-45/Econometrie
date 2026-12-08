@@ -1,30 +1,35 @@
 ---
-title: "Le bonheur"
-date: "`r Sys.Date()`"
-output:
-  rmdformats::robobook:
-    highlight: kate
-    number_sections: TRUE
-    df_print: paged
+title: "Les déterminants internationaux du bonheur en 2021"
+date: today
+lang: fr
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-location: left
+    number-sections: true
+    df-print: paged
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(cache = TRUE) #Activer le cache des chunks pour accélérer les recompilations
-options("install.lock"=FALSE) #Désactiver le verrouillage d’installation des packages
-getwd()
-setwd(dirname(rstudioapi::getActiveDocumentContext()$path)) ## configure le chemin du dossier automatiquement
+knitr::opts_chunk\$set(cache = TRUE) # Activer le cache des chunks pour accélérer les recompilations
+options("install.lock" = FALSE)     # Désactiver le verrouillage d'installation des packages
 
+if (interactive() && rstudioapi::isAvailable()) {
+  setwd(dirname(rstudioapi::getActiveDocumentContext()\$path)) # Configure le dossier en mode interactif sans faire planter Render
+}
 
 library(FactoMineR)  # ACP
 library(ggplot2)     # graphiques
 library(gridExtra)   # plusieurs graphiques dans une même fenêtre
 library(corrplot)    # matrice de corrélation
 library(knitr)       # tableaux
-library(pastecs)     # Tableaux descriptifs
+library(pastecs)     # tableaux descriptifs
+library(dplyr)       # manipulation de données (%>%, select)
+library(tidyr)       # mise en forme des données (pivot_longer)
 
 # Importation des données (le fichier doit être dans le même dossier que ce document)
 bonheur <- read.csv("bonheur_2021.csv")
-
 ```
 
 DACHEZ - Sidney
@@ -123,7 +128,7 @@ Pour expliquer les écarts entre pays à partir d'indicateurs objectifs et macro
 Deux variables supplémentaires figurent dans la table de départ en vue des analyses complémentaires présentées en fin de rapport : l'indice de développement humain (compris entre 0 et 1), qui agrège revenu, santé et éducation, et le taux brut de mortalité par suicide (en nombre de décès pour 100 000 habitants). Le Tableau 1 récapitule l'ensemble de ces séries, leurs définitions, leurs unités et leurs organismes producteurs.
 
 | Code de la série | Définition | Unité | Source |
-|:------------------------|:----------------|:-------------:|--------------:|
+|:---|:---|:--:|---:|
 | Cantril Ladder | Score national moyen d'évaluation de la vie (variable à expliquer) | Note de 0 à 10 | World Happiness Report (*Gallup World Poll*) |
 | NY.GDP.PCAP.PP.KD | PIB par habitant en parité de pouvoir d'achat (prix constants 2021) | Dollars int. 2021 | Banque mondiale (WDI) |
 | WHOSIS_000002 | Espérance de vie en bonne santé à la naissance | Années | OMS (*Global Health Observatory*) |
@@ -143,116 +148,99 @@ Deux variables supplémentaires figurent dans la table de départ en vue des ana
 
 Avant d'effectuer de quelconques analyses, nous avons dû effectuer du prétraitement sur nos données, à cause de valeurs manquantes et de deux variables fortement corrélées.
 
-```{r, include=FALSE, echo=FALSE}
-
-#Taux de corrélation entre les deux variables est de 95% : 
-cor(bonheur$Civil_Liberties,bonheur$Political_Rights, use = "complete.obs")
-liberties <- cbind(bonheur$Civil_Liberties,bonheur$Political_Rights)
+```{r pretraitement, include=FALSE, echo=FALSE}
+# Taux de corrélation entre les deux variables est de 95% :
+cor(bonheur$Civil_Liberties, bonheur$Political_Rights, use = "complete.obs")
+liberties <- cbind(bonheur$Civil_Liberties, bonheur$Political_Rights)
 
 # Calcule l'ACP en ne gardant que la 1re dimension
-liberties_pca <- PCA(liberties, ncp = 1)
-liberties_pca$eig
+liberties_pca <- PCA(liberties, ncp = 1, graph = FALSE)
+liberties_pca\$eig
 
 data <- bonheur
-# Extraie la 1re composante sous forme de vecteur numérique et le rajoute dans la table en tant variable liberte
-data$liberte <- liberties_pca$ind$coord[, 1]
+# Extrait la 1re composante sous forme de vecteur numérique et la rajoute dans la table en tant que variable liberte
+data\$liberte <- liberties_pca$ind$coord[, 1]
 
-#Suppression des anciennes variables
-data$Political_Rights <- NULL
-data$Civil_Liberties <- NULL
+# Suppression des anciennes variables
+data\$Political_Rights <- NULL
+data\$Civil_Liberties <- NULL
 names(data)
 
-#nombre et proportion de valeurs manquante pour la variable taxe. 
-sum(is.na(data$Tax_Revenue_PIB))
-sum(is.na(data$Tax_Revenue_PIB))/length(data$bonheur)
+# Nombre et proportion de valeurs manquantes pour la variable taxe
+sum(is.na(data\$Tax_Revenue_PIB))
+sum(is.na(data$Tax_Revenue_PIB)) / length(data$bonheur)
 
-data$Tax_Revenue_PIB <- NULL
+data\$Tax_Revenue_PIB <- NULL
 names(data)
 
-#on enlève également la variable Suicide_taux_100k car elle apparait plus comme une conséquence plutôt qu'une cause 
-data$Suicide_taux_100k <- NULL
+# On enlève également la variable Suicide_taux_100k car elle apparaît plus comme une conséquence plutôt qu'une cause
+data\$Suicide_taux_100k <- NULL
 names(data)
 
-#On regarde si notre jeux de donnée contient encore des valeurs manquantes
+# On regarde si notre jeu de données contient encore des valeurs manquantes
 anyNA(data)
 sum(is.na(data))
 sum(!complete.cases(data))
 
-#Il en contient 10 donc nous supprimons les lignes (pays) concernés
+# Il en contient 10 donc nous supprimons les lignes (pays) concernées
 data <- na.omit(data)
 anyNA(data)
 
-
-#Enfin nous avons modifié la variable Taux_migration_annuel_net afin d'avoir une variable qualitative, que l'on a nommé migration_quartile
-
+# Enfin nous avons modifié la variable Taux_migration_annuel_net afin d'avoir une variable qualitative
 summary(data[["Taux_migration_annuel_net"]])
 
-data$classe_migration <- cut(
+data\$classe_migration <- cut(
   data[["Taux_migration_annuel_net"]],
   breaks = quantile(data[["Taux_migration_annuel_net"]], probs = seq(0, 1, 0.25), na.rm = TRUE),
   include.lowest = TRUE,
   labels = c("Q1", "Q2", "Q3", "Q4")
 )
-summary(data$classe_migration)
+summary(data\$classe_migration)
 
-data$Taux_migration_annuel_net <- NULL
-
-#head(data)
-
-
-
+data\$Taux_migration_annuel_net <- NULL
 ```
 
 **Variable des recettes fiscales.** Nous avons supprimé la variable « taxe » car elle contenait trop de valeurs manquantes (26.8% des pays). Nous avons préféré ne pas utiliser d'autres méthodes pour la conserver car cela aurait trop impacté notre modèle :
 
-- en supprimant les pays avec des données manquantes, nous aurions réduit trop fortement notre jeu de données, perdant près d'un quart de celui ci.
+- en supprimant les pays avec des données manquantes, nous aurions réduit trop fortement notre jeu de données, perdant près d'un quart de celui-ci.
 - remplacer les valeurs manquantes par la moyenne (ou par une autre méthode de simulation) aurait faussé notre modèle.
 
 **Variable de suicide.** Nous avons également retiré la variable du taux de suicide pour 100 000 habitants, car elle est plus une conséquence qu'une cause du bonheur : les personnes se suicident parce qu'elles ne sont pas heureuses, et non l'inverse. L'inclure dans le modèle reviendrait à expliquer le bonheur par lui-même.
 
 **Variables de libertés.** Les libertés civiles et les droits politiques sont très fortement corrélés (corrélation de 95%). Nous avons donc réalisé une analyse en composantes principales (ACP) sur ces deux variables, et nous avons gardé uniquement la première composante, qui résume 97.69 % de leur information. Nous l'appelons « liberte ». Même si cela rend l'interprétation de cette nouvelle variable plus compliquée, cela permet de réduire le nombre de dimensions de notre modèle et d'éviter un problème de colinéarité.
 
-Notre jeux de donnée contenait encore 10 pays avec des données manquantes, nous avons donc décidé de les supprimer de notre dataset pour pouvoir effectuer des analyses facilement par la suite.
+Notre jeu de données contenait encore 10 pays avec des données manquantes, nous avons donc décidé de les supprimer de notre dataset pour pouvoir effectuer des analyses facilement par la suite.
 
-Enfin, nous avons remplacer la variable Taux_migration_annuel_net par classe_migration qui regroupe les valeurs du taux de migration annuel en quartiles Q1(0-0.25), Q2(0.25-0.5), Q3(0.5-0.75) et Q4(0.75-1). Cela permet de regrouper plus facilement les pays en fonction de leurs taux migratoire.
+Enfin, nous avons remplacé la variable Taux_migration_annuel_net par classe_migration qui regroupe les valeurs du taux de migration annuel en quartiles Q1(0-0.25), Q2(0.25-0.5), Q3(0.5-0.75) et Q4(0.75-1). Cela permet de regrouper plus facilement les pays en fonction de leur taux migratoire.
 
 ## Analyse descriptive univariée des données
 
 Nous décrivons ici les données telles qu'elles seront utilisées dans la modélisation, après nettoyage, avec 139 pays, 8 variables explicatives (PIB_hab, esperance_vie, taux_chomage, taux_inflation, Controle_Corruption, IDH, classe_migration et liberte), 1 variable cible (bonheur) et une colonne contenant le nom des pays.
 
-Toutes les variables sont quantitative continue (numériques), à l'exception des noms des pays qui est une variable qualitative nominale et la classe_migration qui est qualitative oridnale (facteur).
+Toutes les variables sont quantitatives continues (numériques), à l'exception des noms des pays qui est une variable qualitative nominale et la classe_migration qui est qualitative ordinale (facteur).
 
-Notre jeux de données contient : Des indicateurs à dispersion modérée : Le score de bonheur s'étend de 2,52 à 7,84 (médiane : 5,58 ; moyenne : 5,57), suggérant une distribution relativement symétrique. L'IDH (médiane : 0,76 ; moyenne : 0,74) et l'esperance_vie (médiane : 63,58 ; moyenne : 62,64) présentent également des écarts limités entre moyenne et médiane.
+Notre jeu de données contient : Des indicateurs à dispersion modérée : Le score de bonheur s'étend de 2,52 à 7,84 (médiane : 5,58 ; moyenne : 5,57), suggérant une distribution relativement symétrique. L'IDH (médiane : 0,76 ; moyenne : 0,74) et l'esperance_vie (médiane : 63,58 ; moyenne : 62,64) présentent également des écarts limités entre moyenne et médiane.
 
 Des variables fortement asymétriques à droite : Le PIB_hab (médiane : 17 846 ; moyenne : 26 392 ; maximum : 136 772), le taux_chomage (médiane : 5,65 % ; moyenne : 7,55 % ; maximum : 34,01 %) et surtout le taux_inflation (médiane : 3,84 % ; moyenne : 7,09 % ; maximum : 154,76 %) subissent l'influence de valeurs extrêmes élevées.
 
 ```{r desc-globale}
-#Première analyse
-
-#head(data)
+# Première analyse
 NROW(data)
 NCOL(data)
 names(data)
-lapply(data,class)
+lapply(data, class)
 summary(data[-1])
-
-#stat.desc(data[-1])
-
 ```
 
 ```{r desc-migration}
 cat("Analyse du bonheur en fonction des classes migratoires\n\n")
-
 tapply(data$bonheur, data$classe_migration, summary)
 
 cat("Analyse du PIB en fonction des classes migratoires\n\n")
-
 tapply(data$PIB_hab, data$classe_migration, summary)
 
 cat("Analyse du chomage en fonction des classes migratoires\n\n")
-
 tapply(data$taux_chomage, data$classe_migration, summary)
-
 ```
 
 Nous avons croisé le score de bonheur, le produit intérieur brut (PIB) par habitant et le taux de chômage selon les quatre quartiles du taux de migration annuel net, afin d'observer comment ces indicateurs évoluent d'un profil migratoire à l'autre :
@@ -286,18 +274,15 @@ ggplot(TD1_long, aes(x = Valeur)) +
   ) +
   theme_minimal()
 
-data[which.max(data$taux_inflation),]
-data[which.max(data$taux_chomage),]
-
+data[which.max(data\$taux_inflation), ]
+data[which.max(data\$taux_chomage), ]
 ```
 
 Afin de disposer d'une vue générale de nos données, nous avons représenté la distribution de toutes nos variables quantitatives. L'observation de ces histogrammes permet de distinguer trois profils de répartition parmi les pays de notre échantillon :
 
--Une distribution proche de la symétrie : Le score de bonheur (variable à expliquer) présente une répartition relativement centrée autour de valeurs intermédiaires (entre 4,5 et 6,5), sans déséquilibre marqué.
-
--Des distributions concentrées vers les valeurs élevées : L'indice de développement humain (IDH) et l'espérance de vie montrent une majorité de pays regroupés dans la partie haute de l'échelle (IDH supérieur à 0,7 et espérance de vie supérieure à 60 ans), tandis que l'indice synthétique de libertés s'étale de façon assez homogène sur l'ensemble de son intervalle, avec un léger pic sur les valeurs les plus élevées.
-
--De fortes asymétries à droite : Le produit intérieur brut par habitant, le taux de chômage, le taux d'inflation et, dans une moindre mesure, le contrôle de la corruption se caractérisent par une forte concentration de pays dans les valeurs faibles et un étalement vers la droite dû à quelques valeurs extrêmes très élevées (notamment autour de 150 % pour l'inflation).
+- Une distribution proche de la symétrie : Le score de bonheur (variable à expliquer) présente une répartition relativement centrée autour de valeurs intermédiaires (entre 4,5 et 6,5), sans déséquilibre marqué.
+- Des distributions concentrées vers les valeurs élevées : L'indice de développement humain (IDH) et l'espérance de vie montrent une majorité de pays regroupés dans la partie haute de l'échelle (IDH supérieur à 0,7 et espérance de vie supérieure à 60 ans), tandis que l'indice synthétique de libertés s'étale de façon assez homogène sur l'ensemble de son intervalle, avec un léger pic sur les valeurs les plus élevées.
+- De fortes asymétries à droite : Le produit intérieur brut par habitant, le taux de chômage, le taux d'inflation et, dans une moindre mesure, le contrôle de la corruption se caractérisent par une forte concentration de pays dans les valeurs faibles et un étalement vers la droite dû à quelques valeurs extrêmes très élevées (notamment autour de 150 % pour l'inflation).
 
 Ces graphiques confirment l'intérêt d'envisager une transformation logarithmique sur les variables les plus asymétriques (comme le revenu par habitant) et de rester attentifs à l'influence des pays atypiques lors de l'estimation de notre modèle linéaire.
 
@@ -306,14 +291,10 @@ Ces graphiques confirment l'intérêt d'envisager une transformation logarithmiq
 Vous devez décrire vos données vis à vis de votre variable à expliquer
 
 - corrélation vis à vis de Y
-
 - nuage de point vis à vis de Y
-
 - Corrélation entre les variables explicatives
 
-```{r echo=FALSE}
-
-
+```{r bivar-nuages, echo=FALSE}
 g_pib_brut <- ggplot(data, aes(x = PIB_hab, y = bonheur)) +
   geom_point(color = "steelblue", alpha = 0.7) +
   geom_smooth(method = "loess", se = FALSE, color = "darkgreen", linetype = "dashed") +
@@ -340,17 +321,15 @@ g_idh <- ggplot(data, aes(x = IDH, y = bonheur)) +
   theme_minimal()
 
 grid.arrange(g_pib_brut, g_pib_log, g_vie, g_idh, ncol = 2)
-
 ```
 
-Ce premier graphique est représent bien nos attentes précédentes, l'impact du PIB sur le bonheur semble ralentir plus le PIB augmente. Nous pouvons constater que la droite de régression ici en rouge, bien que positive, ne peut pas représenter les relations entre les deux variables. Nous avons donc décider de représenter le même graphique en prenant le logarithme du PIB.
+Ce premier graphique représente bien nos attentes précédentes, l'impact du PIB sur le bonheur semble ralentir plus le PIB augmente. Nous pouvons constater que la droite de régression ici en rouge, bien que positive, ne peut pas représenter les relations entre les deux variables. Nous avons donc décidé de représenter le même graphique en prenant le logarithme du PIB.
 
 Ce deuxième graphique permet de représenter une corrélation positive entre le logarithme du PIB par habitant et le bonheur. La droite de régression linéaire permet de représenter de façon plus précise et pour toutes les valeurs le lien entre les deux valeurs.
 
-Les 2 derniers graphiques ont corrélation positive qui peuvent se représenter également avec une droite de régression.
+Les 2 derniers graphiques ont une corrélation positive qui peut se représenter également avec une droite de régression.
 
-```{r echo=FALSE}
-
+```{r bivar-cor, echo=FALSE}
 mat_cor <- cor(data[, c("bonheur", "PIB_hab", "esperance_vie", "taux_chomage", "taux_inflation", "Controle_Corruption", "IDH", "liberte")],
                use = "complete.obs")
 
@@ -365,8 +344,6 @@ corrplot(
   title = "Graphique 5 : Corrélations linéaires entre indicateurs",
   mar = c(0, 0, 2, 0)
 )
-
-
 ```
 
 La matrice des corrélations linéaires met en évidence deux enseignements majeurs pour la construction de notre modèle :
@@ -375,35 +352,31 @@ Des liens forts et positifs avec le bonheur : Le score de bonheur est fortement 
 
 Un risque marqué de multicolinéarité entre variables explicatives : Plusieurs indicateurs de développement et de gouvernance sont très fortement corrélés entre eux, notamment l'espérance de vie et l'indice de développement humain (0,90, ce qui peut s'expliquer dans le fait que l'IDH est calculé en partie à l'aide de l'espérance de vie), le produit intérieur brut par habitant avec l'indice de développement humain (0,81) et le contrôle de la corruption (0,81), ainsi que le contrôle de la corruption avec l'indice de développement humain (0,74) et l'indice de libertés (0,71).
 
-Ces corrélations élevées entre variables explicatives risquent de provoquer un problème de colinéarité dans la régression multiple, ce qui nous imposera une certaine vigilance quand au résultat.
+Ces corrélations élevées entre variables explicatives risquent de provoquer un problème de colinéarité dans la régression multiple, ce qui nous imposera une certaine vigilance quant au résultat.
 
-# **Analyse et discussion des résultats**
+# Analyse et discussion des résultats
 
 ## Modélisation principale
 
 Présentation et interprétation des résultats obtenus : utiliser un tableau récapitulatif des modèles principaux testés
 
-```{r echo=FALSE}
+```{r mod-principal, echo=FALSE}
 mod_complet <- lm(bonheur ~ PIB_hab + esperance_vie + taux_chomage + taux_inflation + Controle_Corruption + IDH + classe_migration + liberte, data = data)
 
 summary(mod_complet)
-
-
 ```
 
 ## Robustesse des résultats
 
-Hypothèses des MCO - nomalités / hétéroscédasticité / ...
+Hypothèses des MCO - normalité / hétéroscédasticité / ...
 
 ## Analyses complémentaires
 
 - Transformation de variables / effets non linéaires
-
 - Changement structurel
-
 - Effets croisés de variables
 
-# **Conclusion générale et perspectives**
+# Conclusion générale et perspectives
 
 Rappel de la problématique et de la méthodologie
 
@@ -411,12 +384,9 @@ Synthèse des résultats principaux
 
 Contributions du mémoire, apports scientifiques et/ou applicatifs
 
-Perspectives d’amélioration ou de recherche future
+Perspectives d'amélioration ou de recherche future
 
 # Bibliographie - Source des données
 
 - <https://ec.europa.eu/eurostat/fr/web/main/data>
-
 - <https://statistiques-locales.insee.fr/#c=home>
-
-\`
