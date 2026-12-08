@@ -1,0 +1,15 @@
+FactoMineR
+ggplot2
+gridExtra
+corrplot
+knitr
+pastecs
+tidyverse
+tibble
+tidyr
+readr
+purrr
+dplyr
+stringr
+forcats
+lubridate

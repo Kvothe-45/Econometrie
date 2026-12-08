@@ -1,18 +1,19 @@
 ---
-  title: "Titre du projet"  
+title: "A la recherche du bonheur"
+author: "DACHEZ - Sidney, GERARD - Clement"
 date: "`r Sys.Date()`"
 output:
-  rmdformats::robobook:
-  highlight: kate
-number_sections: TRUE
-df_print: paged
+  pdf_document:
+    toc: true
+    number_sections: true
+    highlight: kate
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(cache = TRUE) #Activer le cache des chunks pour accélérer les recompilations
 options("install.lock"=FALSE) #Désactiver le verrouillage d’installation des packages
 getwd()
-setwd(dirname(rstudioapi::getActiveDocumentContext()$path)) ## configure le chemin du dossier automatiquement
+#setwd(dirname(rstudioapi::getActiveDocumentContext()$path)) ## configure le chemin du dossier automatiquement
 
 
 library(FactoMineR)  # ACP
@@ -21,19 +22,13 @@ library(gridExtra)   # plusieurs graphiques dans une même fenêtre
 library(corrplot)    # matrice de corrélation
 library(knitr)       # tableaux
 library(pastecs)     # Tableaux descriptifs
+library(tidyverse)
 
 # Importation des données (le fichier doit être dans le même dossier que ce document)
 bonheur <- read.csv("bonheur_2021.csv")
 
 ```
 
-
-
-
-
-DACHEZ - Sidney
-
-GERARD - Clement
 
 [**Master 1 MAS - Université de Rennes**](https://eco.univ-rennes.fr/master-mathematiques-appliquees-statistique)
 
@@ -103,7 +98,11 @@ Néanmoins, nous avons réalisé par la suite plusieurs tests afin de détermine
 
 Trois points de vigilance pourraient nous inciter à changer de méthode :
 
-- **La normalité** : nous vérifions si les résidus (les erreurs estimées) suivent une loi normale grâce au test de Shapiro-Wilk. L'hypothèse nulle est que les résidus sont normaux. - **L'homoscédasticité** : si les erreurs n'ont pas toutes la même variance, nous avons un problème d'hétéroscédasticité. Pour le détecter, nous avons effectué le test de Breusch-Pagan et le test de White (l'hypothèse nulle est l'homoscédasticité). En cas d'hétéroscédasticité, il existe deux solutions : la méthode des moindres carrés généralisés (MCG), qui pondère les observations et modifie donc les coefficients (mais qui demande de connaître la forme de la variance), ou la correction de White, qui conserve les coefficients des MCO et corrige seulement leurs écarts-types, donc la lecture des tests de significativité. - **La colinéarité** : nos variables explicatives ne doivent pas être trop corrélées entre elles, sinon leurs effets se mélangent et les coefficients deviennent instables. Nos données sont des données de pays à une date donnée (données en coupe transversale) : il n'y a donc pas d'ordre temporel entre les observations et nous ne testons pas l'autocorrélation des erreurs (test de Durbin-Watson), qui n'a de sens que pour des séries temporelles.
+- **La normalité** : nous vérifions si les résidus (les erreurs estimées) suivent une loi normale grâce au test de Shapiro-Wilk. L'hypothèse nulle est que les résidus sont normaux. 
+
+-**L'homoscédasticité** : si les erreurs n'ont pas toutes la même variance, nous avons un problème d'hétéroscédasticité. Pour le détecter, nous avons effectué le test de Breusch-Pagan et le test de White (l'hypothèse nulle est l'homoscédasticité). En cas d'hétéroscédasticité, il existe deux solutions : la méthode des moindres carrés généralisés (MCG), qui pondère les observations et modifie donc les coefficients (mais qui demande de connaître la forme de la variance), ou la correction de White, qui conserve les coefficients des MCO et corrige seulement leurs écarts-types, donc la lecture des tests de significativité. 
+
+-**La colinéarité** : nos variables explicatives ne doivent pas être trop corrélées entre elles, sinon leurs effets se mélangent et les coefficients deviennent instables. Nos données sont des données de pays à une date donnée (données en coupe transversale) : il n'y a donc pas d'ordre temporel entre les observations et nous ne testons pas l'autocorrélation des erreurs (test de Durbin-Watson), qui n'a de sens que pour des séries temporelles.
 
 
 \# **Analyse des données**
@@ -124,7 +123,7 @@ expliquer les variables utilisées, les unités et les sources + Faire un tablea
 
 Avant d'effectuer de quelconques analyses, nous avons dû effectuer du prétraitement sur nos données, à cause de valeurs manquantes et de deux variables fortement corrélées.
 
-```{r, include=FALSE, echo=FALSE}
+```{r include=FALSE, echo=FALSE}
 
 #Taux de corrélation entre les deux variables est de 95% : 
 cor(bonheur$Civil_Liberties,bonheur$Political_Rights, use = "complete.obs")
@@ -168,7 +167,7 @@ anyNA(data)
 
 summary(data[["Taux_migration_annuel_net"]])
 
-data$migration_quartile <- cut(
+data$classe_migration <- cut(
   data[["Taux_migration_annuel_net"]],
   breaks = quantile(data[["Taux_migration_annuel_net"]], probs = seq(0, 1, 0.25), na.rm = TRUE),
   include.lowest = TRUE,
@@ -209,7 +208,7 @@ Notre jeux de données contient : Des indicateurs à dispersion modérée : Le s
 
 Des variables fortement asymétriques à droite : Le PIB_hab (médiane : 17 846 ; moyenne : 26 392 ; maximum : 136 772), le taux_chomage (médiane : 5,65 % ; moyenne : 7,55 % ; maximum : 34,01 %) et surtout le taux_inflation (médiane : 3,84 % ; moyenne : 7,09 % ; maximum : 154,76 %) subissent l'influence de valeurs extrêmes élevées.
 
-```{r variables}
+```{r include=FALSE, echo=FALSE}
 #Première analyse
 
 #head(data)
@@ -223,7 +222,7 @@ summary(data[-1])
 
 ```
 
-```{r variables}
+```{r include=FALSE, echo=FALSE}
 cat("Analyse du bonheur en fonction des classes migratoires\n\n")
 
 tapply(data$bonheur, data$classe_migration, summary)
@@ -250,8 +249,7 @@ Ces trois croisements montrent que les pays du quatrième quartile migratoire se
 
 
 
-```{r variables}
-names(data)
+```{r echo=FALSE}
 
 TD1_long <- data %>%
   select(bonheur, PIB_hab, esperance_vie, taux_chomage, taux_inflation, Controle_Corruption, IDH, liberte) %>%
@@ -271,8 +269,8 @@ ggplot(TD1_long, aes(x = Valeur)) +
   ) +
   theme_minimal()
 
-data[which.max(data$taux_inflation),]
-data[which.max(data$taux_chomage),]
+#data[which.max(data$taux_inflation),]
+#data[which.max(data$taux_chomage),]
 
 ```
 
@@ -290,14 +288,6 @@ Ces graphiques confirment l'intérêt d'envisager une transformation logarithmiq
 
 
 ## Analyse descriptive bivariée des données
-
-Vous devez décrire vos données vis à vis de votre variable à expliquer
-
-- corrélation vis à vis de Y
-
-- nuage de point vis à vis de Y
-
-- Corrélation entre les variables explicatives
 
 
 ```{r echo=FALSE}
@@ -375,7 +365,7 @@ Ces corrélations élevées entre variables explicatives risquent de provoquer u
 
 Présentation et interprétation des résultats obtenus : utiliser un tableau récapitulatif des modèles principaux testés
 
-```{r echo=FALSE}
+```{r include=FALSE, echo=FALSE}
 mod_complet <- lm(bonheur ~ PIB_hab + esperance_vie + taux_chomage + taux_inflation + Controle_Corruption + IDH + classe_migration + liberte, data = data)
 
 summary(mod_complet)
