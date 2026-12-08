@@ -1,17 +1,41 @@
-# Econometrie
-Variable cible : https://data.worldhappiness.report/map
-Il manque la générosité et il faut choisir une année 
+# À la recherche du bonheur : une analyse économétrique internationale (2021)
 
-Page des étapes de présentations du projet : https://foad.univ-rennes.fr/pluginfile.php/2829306/mod_resource/content/3/Proposition_FichierType.html
+Master 1 Mathématiques Appliquées, Statistique (MAS) — Université de Rennes
 
-Liste des jeux de données : 
+Auteurs :  Clément Gérard & Sidney Dachez
 
-https://data.who.int/indicators/i/48D9B0C/C64284D
-https://data.who.int/indicators/i/F08B4FD/16BBF41
-https://data360.worldbank.org/en/indicator/FH_FIW_CL?view=map
-https://data360.worldbank.org/en/indicator/FH_FIW_PR
-https://data360.worldbank.org/en/indicator/FP_TAX_REV?REVENUE_CATEGORY=_T&SECTOR=S13
-https://globaldatalab.org/governance/maps/fullsci/
-[human-development-index-dataset.zip](https://github.com/user-attachments/files/34421553/human-development-index-dataset.zip)
+Année universitaire : 2026–2025
+
+## Présentation du projet
+
+Dans quelle mesure les écarts de bonheur déclarés entre pays s'expliquent-ils par des facteurs économiques, sanitaires, démographiques et institutionnels ?
+
+S'inscrivant dans la lignée des travaux sur l'économie du bonheur (Easterlin, 1974 ; Di Tella et al., 2003 ; Senik, 2014), ce projet propose une analyse empirique en coupe transversale sur 139 pays pour l'année 2021. L'objectif est d'évaluer le poids respectif des conditions matérielles (richesse, chômage, inflation), de l'état de santé, de la qualité des institutions (corruption, libertés civiles et droits politiques) et des dynamiques migratoires sur le score national moyen d'évaluation de la vie (échelle de Cantril).
+
+## Prérequis et exécution
+Pour la version HTML : AUCUN
+
+Pour la version R (original) : 
+
+-R
+
+-RStudio
+
+Assurez-vous que les bibliothèques suivantes sont installées avant de compiler le document :
+
+install.packages(c(
+  "rmdformats",
+  "FactoMineR",
+  "ggplot2",
+  "gridExtra",
+  "corrplot",
+  "knitr",
+  "pastecs",
+  "tidyverse"
+))
+
+## Cadre 
+
+Ce travail a été réalisé dans le cadre d'un projet universitaire au sein du Master 1 Mathématiques Appliquées, Statistique (MAS) de l'Université de Rennes et nous tenons à remercier chaleureusement notre professeure Madame Thelen Veronique pour son encadrement, la qualité de ses enseignements ainsi que ses précieux conseils méthodologiques tout au long de la réalisation de ce projet.
 
 
