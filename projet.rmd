@@ -1,21 +1,4 @@
 ---
-<<<<<<< HEAD:projet.qmd
-title: "Les déterminants internationaux du bonheur en 2021"
-date: today
-lang: fr
-format:
-  html:
-    theme: cosmo
-    toc: true
-    toc-location: left
-    number-sections: true
-    df-print: paged
----
-
-```{r setup, include=FALSE}
-knitr::opts_chunk\$set(cache = TRUE) # Activer le cache des chunks pour accélérer les recompilations
-options("install.lock" = FALSE)     # Désactiver le verrouillage d'installation des packages
-=======
 title: "A la recherche du bonheur"
 author: "DACHEZ - Sidney, GERARD - Clement"
 date: "`r Sys.Date()`"
@@ -27,14 +10,11 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(cache = TRUE) #Activer le cache des chunks pour accélérer les recompilations
-options("install.lock"=FALSE) #Désactiver le verrouillage d’installation des packages
-getwd()
-#setwd(dirname(rstudioapi::getActiveDocumentContext()$path)) ## configure le chemin du dossier automatiquement
->>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
+knitr::opts_chunk$set(cache = TRUE) # Activer le cache des chunks pour accélérer les recompilations
+options("install.lock" = FALSE)     # Désactiver le verrouillage d'installation des packages
 
 if (interactive() && rstudioapi::isAvailable()) {
-  setwd(dirname(rstudioapi::getActiveDocumentContext()\$path)) # Configure le dossier en mode interactif sans faire planter Render
+  setwd(dirname(rstudioapi::getActiveDocumentContext()$path)) # Configure le dossier automatiquement
 }
 
 library(FactoMineR)  # ACP
@@ -42,19 +22,12 @@ library(ggplot2)     # graphiques
 library(gridExtra)   # plusieurs graphiques dans une même fenêtre
 library(corrplot)    # matrice de corrélation
 library(knitr)       # tableaux
-<<<<<<< HEAD:projet.qmd
 library(pastecs)     # tableaux descriptifs
-library(dplyr)       # manipulation de données (%>%, select)
-library(tidyr)       # mise en forme des données (pivot_longer)
-=======
-library(pastecs)     # Tableaux descriptifs
-library(tidyverse)
->>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
+library(tidyverse)   # manipulation et mise en forme des données
 
 # Importation des données (le fichier doit être dans le même dossier que ce document)
 bonheur <- read.csv("bonheur_2021.csv")
 ```
-
 
 [**Master 1 MAS - Université de Rennes**](https://eco.univ-rennes.fr/master-mathematiques-appliquees-statistique)
 
@@ -68,7 +41,7 @@ Si cette réflexion vise d'abord l'épanouissement personnel, elle éclaire dire
 
 Depuis les travaux de Richard Easterlin en 1974 (cités par Di Tella et al., 2003 ; Senik, 2014), un courant entier de la littérature cherche à compléter cette approche en s'intéressant directement au bien-être déclaré par les habitants. Comme le synthétise Claudia Senik (2014) dans *L'Économie du bonheur*, ces données subjectives issues d'enquêtes standardisées ne relèvent pas seulement de la psychologie : elles obéissent à des régularités empiriques mesurables, à commencer par une relation positive mais concave entre niveau de revenu et satisfaction de vie d'un pays à l'autre. Dans ce travail, nous nous demandons dans quelle mesure les écarts de satisfaction de vie entre pays en 2021 s'expliquent par des facteurs macroéconomiques, sanitaires, démographiques et institutionnels.
 
-L'intérêt de ce sujet tient d'abord au contexte particulier de l'année 2021, marquée par les suites économiques et sociales de la pandémie de Covid-19, avec des situations très contrastées selon les pays en matière d'emploi, d'inflation ou de protection sociale. Sur le plan économique, comprendre ce qui pèse réellement sur la satisfaction moyenne d'une population aide à arbitrer entre plusieurs priorités publiques : faut-il privilégier la croissance du revenu par habitant, la lutte contre le chômage et la hausse des prix, l'investissement dans la santé ou encore la qualité des institutions ?
+L'intérêt de ce sujet tient d'abord au contexte particulier de l'année 2021, marquée par les suites économiques et sociales de la pandémie de Covid-19, avec des situations très contrastées selon les pays en matière d'emploi, d'inflation ou de protection sociale. Sur le plan économique, comprendre ce qui pèse réellement sur la satisfaction moyenne d'une population aide à arbitrer entre plusieurs priorités publiques : faut-il privilier la croissance du revenu par habitant, la lutte contre le chômage et la hausse des prix, l'investissement dans la santé ou encore la qualité des institutions ?
 
 Pour construire nos hypothèses, nous nous appuyons sur deux références principales qui guident nos choix tout au long de l'étude. D'une part, le chapitre 2 du *World Happiness Report* (Helliwell et al., 2026) montre que plus des trois quarts des différences internationales d'évaluation de vie s'expliquent par six grands facteurs : le logarithme du PIB par habitant, le soutien social, l'espérance de vie en bonne santé, la liberté de faire ses choix de vie, la générosité et la perception de la corruption. Toutefois, quatre de ces indicateurs provenant du même sondage que la mesure du bonheur, les auteurs soulignent le risque de biais lié à une source déclarative commune. Notre démarche consiste donc à mobiliser des indicateurs institutionnels objectifs externes (contrôle de la corruption, libertés civiles et droits politiques) et à compléter ce cadre par des variables macroéconomiques et démographiques. D'autre part, l'article de Di Tella, MacCulloch et Oswald (2003) établit qu'à revenu constant, la conjoncture pèse directement sur le bien-être national : une hausse du chômage (y compris via la crainte de perdre son emploi) ou de l'inflation dégrade la satisfaction déclarée, tandis qu'un système de protection sociale généreux tend à atténuer le coût de ces chocs. Les auteurs valident également la fiabilité des scores de bonheur en montrant qu'ils sont négativement liés aux taux nationaux de suicide.
 
@@ -125,11 +98,8 @@ Une fois le modèle estimé, nous réalisons plusieurs tests pour évaluer sa qu
 Enfin, trois points de vigilance portant sur les résidus et les variables explicatives peuvent nous amener à ajuster la méthode d'estimation :
 
 - La normalité des résidus : nous vérifions si les résidus suivent une loi normale grâce au test de Shapiro-Wilk (l'hypothèse nulle est la normalité des résidus).
-
 - L'homoscédasticité : si les erreurs n'ont pas toutes la même variance, le modèle présente de l'hétéroscédasticité, ce qui fausse les écarts-types habituels. Pour la détecter, nous effectuons le test de Breusch-Pagan et le test de White (l'hypothèse nulle est l'homoscédasticité). En cas d'hétéroscédasticité, deux solutions existent : la méthode des moindres carrés généralisés (MCG), qui pondère les observations et modifie les coefficients (mais suppose de connaître la forme de la variance), ou la correction de White, qui conserve les coefficients des MCO et corrige uniquement les écarts-types pour fiabiliser les tests de significativité.
-
-- La colinéarité : nos variables explicatives ne doivent pas être trop corrélées entre elles, sinon leurs effets se mélangent et les coefficients deviennent instables. 
-
+- La colinéarité : nos variables explicatives ne doivent pas être trop corrélées entre elles, sinon leurs effets se mélangent et les coefficients deviennent instables.
 
 Notons enfin que nos données portent sur différents pays observés à une même date (année 2021) : il n'y a donc pas d'ordre temporel entre les observations et nous ne testons pas l'autocorrélation des erreurs (test de Durbin-Watson), qui n'a de sens que pour des séries temporelles.
 
@@ -151,7 +121,7 @@ Pour expliquer les écarts entre pays à partir d'indicateurs objectifs et macro
 Deux variables supplémentaires figurent dans la table de départ en vue des analyses complémentaires présentées en fin de rapport : l'indice de développement humain (compris entre 0 et 1), qui agrège revenu, santé et éducation, et le taux brut de mortalité par suicide (en nombre de décès pour 100 000 habitants). Le Tableau 1 récapitule l'ensemble de ces séries, leurs définitions, leurs unités et leurs organismes producteurs.
 
 | Code de la série | Définition | Unité | Source |
-|:---|:---|:--:|---:|
+|:----------------------|:----------------|:---------------:|----------------:|
 | Cantril Ladder | Score national moyen d'évaluation de la vie (variable à expliquer) | Note de 0 à 10 | World Happiness Report (*Gallup World Poll*) |
 | NY.GDP.PCAP.PP.KD | PIB par habitant en parité de pouvoir d'achat (prix constants 2021) | Dollars int. 2021 | Banque mondiale (WDI) |
 | WHOSIS_000002 | Espérance de vie en bonne santé à la naissance | Années | OMS (*Global Health Observatory*) |
@@ -171,41 +141,33 @@ Deux variables supplémentaires figurent dans la table de départ en vue des ana
 
 Avant d'effectuer de quelconques analyses, nous avons dû effectuer du prétraitement sur nos données, à cause de valeurs manquantes et de deux variables fortement corrélées.
 
-<<<<<<< HEAD:projet.qmd
 ```{r pretraitement, include=FALSE, echo=FALSE}
 # Taux de corrélation entre les deux variables est de 95% :
 cor(bonheur$Civil_Liberties, bonheur$Political_Rights, use = "complete.obs")
 liberties <- cbind(bonheur$Civil_Liberties, bonheur$Political_Rights)
-=======
-```{r include=FALSE, echo=FALSE}
-
-#Taux de corrélation entre les deux variables est de 95% : 
-cor(bonheur$Civil_Liberties,bonheur$Political_Rights, use = "complete.obs")
-liberties <- cbind(bonheur$Civil_Liberties,bonheur$Political_Rights)
->>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 
 # Calcule l'ACP en ne gardant que la 1re dimension
 liberties_pca <- PCA(liberties, ncp = 1, graph = FALSE)
-liberties_pca\$eig
+liberties_pca$eig
 
 data <- bonheur
 # Extrait la 1re composante sous forme de vecteur numérique et la rajoute dans la table en tant que variable liberte
-data\$liberte <- liberties_pca$ind$coord[, 1]
+data$liberte <- liberties_pca$ind$coord[, 1]
 
 # Suppression des anciennes variables
-data\$Political_Rights <- NULL
-data\$Civil_Liberties <- NULL
+data$Political_Rights <- NULL
+data$Civil_Liberties <- NULL
 names(data)
 
 # Nombre et proportion de valeurs manquantes pour la variable taxe
-sum(is.na(data\$Tax_Revenue_PIB))
+sum(is.na(data$Tax_Revenue_PIB))
 sum(is.na(data$Tax_Revenue_PIB)) / length(data$bonheur)
 
-data\$Tax_Revenue_PIB <- NULL
+data$Tax_Revenue_PIB <- NULL
 names(data)
 
 # On enlève également la variable Suicide_taux_100k car elle apparaît plus comme une conséquence plutôt qu'une cause
-data\$Suicide_taux_100k <- NULL
+data$Suicide_taux_100k <- NULL
 names(data)
 
 # On regarde si notre jeu de données contient encore des valeurs manquantes
@@ -220,15 +182,15 @@ anyNA(data)
 # Enfin nous avons modifié la variable Taux_migration_annuel_net afin d'avoir une variable qualitative
 summary(data[["Taux_migration_annuel_net"]])
 
-data\$classe_migration <- cut(
+data$classe_migration <- cut(
   data[["Taux_migration_annuel_net"]],
   breaks = quantile(data[["Taux_migration_annuel_net"]], probs = seq(0, 1, 0.25), na.rm = TRUE),
   include.lowest = TRUE,
   labels = c("Q1", "Q2", "Q3", "Q4")
 )
-summary(data\$classe_migration)
+summary(data$classe_migration)
 
-data\$Taux_migration_annuel_net <- NULL
+data$Taux_migration_annuel_net <- NULL
 ```
 
 **Variable des recettes fiscales.** Nous avons supprimé la variable « taxe » car elle contenait trop de valeurs manquantes (26.8% des pays). Nous avons préféré ne pas utiliser d'autres méthodes pour la conserver car cela aurait trop impacté notre modèle :
@@ -254,16 +216,8 @@ Notre jeu de données contient : Des indicateurs à dispersion modérée : Le sc
 
 Des variables fortement asymétriques à droite : Le PIB_hab (médiane : 17 846 ; moyenne : 26 392 ; maximum : 136 772), le taux_chomage (médiane : 5,65 % ; moyenne : 7,55 % ; maximum : 34,01 %) et surtout le taux_inflation (médiane : 3,84 % ; moyenne : 7,09 % ; maximum : 154,76 %) subissent l'influence de valeurs extrêmes élevées.
 
-<<<<<<< HEAD:projet.qmd
-```{r desc-globale}
+```{r desc-globale, include=FALSE, echo=FALSE}
 # Première analyse
-=======
-```{r include=FALSE, echo=FALSE}
-
-#Première analyse
-
-#head(data)
->>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 NROW(data)
 NCOL(data)
 names(data)
@@ -271,8 +225,7 @@ lapply(data, class)
 summary(data[-1])
 ```
 
-```{r include=FALSE, echo=FALSE}
-
+```{r desc-migration, include=FALSE, echo=FALSE}
 cat("Analyse du bonheur en fonction des classes migratoires\n\n")
 tapply(data$bonheur, data$classe_migration, summary)
 
@@ -293,10 +246,7 @@ Taux de chômage et classes migratoires : Le taux de chômage varie peu selon le
 
 Ces trois croisements montrent que les pays du quatrième quartile migratoire se distinguent nettement par un niveau de richesse et un score de bonheur beaucoup plus élevés, tandis que le chômage ne permet pas de différencier les groupes. Pour la suite de notre modélisation, ces écarts justifient de tester des effets non linéaires (comme le logarithme du PIB par habitant) et de surveiller l'influence des pays atypiques.
 
-
-```{r echo=FALSE}
-
-
+```{r hist-variables, echo=FALSE}
 TD1_long <- data %>%
   select(bonheur, PIB_hab, esperance_vie, taux_chomage, taux_inflation, Controle_Corruption, IDH, liberte) %>%
   pivot_longer(
@@ -315,14 +265,8 @@ ggplot(TD1_long, aes(x = Valeur)) +
   ) +
   theme_minimal()
 
-<<<<<<< HEAD:projet.qmd
-data[which.max(data\$taux_inflation), ]
-data[which.max(data\$taux_chomage), ]
-=======
-#data[which.max(data$taux_inflation),]
-#data[which.max(data$taux_chomage),]
-
->>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
+# data[which.max(data$taux_inflation), ]
+# data[which.max(data$taux_chomage), ]
 ```
 
 Afin de disposer d'une vue générale de nos données, nous avons représenté la distribution de toutes nos variables quantitatives. L'observation de ces histogrammes permet de distinguer trois profils de répartition parmi les pays de notre échantillon :
@@ -334,15 +278,6 @@ Afin de disposer d'une vue générale de nos données, nous avons représenté l
 Ces graphiques confirment l'intérêt d'envisager une transformation logarithmique sur les variables les plus asymétriques (comme le revenu par habitant) et de rester attentifs à l'influence des pays atypiques lors de l'estimation de notre modèle linéaire.
 
 ## Analyse descriptive bivariée des données
-
-<<<<<<< HEAD:projet.qmd
-Vous devez décrire vos données vis à vis de votre variable à expliquer
-
-- corrélation vis à vis de Y
-- nuage de point vis à vis de Y
-- Corrélation entre les variables explicatives
-=======
->>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 
 ```{r bivar-nuages, echo=FALSE}
 g_pib_brut <- ggplot(data, aes(x = PIB_hab, y = bonheur)) +
@@ -410,11 +345,7 @@ Ces corrélations élevées entre variables explicatives risquent de provoquer u
 
 Présentation et interprétation des résultats obtenus : utiliser un tableau récapitulatif des modèles principaux testés
 
-<<<<<<< HEAD:projet.qmd
 ```{r mod-principal, echo=FALSE}
-=======
-```{r include=FALSE, echo=FALSE}
->>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
 mod_complet <- lm(bonheur ~ PIB_hab + esperance_vie + taux_chomage + taux_inflation + Controle_Corruption + IDH + classe_migration + liberte, data = data)
 
 summary(mod_complet)
@@ -444,8 +375,3 @@ Perspectives d'amélioration ou de recherche future
 
 - <https://ec.europa.eu/eurostat/fr/web/main/data>
 - <https://statistiques-locales.insee.fr/#c=home>
-<<<<<<< HEAD:projet.qmd
-=======
-
-\
->>>>>>> b5a17fb7283df1f63c6617965c59aa71df774371:projet.rmd
