@@ -192,7 +192,7 @@ data$Taux_migration_annuel_net <- NULL
 
 **Recettes fiscales.** Nous avons supprimé la variable des recettes fiscales car elle présentait trop de valeurs manquantes (26,8 % des pays, soit 40 observations). Les autres options auraient fragilisé l'estimation : supprimer tous les pays concernés aurait fait perdre plus d'un quart de l'échantillon, tandis qu'une imputation par la moyenne ou par simulation aurait artificiellement biaisé les relations.
 
-**Taux de suicide et indice de développement humain.** Nous avons retiré le taux de suicide du jeu de données dédié à la modélisation principale, car il reflète davantage une conséquence du mal-être qu'une cause du bonheur : l'inclure en variable explicative créerait un biais de causalité inverse. Il reste toutefois disponible dans la table brute pour l'analyse complémentaire. De même, nous gardons l'indice de développement humain (IDH) pour décrire les données et pour les analyses complémentaires, mais nous ne le mettons pas dans le modèle principal. Comme l'IDH est déjà calculé à partir du revenu et de l'espérance de vie, l'ajouter reviendrait à compter deux fois la même information.
+**Taux de suicide et indice de développement humain.** Nous avons retiré le taux de suicide du jeu de données dédié à la modélisation principale, car il reflète davantage une conséquence du mal-être qu'une cause du bonheur : l'inclure en variable explicative créerait un biais de causalité inverse. Il reste toutefois disponible dans la table brute pour l'analyse complémentaire.
 
 **Libertés civiles et droits politiques.** Ces deux indicateurs étant corrélés à 95 %, nous avons réalisé une analyse en composantes principales (ACP) et retenu uniquement le premier axe, qui résume 97,69 % de l'information commune. Ce nouvel indice synthétique de libertés réduit la dimension du modèle et élimine la colinéarité entre les deux séries initiales, même si son échelle devient moins directe à interpréter.
 
@@ -405,6 +405,8 @@ Enfin, la matrice de corrélation (Figure 5) résume les liens linéaires entre 
 
 ## Modélisation principale
 
+on va
+
 Présentation et interprétation des résultats obtenus : utiliser un tableau récapitulatif des modèles principaux testés
 
 ```{r mod-principal, echo=FALSE}
@@ -433,7 +435,26 @@ Contributions du mémoire, apports scientifiques et/ou applicatifs
 
 Perspectives d'amélioration ou de recherche future
 
-# Bibliographie - Source des données
 
-- <https://ec.europa.eu/eurostat/fr/web/main/data>
-- <https://statistiques-locales.insee.fr/#c=home>
+# Bibliographie - Sources des données
+
+## Références bibliographiques
+
+- Di Tella, R., MacCulloch, R. J., & Oswald, A. J. (2003). *The Macroeconomics of Happiness*. Review of Economics and Statistics, 85(4), 809-827.
+- Helliwell, J. F., Layard, R., Sachs, J. D., De Neve, J.-E., Aknin, L. B., & Wang, S. (2026). *World Happiness Report* (chapitre 2). Wellbeing Research Centre, University of Oxford.
+- Senik, C. (2014). *L'Économie du bonheur*. Éditions du Seuil / La République des idées.
+
+## Sources des données
+
+- **Score de bonheur (échelle de Cantril) :** [World Happiness Report – Dashboard](LIEN_A_COLLER) (données issues du *Gallup World Poll*, année 2021).
+- **PIB par habitant (PPA, dollars internationaux constants 2021) :** [Banque mondiale – WDI (`NY.GDP.PCAP.PP.KD`)](LIEN_A_COLLER).
+- **Indice de développement humain (IDH) :** [Human Development Index (HDI) by Country](LIEN_A_COLLER) (données issues du PNUD).
+- **Espérance de vie en bonne santé à la naissance :** [Organisation mondiale de la santé (OMS) – Healthy life expectancy](https://data.who.int/indicators/i/48D9B0C/C64284D).
+- **Taux de chômage total (% de la population active, estimation modélisée OIT) :** [Banque mondiale – WDI (`SL.UEM.TOTL.ZS`)](LIEN_A_COLLER).
+- **Taux d'inflation (prix à la consommation, % annuel) :** [Banque mondiale – WDI (`FP.CPI.TOTL.ZG`)](LIEN_A_COLLER).
+- **Contrôle de la corruption :** [Global Data Lab – Governance / Corruption](https://globaldatalab.org/governance/maps/fullsci/).
+- **Libertés civiles :** [Banque mondiale (Data360) / Freedom House – Civil Liberties (`FH_FIW_CL`)](https://data360.worldbank.org/en/indicator/FH_FIW_CL?view=map).
+- **Droits politiques :** [Banque mondiale (Data360) / Freedom House – Political Rights (`FH_FIW_PR`)](https://data360.worldbank.org/en/indicator/FH_FIW_PR).
+- **Recettes fiscales (% du PIB, variable écartée au nettoyage) :** [Banque mondiale (Data360) – Tax Revenue (`FP_TAX_REV`)](https://data360.worldbank.org/en/indicator/FP_TAX_REV?REVENUE_CATEGORY=_T&SECTOR=S13).
+- **Taux annuel de migration nette (pour 1 000 habitants) :** [Nations Unies / Our World in Data – Net migration rate](LIEN_A_COLLER).
+- **Taux brut de mortalité par suicide (pour 100 000 habitants, analyse complémentaire) :** [Organisation mondiale de la santé (OMS) – Suicide mortality rate](https://data.who.int/indicators/i/F08B4FD/16BBF41).
