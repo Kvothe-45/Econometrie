@@ -20,6 +20,7 @@ Pour la version R (original) :
 -RStudio
 
 Assurez-vous que les bibliothèques suivantes sont installées avant de compiler le document :
+
 install.packages(c(
   "rmdformats",
   "FactoMineR",
