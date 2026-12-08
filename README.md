@@ -1,7 +1,9 @@
 # À la recherche du bonheur : une analyse économétrique internationale (2021)
 
 Master 1 Mathématiques Appliquées, Statistique (MAS) — Université de Rennes
+
 Auteurs :  Clément Gérard & Sidney Dachez
+
 Année universitaire : 2026–2025
 
 ## Présentation du projet
