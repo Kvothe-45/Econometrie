@@ -29,99 +29,108 @@ library(tidyverse)   # manipulation et mise en forme des données
 bonheur <- read.csv("bonheur_2021.csv")
 ```
 
-[**Master 1 MAS - Université de Rennes**](https://eco.univ-rennes.fr/master-mathematiques-appliquees-statistique)
-
-[Pensez à numéroter vos tables et graphiques, cela vous permet de faire des rappels dans votre texte. Attention également au titre et à la bonne définition des axes. Chaque graphique est commenté, il est parfois préférable de les regrouper au sein d'une même fenêtre pour que le rapport soit plus agréable à lire. N'hésitez pas à faire des sélections de graphiques intéressants plutôt que de les présenter d'une manière mécanique. Il ne faut pas utiliser le code de vos variables dans vos commentaires mais revenir sur leur signification.]{style="color:red;"}
+[Master 1 MAS - Université de Rennes](https://eco.univ-rennes.fr/master-mathematiques-appliquees-statistique)
 
 # Introduction
 
-> « Le secret du bonheur ne consiste pas à rechercher toujours plus, mais à développer la capacité d'apprécier avec moins. » — Dan Millman
+## Contexte et problématique de l'étude
 
-Si cette réflexion vise d'abord l'épanouissement personnel, elle éclaire directement les impasses de nos modèles économiques. De la même façon qu'un individu ne trouve pas uniquement le bonheur dans l'accumulation de richesse, évaluer le niveau de développement d'un pays seulement à travers son produit intérieur brut (PIB) montre vite ses limites. Si la richesse matérielle produite par habitant reste un repère économique central, elle ne renseigne ni sur l'état de santé de la population, ni sur la sécurité de l'emploi, ni sur la qualité des institutions.
+> « Le secret du bonheur ne consiste pas à rechercher toujours plus, mais à développer la capacité d'apprécier avec moins. » (Dan Millman)
 
-Depuis les travaux de Richard Easterlin en 1974 (cités par Di Tella et al., 2003 ; Senik, 2014), un courant entier de la littérature cherche à compléter cette approche en s'intéressant directement au bien-être déclaré par les habitants. Comme le synthétise Claudia Senik (2014) dans *L'Économie du bonheur*, ces données subjectives issues d'enquêtes standardisées ne relèvent pas seulement de la psychologie : elles obéissent à des régularités empiriques mesurables, à commencer par une relation positive mais concave entre niveau de revenu et satisfaction de vie d'un pays à l'autre. Dans ce travail, nous nous demandons dans quelle mesure les écarts de satisfaction de vie entre pays en 2021 s'expliquent par des facteurs macroéconomiques, sanitaires, démographiques et institutionnels.
+Même si cette phrase parle d'abord d'épanouissement personnel, elle illustre bien une limite connue en économie. Tout comme l'argent ne suffit pas à résumer le bonheur d'un individu, le produit intérieur brut (PIB) ne suffit pas à mesurer le niveau de développement d'un pays. La richesse par habitant reste un indicateur utile, mais elle ne dit rien de l'état de santé de la population, du marché du travail ou du fonctionnement des institutions.
 
-L'intérêt de ce sujet tient d'abord au contexte particulier de l'année 2021, marquée par les suites économiques et sociales de la pandémie de Covid-19, avec des situations très contrastées selon les pays en matière d'emploi, d'inflation ou de protection sociale. Sur le plan économique, comprendre ce qui pèse réellement sur la satisfaction moyenne d'une population aide à arbitrer entre plusieurs priorités publiques : faut-il privilier la croissance du revenu par habitant, la lutte contre le chômage et la hausse des prix, l'investissement dans la santé ou encore la qualité des institutions ?
+Depuis les travaux de Richard Easterlin en 1974 (cités par Di Tella et al., 2003 ; Senik, 2014), de nombreux économistes complètent l'analyse classique en regardant directement le bien-être déclaré par les habitants dans des enquêtes internationales. Comme l'explique Claudia Senik (2014) dans *L'Économie du bonheur*, ces données subjectives ne relèvent pas uniquement de la psychologie : les pays plus riches affichent en moyenne des scores plus élevés, mais un même gain de revenu pèse davantage sur le bonheur d'un pays pauvre que sur celui d'un pays déjà très riche. Dans ce mémoire, nous cherchons donc à répondre à la question suivante : **dans quelle mesure les écarts de bonheur entre pays en 2021 s'expliquent-ils par des facteurs économiques, sanitaires, démographiques et institutionnels ?**
 
-Pour construire nos hypothèses, nous nous appuyons sur deux références principales qui guident nos choix tout au long de l'étude. D'une part, le chapitre 2 du *World Happiness Report* (Helliwell et al., 2026) montre que plus des trois quarts des différences internationales d'évaluation de vie s'expliquent par six grands facteurs : le logarithme du PIB par habitant, le soutien social, l'espérance de vie en bonne santé, la liberté de faire ses choix de vie, la générosité et la perception de la corruption. Toutefois, quatre de ces indicateurs provenant du même sondage que la mesure du bonheur, les auteurs soulignent le risque de biais lié à une source déclarative commune. Notre démarche consiste donc à mobiliser des indicateurs institutionnels objectifs externes (contrôle de la corruption, libertés civiles et droits politiques) et à compléter ce cadre par des variables macroéconomiques et démographiques. D'autre part, l'article de Di Tella, MacCulloch et Oswald (2003) établit qu'à revenu constant, la conjoncture pèse directement sur le bien-être national : une hausse du chômage (y compris via la crainte de perdre son emploi) ou de l'inflation dégrade la satisfaction déclarée, tandis qu'un système de protection sociale généreux tend à atténuer le coût de ces chocs. Les auteurs valident également la fiabilité des scores de bonheur en montrant qu'ils sont négativement liés aux taux nationaux de suicide.
+## Motivation et intérêt du sujet
 
-À partir de ces travaux, nous formulons les hypothèses suivantes : le revenu par habitant, l'espérance de vie en bonne santé, le contrôle de la corruption, les libertés civiles et politiques, les recettes fiscales (retenues au départ comme mesure de la capacité redistributive de l'État) et le solde migratoire net devraient exercer un effet positif sur le bonheur moyen d'un pays. À l'inverse, le taux de chômage et le taux d'inflation devraient avoir un impact négatif.
+L'année 2021 est intéressante à étudier car elle reste marquée par les conséquences économiques et sociales de la pandémie de Covid-19, avec des situations très différentes selon les pays en matière d'emploi, d'inflation ou de protection sociale. Sur le plan économique, mieux comprendre ce qui influence la satisfaction moyenne d'une population aide aussi à réfléchir aux priorités publiques : faut-il chercher avant tout la croissance du PIB par habitant, contenir le chômage et l'inflation, investir dans la santé ou renforcer la qualité des institutions ?
 
-L'objectif de ce projet est donc de constituer une base de données internationale cohérente sur 2021 en croisant plusieurs sources officielles, puis d'estimer le poids respectif de ces déterminants à l'aide d'un modèle de régression linéaire. En plus de cette estimation principale, nous vérifierons la robustesse de nos résultats face aux problèmes classiques rencontrés sur ce type de données par pays, comme la colinéarité entre variables, les valeurs extrêmes, l'hétéroscédasticité ou la forme non linéaire du revenu. Nous compléterons enfin le travail par deux autres analyses : une comparaison avec l'indice de développement humain (IDH) et l'étude du lien entre bonheur déclaré et mortalité par suicide.
+## Questions de recherche et hypothèses
 
-Ce rapport s'organise en quatre parties. La section 2 présente le cadre méthodologique, l'équation économétrique et la méthode des moindres carrés ordinaires. La section 3 décrit le cadre des données, le prétraitement réalisé ainsi que les analyses descriptives univariées et bivariées. La section 4 détaille et discute les résultats de la modélisation, les tests de robustesse et les analyses complémentaires. Enfin, la section 5 synthétise les principaux enseignements de l'étude et en présente les limites.
+Pour choisir nos variables et poser nos hypothèses, nous nous appuyons sur deux références principales. La première est le chapitre 2 du *World Happiness Report* (Helliwell et al., 2026), qui montre que plus des trois quarts des écarts de bonheur entre pays sont expliqués par six facteurs : le logarithme du PIB par habitant, le soutien social, l'espérance de vie en bonne santé, la liberté de faire ses choix, la générosité et la perception de la corruption. Comme quatre de ces six variables viennent du même sondage que le score de bonheur, les auteurs signalent un risque de biais. Nous avons donc choisi d'utiliser des indicateurs institutionnels externes (contrôle de la corruption, libertés civiles et droits politiques) et d'y ajouter des variables économiques et démographiques.
+
+La seconde référence est l'article de Di Tella, MacCulloch et Oswald (2003), qui montre qu'à revenu égal, la situation économique pèse directement sur le bien-être national. Une hausse du chômage (qui inquiète aussi les personnes qui ont un emploi) ou une hausse des prix fait baisser la satisfaction déclarée, alors qu'une protection sociale plus généreuse amortit ces difficultés. Les auteurs vérifient également que les scores de bonheur sont cohérents avec la réalité en montrant qu'ils varient en sens inverse des taux nationaux de suicide.
+
+À partir de ces lectures, nous attendons un effet positif du revenu par habitant, de l'espérance de vie en bonne santé, du contrôle de la corruption, des libertés civiles et politiques, des recettes fiscales (prises au départ comme indicateur de la capacité redistributive de l'État) et du solde migratoire net. À l'inverse, le taux de chômage et le taux d'inflation devraient avoir un effet négatif sur le bonheur moyen.
+
+## Objectifs et contributions du projet
+
+Notre objectif est d'abord de réunir une base de données internationale cohérente sur l'année 2021 à partir de plusieurs sources officielles, puis d'estimer le poids de chaque facteur grâce à une régression linéaire. Nous vérifierons ensuite si nos résultats tiennent face aux problèmes habituels sur des données par pays (variables corrélées entre elles, pays atypiques, variance inégale des erreurs ou relation non linéaire avec le revenu). Enfin, nous prolongerons l'étude avec deux analyses complémentaires : une comparaison avec l'indice de développement humain (IDH) et l'examen du lien entre bonheur déclaré et mortalité par suicide.
+
+## Plan du projet
+
+Le rapport suit quatre grandes étapes. La section 2 présente la méthodologie, l'équation du modèle et l'estimation par les moindres carrés ordinaires (MCO). La section 3 décrit les données, le nettoyage effectué et les analyses descriptives univariées et bivariées. La section 4 expose les résultats des régressions, les tests de robustesse et les analyses complémentaires. La section 5 résume les principaux résultats et revient sur les limites de notre travail.
 
 # Cadre méthodologique
 
-## Le modèle de régression linéaire et l'estimation par les MCO
+## Le modèle de régression linéaire
 
-Afin d'expliquer le bonheur à travers différentes variables, nous avons mis en place un modèle de régression linéaire multiple. Autrement dit, nous construisons une équation qui exprime le score de bonheur en fonction d'une constante $\beta_0$, additionnée à des coefficients $\beta_1, \beta_2, \dots, \beta_p$ chacun associés à une variable explicative différente $X_{1i}, X_{2i}, \dots, X_{pi}$ (par exemple la richesse du pays ou l'espérance de vie en bonne santé). Notre modèle contient tout de même un terme d'erreur aléatoire $\varepsilon_i$, qui correspond à la part du bonheur que nos variables n'arrivent pas à expliquer :
+Afin d'expliquer le bonheur à travers différentes variables, nous avons mis en place une régression linéaire. Autrement dit, nous avons construit une équation qui permet de déterminer le bonheur en fonction d'une constante $\beta_0$, additionnée à des coefficients $\beta_1, \beta_2, \dots$ qui sont chacun associés à une variable explicative différente $X_{1i}, X_{2i}, \dots$ (par exemple la richesse du pays ou l'espérance de vie). Notre modèle contient tout de même des erreurs, représentées par la variable aléatoire $\varepsilon_i$ : elles correspondent à la part du bonheur que nos variables n'arrivent pas à expliquer.
 
 $$Y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \cdots + \beta_p X_{pi} + \varepsilon_i$$
 
-où $Y_i$ est le score national moyen de bonheur du pays $i$.
+où $Y_i$ est le score de bonheur du pays $i$.
 
-Le choix de la régression linéaire s'explique par la nature de notre variable à expliquer. Alors que Di Tella, MacCulloch et Oswald (2003) recourent à un modèle *Probit* ordonné pour traiter des réponses individuelles réparties en quelques catégories ordonnées, nous travaillons ici sur une moyenne nationale continue comprise entre 0 et 10. L'estimation par les moindres carrés ordinaires (MCO) est donc directement adaptée et rejoint la méthode employée dans le *World Happiness Report* (Helliwell et al., 2026). Elle consiste à minimiser la somme des carrés des résidus, c'est-à-dire la somme des écarts au carré entre les valeurs observées $Y_i$ et les valeurs prédites par notre modèle $\hat{Y}_i$.
+Afin de trouver les coefficients $\beta$, nous avons utilisé la méthode d'estimation des moindres carrés ordinaires (MCO). Elle consiste à minimiser la somme des carrés des erreurs de notre modèle, c'est-à-dire à minimiser la somme des écarts au carré entre les valeurs produites par notre modèle et les valeurs réelles.
 
 Cette méthode repose sur plusieurs hypothèses :
 
-1.  Linéarité : le bonheur s'écrit bien comme une combinaison linéaire des variables explicatives (éventuellement transformées), augmentée d'une erreur.
-2.  Absence de colinéarité parfaite : aucune variable explicative ne peut s'écrire exactement comme une combinaison linéaire des autres.
-3.  Erreurs centrées : les erreurs sont en moyenne nulles, $E(\varepsilon \mid X) = 0$.
-4.  Erreurs non corrélées et de variance constante : $V(\varepsilon \mid X) = \sigma^2 I_n$. Autrement dit, la covariance entre les erreurs de deux pays différents est nulle et la variance des erreurs est la même pour tous les pays (homoscédasticité).
-5.  Normalité des erreurs : $\varepsilon \mid X \sim \mathcal{N}(0, \sigma^2 I_n)$. Cette hypothèse n'est pas nécessaire pour calculer les coefficients, mais elle l'est pour que les tests statistiques et les intervalles de confiance soient exacts à taille d'échantillon finie.
+1.  **Linéarité** : le bonheur s'écrit bien comme une combinaison linéaire des variables explicatives, plus une erreur.
+2.  **Pas de colinéarité parfaite** : aucune variable explicative ne peut s'écrire exactement à partir des autres.
+3.  **Erreurs centrées** : les erreurs sont en moyenne nulles, $E(\varepsilon \mid X) = 0$.
+4.  **Erreurs non corrélées et de variance constante** : $V(\varepsilon \mid X) = \sigma^2 I_n$. Autrement dit, la covariance entre les erreurs de deux pays différents est nulle et la variance des erreurs est la même pour tous les pays (homoscédasticité).
+5.  **Normalité des erreurs** : $\varepsilon \mid X \sim \mathcal{N}(0, \sigma^2 I_n)$. Cette hypothèse n'est pas nécessaire pour calculer les coefficients, mais elle l'est pour que les tests et les intervalles de confiance soient exacts.
 
 Lorsque les hypothèses 1 à 4 sont respectées, l'estimateur des MCO est sans biais, c'est-à-dire que $E(\hat\beta) = \beta$ (en moyenne, nous retrouvons les vrais coefficients), et il est de variance minimale parmi les estimateurs linéaires sans biais (théorème de Gauss-Markov).
 
-Après nettoyage de la base de données (détaillé en section 3.2), notre modèle initial retient sept facteurs explicatifs et s'écrit :
+Notre modèle initial est donc le suivant :
 
-$$\text{Bonheur}_i = \beta_0 + \beta_1 \text{PIB}_i + \beta_2 \text{EspVie}_i + \beta_3 \text{Chômage}_i + \beta_4 \text{Inflation}_i + \beta_5 \text{Corruption}_i + \beta_6 \text{Libertés}_i + \sum_{k=2}^{4} \gamma_k \mathbb{1}_{\{\text{Mig}_i = Q_k\}} + \varepsilon_i$$
+$$\text{Bonheur}_i = \beta_0 + \beta_1 \text{PIB}_i + \beta_2 \text{EspVie}_i + \beta_3 \text{Chômage}_i + \beta_4 \text{Inflation}_i + \beta_5 \text{Corruption}_i $$ 
+$$+ \beta_6 \text{Libertés}_i + \beta_7 \text{MigQ2}_i + \beta_8 \text{MigQ3}_i + \beta_9 \text{MigQ4}_i + \varepsilon_i$$
 
-où $\text{Libertés}_i$ désigne l'indice synthétique issu de l'ACP sur les libertés civiles et les droits politiques, et $\mathbb{1}_{\{\text{Mig}_i = Q_k\}}$ sont des variables indicatrices représentant les quartiles du solde migratoire net (le premier quartile $Q_1$ servant de référence). Trois variables présentes dans la base initiale ne figurent pas dans cette équation principale : les recettes fiscales, écartées en raison d'un trop grand nombre de données manquantes ; l'indice de développement humain (IDH), réservé aux analyses complémentaires pour éviter une redondance mécanique avec le PIB par habitant et l'espérance de vie ; et le taux de suicide, qui pose un problème de causalité inverse et sera également étudié à part. Enfin, la pertinence d'une transformation logarithmique du PIB par habitant ($\ln(\text{PIB}_i)$) sera évaluée à partir de l'analyse descriptive bivariée.
+où $\text{Libertés}_i$ est la variable issue de l'ACP et $\text{MigQ2}_i, \text{MigQ3}_i, \text{MigQ4}_i$ sont les variables indicatrices des classes migratoires (le quartile $Q_1$ servant de référence).
 
-## Stratégie de sélection et de validation du modèle
+Néanmoins, nous avons réalisé par la suite plusieurs tests afin de déterminer le meilleur modèle possible.
 
-Une fois le modèle estimé, nous réalisons plusieurs tests pour évaluer sa qualité, sélectionner les variables les plus pertinentes et vérifier la validité des hypothèses des MCO.
+**Le coefficient de détermination** $R^2$ ajusté. La première mesure que nous avons utilisée pour juger la performance de nos modèles est le $R^2$ ajusté. Il est inférieur ou égal à 1 et indique la part de la variation du bonheur expliquée par notre modèle : plus il est proche de 1, mieux le modèle explique le bonheur. La version « ajustée » tient compte du nombre de variables, ce qui évite qu'un modèle soit avantagé simplement parce qu'il contient beaucoup de variables.
 
-**Les tests de significativité et la qualité d'ajustement.** Pour chaque variable explicative, nous utilisons le test de Student ($t$) afin de vérifier si son coefficient est statistiquement différent de zéro (effet propre significatif sur le bonheur). La significativité d'ensemble du modèle est contrôlée par le test global de Fisher ($F$). Parallèlement, la première mesure utilisée pour comparer la performance des modèles est le coefficient de détermination $R^2$ ajusté : inférieur ou égal à 1, il indique la part de la variation du bonheur expliquée par le modèle tout en tenant compte du nombre de variables, ce qui évite de favoriser artificiellement un modèle trop chargé.
+**Le test de modèles emboîtés (test de Fisher).** Nous l'avons utilisé pour déterminer si notre modèle initial contenait trop de variables explicatives. Le principe est de comparer le modèle complet à un modèle plus petit (dont les variables sont toutes contenues dans le complet). L'hypothèse nulle est que les variables retirées n'ont aucun effet sur le bonheur : si elle n'est pas rejetée, le modèle plus petit est préférable.
 
-**Le test de modèles emboîtés (test de Fisher).** Nous l'utilisons pour déterminer si le modèle complet contient trop de variables explicatives. Le principe consiste à comparer le modèle complet à un modèle réduit (dont toutes les variables sont contenues dans le modèle complet). L'hypothèse nulle est que les variables retirées n'ont conjointement aucun effet sur le bonheur : si elle n'est pas rejetée, le modèle plus petit est préférable.
+**Les valeurs extrêmes.** Afin de repérer des individus atypiques (outliers), nous avons utilisé la distance de Cook, qui mesure l'influence de chaque pays sur les résultats du modèle (c'est-à-dire de combien les coefficients changeraient si ce pays était retiré). Nous avons repéré ces pays graphiquement, puis nous avons étudié l'impact du retrait de ceux dont l'influence était trop forte (seuil usuel : $4/n$, où $n$ est le nombre de pays).
 
-**La sélection des variables.** Nous utilisons un algorithme pas à pas mixant les méthodes *backward* et *forward*, en comparant les modèles à l'aide du critère BIC (complété par l'AIC). Ce critère récompense les modèles qui expliquent bien la variation du bonheur, tout en pénalisant ceux qui comportent trop de variables afin d'éviter le surapprentissage : plus le BIC est petit, meilleur est le modèle.
+**La sélection des variables.** Nous avons utilisé un algorithme mixant les méthodes backward et forward, en comparant les modèles à l'aide du critère BIC. Ce critère récompense les modèles qui expliquent bien la variation du bonheur, tout en pénalisant ceux qui comportent trop de variables, afin de ne pas tomber dans le surapprentissage. **Plus le BIC est petit, meilleur est le modèle.**
 
-- La méthode *backward* (descendante) part du modèle complet, calcule le BIC de chaque modèle obtenu en retirant une variable, retient celui dont le BIC est le plus faible, puis recommence jusqu'à ce qu'aucun retrait n'améliore le BIC.
-- La méthode *forward* (ascendante) fait l'inverse : on part d'un modèle ne contenant que la constante et on ajoute pas à pas la variable qui améliore le plus le BIC, jusqu'à ce qu'aucun ajout ne l'améliore.
-- La méthode mixte (*both*) alterne les deux : à chaque étape, elle peut ajouter une variable ou en retirer une.
+- La méthode **backward** part du modèle complet, calcule le BIC de chaque modèle obtenu en retirant une variable, retient celui dont le BIC est le plus faible, puis recommence jusqu'à ce que plus aucun retrait n'améliore le BIC.
+- La méthode **forward** fait l'inverse : nous partons d'un modèle ne contenant que la constante et nous ajoutons pas à pas la variable qui améliore le plus le BIC, jusqu'à ce qu'aucun ajout ne l'améliore.
+- La méthode **mixte** (both) alterne les deux : à chaque étape, elle peut ajouter une variable ou en retirer une.
 
-**Les valeurs extrêmes.** Afin de repérer des pays atypiques susceptibles de peser fortement sur les résultats, nous utilisons la distance de Cook, qui mesure l'influence de chaque observation sur les coefficients estimés (de combien ils changeraient si ce pays était retiré). Nous repérons graphiquement les pays dépassant le seuil usuel de $4/n$ (où $n$ est le nombre de pays), puis nous vérifions la sensibilité de nos estimations en comparant les résultats avec et sans ces observations influentes.
+Trois points de vigilance pourraient nous inciter à changer de méthode :
 
-Enfin, trois points de vigilance portant sur les résidus et les variables explicatives peuvent nous amener à ajuster la méthode d'estimation :
+- **La normalité** : nous vérifions si les résidus (les erreurs estimées) suivent une loi normale grâce au test de Shapiro-Wilk. L'hypothèse nulle est que les résidus sont normaux.
+- **L'homoscédasticité** : si les erreurs n'ont pas toutes la même variance, nous avons un problème d'hétéroscédasticité. Pour le détecter, nous avons effectué le test de Breusch-Pagan et le test de White (l'hypothèse nulle est l'homoscédasticité). En cas d'hétéroscédasticité, il existe deux solutions : la méthode des moindres carrés généralisés (MCG), qui pondère les observations et modifie donc les coefficients (mais qui demande de connaître la forme de la variance), ou la correction de White, qui conserve les coefficients des MCO et corrige seulement leurs écarts-types, donc la lecture des tests de significativité.
+- **La colinéarité** : nos variables explicatives ne doivent pas être trop corrélées entre elles, sinon leurs effets se mélangent et les coefficients deviennent instables.
 
-- La normalité des résidus : nous vérifions si les résidus suivent une loi normale grâce au test de Shapiro-Wilk (l'hypothèse nulle est la normalité des résidus).
-- L'homoscédasticité : si les erreurs n'ont pas toutes la même variance, le modèle présente de l'hétéroscédasticité, ce qui fausse les écarts-types habituels. Pour la détecter, nous effectuons le test de Breusch-Pagan et le test de White (l'hypothèse nulle est l'homoscédasticité). En cas d'hétéroscédasticité, deux solutions existent : la méthode des moindres carrés généralisés (MCG), qui pondère les observations et modifie les coefficients (mais suppose de connaître la forme de la variance), ou la correction de White, qui conserve les coefficients des MCO et corrige uniquement les écarts-types pour fiabiliser les tests de significativité.
-- La colinéarité : nos variables explicatives ne doivent pas être trop corrélées entre elles, sinon leurs effets se mélangent et les coefficients deviennent instables.
-
-Notons enfin que nos données portent sur différents pays observés à une même date (année 2021) : il n'y a donc pas d'ordre temporel entre les observations et nous ne testons pas l'autocorrélation des erreurs (test de Durbin-Watson), qui n'a de sens que pour des séries temporelles.
+Nos données sont des données de pays à une date donnée (données en coupe transversale) : il n'y a donc pas d'ordre temporel entre les observations et nous ne testons pas l'autocorrélation des erreurs (test de Durbin-Watson), qui n'a de sens que pour des séries temporelles.
 
 # Analyse des données
 
 ## Cadre des données
 
-L'étude porte sur des données recueillies pour la seule année 2021 et couvre l'ensemble des grandes régions du monde. L'individu statistique retenu est le pays. L'échantillon de départ compte 149 pays, ce qui correspond exactement au périmètre géographique couvert par le *World Happiness Report 2021*. Chaque ligne de la base rassemble donc les indicateurs économiques, sanitaires, démographiques et institutionnels d'un même pays pour cette année, issus de plusieurs organismes internationaux.
+L'étude porte sur des données recueillies pour la seule année 2021 et couvre l'ensemble des grandes régions du monde. L'individu statistique retenu est le pays. L'échantillon de départ compte 149 pays, ce qui correspond exactement au périmètre géographique du *World Happiness Report 2021*. Chaque ligne de la base rassemble les indicateurs économiques, sanitaires, démographiques et institutionnels d'un même pays pour cette année, issus de plusieurs organismes internationaux.
 
-La variable que nous cherchons à expliquer est le score national moyen de bonheur, issu du *Gallup World Poll* et publié dans le *World Happiness Report*. Chaque année, l'institut Gallup interroge un échantillon d'environ 1 000 personnes par pays, puis applique une pondération afin de construire une moyenne nationale représentative de la population résidente. Si le rapport suit trois dimensions du bien-être subjectif (les évaluations de vie, les émotions positives et les émotions négatives), le classement mondial repose uniquement sur les évaluations de vie mesurées par l'échelle de Cantril : les personnes interrogées doivent situer leur vie actuelle sur une échelle allant de 0 (la pire vie possible) à 10 (la meilleure vie possible). Ce choix suit la pratique du *World Happiness Report*, qui privilégie cette évaluation globale aux émotions ressenties la veille, jugées plus instables d'un jour à l'autre. Précisons également que ce classement ne correspond pas à un indice composite calculé à partir de variables économiques, mais reflète directement les réponses des individus ; les six facteurs du rapport (logarithme du PIB par habitant, soutien social, espérance de vie en bonne santé, liberté de choix, générosité et perception de la corruption) n'interviennent qu'a posteriori dans une régression explicative.
+La variable que nous cherchons à expliquer est le score national moyen de bonheur, issu du *Gallup World Poll* et publié dans le *World Happiness Report*. Chaque année, l'institut Gallup interroge environ 1 000 personnes par pays, puis applique une pondération pour obtenir une moyenne nationale représentative de la population résidente. Le rapport suit trois dimensions du bien-être : les évaluations de vie, les émotions positives et les émotions négatives. Le classement mondial repose toutefois uniquement sur l'évaluation de vie, mesurée par l'échelle de Cantril : chaque personne note sa vie actuelle de 0 (la pire vie possible) à 10 (la meilleure vie possible). Le rapport privilégie cette note globale aux émotions de la veille, jugées trop variables d'un jour à l'autre. Ce classement n'est donc pas un score fabriqué à partir de critères économiques, mais la moyenne directe des réponses des habitants ; les six facteurs présentés en introduction servent seulement ensuite à expliquer ces scores dans une régression.
 
-Pour expliquer les écarts entre pays à partir d'indicateurs objectifs et macroéconomiques, nous avons initialement collecté neuf séries couvrant quatre dimensions, toutes exprimées en grandeurs rapportées à la taille du pays afin d'autoriser les comparaisons internationales :
+Pour expliquer ces écarts avec des indicateurs objectifs, nous avons collecté neuf séries réparties en quatre thèmes. Elles sont toutes rapportées à la taille ou à la population du pays pour pouvoir comparer les pays entre eux :
 
 1.  Macroéconomie : la richesse matérielle est mesurée par le PIB par habitant en parité de pouvoir d'achat (PPA) et en dollars internationaux constants de 2021, afin de neutraliser les écarts de niveau des prix entre pays.
-2.  Conjoncture et action publique : le taux de chômage (en pourcentage de la population active), le taux d'inflation annuel des prix à la consommation (en pourcentage) et les recettes fiscales rapportées au PIB (en pourcentage du PIB). Cette dernière variable fera l'objet d'un arbitrage lors du nettoyage des données en raison d'un nombre élevé de valeurs manquantes.
+2.  Conjoncture et action publique : le taux de chômage (en pourcentage de la population active), le taux d'inflation annuel des prix à la consommation (en pourcentage) et les recettes fiscales rapportées au PIB (en pourcentage du PIB).
 3.  Santé et démographie : l'espérance de vie en bonne santé à la naissance (en années), qui mesure le nombre moyen d'années vécues sans incapacité majeure, et le taux annuel de migration nette (pour 1 000 habitants), qui reflète l'attractivité migratoire d'un territoire.
 4.  Institutions et gouvernance : le score de contrôle de la corruption de la Banque mondiale, gradué de 0 (corruption très élevée) à 100 (intégrité maximale), ainsi que les deux indicateurs de *Freedom House* mesurant respectivement les libertés civiles (sur 60) et les droits politiques (sur 40, avec des valeurs pouvant descendre jusqu'à -2 dans les régimes les plus répressifs).
 
-Deux variables supplémentaires figurent dans la table de départ en vue des analyses complémentaires présentées en fin de rapport : l'indice de développement humain (compris entre 0 et 1), qui agrège revenu, santé et éducation, et le taux brut de mortalité par suicide (en nombre de décès pour 100 000 habitants). Le Tableau 1 récapitule l'ensemble de ces séries, leurs définitions, leurs unités et leurs organismes producteurs.
+Deux variables supplémentaires figurent dans la table de départ en vue des analyses complémentaires de fin de rapport : l'indice de développement humain (compris entre 0 et 1), qui agrège revenu, santé et éducation, et le taux brut de mortalité par suicide (en nombre de décès pour 100 000 habitants). Le Tableau 1 récapitule l'ensemble de ces séries, leurs définitions, leurs unités et leurs sources.
 
 | Code de la série | Définition | Unité | Source |
-|:----------------------|:----------------|:---------------:|----------------:|
+|:-----------------|:-----------------|:----------------:|-----------------:|
 | Cantril Ladder | Score national moyen d'évaluation de la vie (variable à expliquer) | Note de 0 à 10 | World Happiness Report (*Gallup World Poll*) |
 | NY.GDP.PCAP.PP.KD | PIB par habitant en parité de pouvoir d'achat (prix constants 2021) | Dollars int. 2021 | Banque mondiale (WDI) |
 | WHOSIS_000002 | Espérance de vie en bonne santé à la naissance | Années | OMS (*Global Health Observatory*) |
@@ -139,7 +148,7 @@ Deux variables supplémentaires figurent dans la table de départ en vue des ana
 
 ## Prétraitement et nettoyage des données
 
-Avant d'effectuer de quelconques analyses, nous avons dû effectuer du prétraitement sur nos données, à cause de valeurs manquantes et de deux variables fortement corrélées.
+Avant de lancer nos analyses, nous avons nettoyé et préparé la base de données pour traiter les valeurs manquantes et la forte corrélation entre deux indicateurs institutionnels.
 
 ```{r pretraitement, include=FALSE, echo=FALSE}
 # Taux de corrélation entre les deux variables est de 95% :
@@ -157,94 +166,90 @@ data$liberte <- liberties_pca$ind$coord[, 1]
 # Suppression des anciennes variables
 data$Political_Rights <- NULL
 data$Civil_Liberties <- NULL
-names(data)
 
 # Nombre et proportion de valeurs manquantes pour la variable taxe
 sum(is.na(data$Tax_Revenue_PIB))
 sum(is.na(data$Tax_Revenue_PIB)) / length(data$bonheur)
 
 data$Tax_Revenue_PIB <- NULL
-names(data)
 
-# On enlève également la variable Suicide_taux_100k car elle apparaît plus comme une conséquence plutôt qu'une cause
+# On enlève également la variable Suicide_taux_100k du tableau principal (elle reste disponible dans 'bonheur' pour l'analyse complémentaire)
 data$Suicide_taux_100k <- NULL
-names(data)
 
-# On regarde si notre jeu de données contient encore des valeurs manquantes
-anyNA(data)
-sum(is.na(data))
-sum(!complete.cases(data))
-
-# Il en contient 10 donc nous supprimons les lignes (pays) concernées
+# Suppression des 10 pays comportant encore au moins une valeur manquante
 data <- na.omit(data)
-anyNA(data)
 
-# Enfin nous avons modifié la variable Taux_migration_annuel_net afin d'avoir une variable qualitative
-summary(data[["Taux_migration_annuel_net"]])
-
+# Découpage du solde migratoire net en quartiles
 data$classe_migration <- cut(
   data[["Taux_migration_annuel_net"]],
   breaks = quantile(data[["Taux_migration_annuel_net"]], probs = seq(0, 1, 0.25), na.rm = TRUE),
   include.lowest = TRUE,
   labels = c("Q1", "Q2", "Q3", "Q4")
 )
-summary(data$classe_migration)
 
 data$Taux_migration_annuel_net <- NULL
 ```
 
-**Variable des recettes fiscales.** Nous avons supprimé la variable « taxe » car elle contenait trop de valeurs manquantes (26.8% des pays). Nous avons préféré ne pas utiliser d'autres méthodes pour la conserver car cela aurait trop impacté notre modèle :
+**Recettes fiscales.** Nous avons supprimé la variable des recettes fiscales car elle présentait trop de valeurs manquantes (26,8 % des pays, soit 40 observations). Les autres options auraient fragilisé l'estimation : supprimer tous les pays concernés aurait fait perdre plus d'un quart de l'échantillon, tandis qu'une imputation par la moyenne ou par simulation aurait artificiellement biaisé les relations.
 
-- en supprimant les pays avec des données manquantes, nous aurions réduit trop fortement notre jeu de données, perdant près d'un quart de celui-ci.
-- remplacer les valeurs manquantes par la moyenne (ou par une autre méthode de simulation) aurait faussé notre modèle.
+**Taux de suicide et indice de développement humain.** Nous avons retiré le taux de suicide du jeu de données dédié à la modélisation principale, car il reflète davantage une conséquence du mal-être qu'une cause du bonheur : l'inclure en variable explicative créerait un biais de causalité inverse. Il reste toutefois disponible dans la table brute pour l'analyse complémentaire. De même, nous gardons l'indice de développement humain (IDH) pour décrire les données et pour les analyses complémentaires, mais nous ne le mettons pas dans le modèle principal. Comme l'IDH est déjà calculé à partir du revenu et de l'espérance de vie, l'ajouter reviendrait à compter deux fois la même information.
 
-**Variable de suicide.** Nous avons également retiré la variable du taux de suicide pour 100 000 habitants, car elle est plus une conséquence qu'une cause du bonheur : les personnes se suicident parce qu'elles ne sont pas heureuses, et non l'inverse. L'inclure dans le modèle reviendrait à expliquer le bonheur par lui-même.
+**Libertés civiles et droits politiques.** Ces deux indicateurs étant corrélés à 95 %, nous avons réalisé une analyse en composantes principales (ACP) et retenu uniquement le premier axe, qui résume 97,69 % de l'information commune. Ce nouvel indice synthétique de libertés réduit la dimension du modèle et élimine la colinéarité entre les deux séries initiales, même si son échelle devient moins directe à interpréter.
 
-**Variables de libertés.** Les libertés civiles et les droits politiques sont très fortement corrélés (corrélation de 95%). Nous avons donc réalisé une analyse en composantes principales (ACP) sur ces deux variables, et nous avons gardé uniquement la première composante, qui résume 97.69 % de leur information. Nous l'appelons « liberte ». Même si cela rend l'interprétation de cette nouvelle variable plus compliquée, cela permet de réduire le nombre de dimensions de notre modèle et d'éviter un problème de colinéarité.
-
-Notre jeu de données contenait encore 10 pays avec des données manquantes, nous avons donc décidé de les supprimer de notre dataset pour pouvoir effectuer des analyses facilement par la suite.
-
-Enfin, nous avons remplacé la variable Taux_migration_annuel_net par classe_migration qui regroupe les valeurs du taux de migration annuel en quartiles Q1(0-0.25), Q2(0.25-0.5), Q3(0.5-0.75) et Q4(0.75-1). Cela permet de regrouper plus facilement les pays en fonction de leur taux migratoire.
+**Valeurs manquantes résiduelles et solde migratoire.** Après ces choix, 10 pays comportaient encore au moins une donnée manquante ; nous les avons retirés afin de travailler sur un échantillon complet et homogène de 139 pays. Enfin, nous avons transformé le taux annuel de migration nette en une variable qualitative à quatre classes correspondant aux quartiles (de Q1, regroupant les pays à plus forte émigration nette, jusqu'à Q4, regroupant les pays à plus forte immigration nette), ce qui permet de comparer plus facilement différents profils migratoires.
 
 ## Analyse descriptive univariée des données
 
-Nous décrivons ici les données telles qu'elles seront utilisées dans la modélisation, après nettoyage, avec 139 pays, 8 variables explicatives (PIB_hab, esperance_vie, taux_chomage, taux_inflation, Controle_Corruption, IDH, classe_migration et liberte), 1 variable cible (bonheur) et une colonne contenant le nom des pays.
+Après nettoyage, notre base compte 139 pays. Elle rassemble la variable à expliquer (le score de bonheur), sept variables explicatives principales (PIB par habitant, espérance de vie en bonne santé, chômage, inflation, contrôle de la corruption, indice de libertés et classe migratoire) ainsi que l'IDH, conservé pour la suite. Toutes ces variables sont quantitatives continues, sauf le nom du pays (qualitative nominale) et la classe migratoire (qualitative ordinale).
 
-Toutes les variables sont quantitatives continues (numériques), à l'exception des noms des pays qui est une variable qualitative nominale et la classe_migration qui est qualitative ordinale (facteur).
+```{r desc-globale, echo=FALSE}
+vars_quanti <- c("bonheur", "PIB_hab", "esperance_vie", "taux_chomage",
+                 "taux_inflation", "Controle_Corruption", "liberte", "IDH")
 
-Notre jeu de données contient : Des indicateurs à dispersion modérée : Le score de bonheur s'étend de 2,52 à 7,84 (médiane : 5,58 ; moyenne : 5,57), suggérant une distribution relativement symétrique. L'IDH (médiane : 0,76 ; moyenne : 0,74) et l'esperance_vie (médiane : 63,58 ; moyenne : 62,64) présentent également des écarts limités entre moyenne et médiane.
+noms_fr <- c("Score de bonheur (0 à 10)",
+             "PIB par habitant (PPA, 2021)",
+             "Espérance de vie en bonne santé (années)",
+             "Taux de chômage (%)",
+             "Taux d'inflation (%)",
+             "Contrôle de la corruption (0 à 100)",
+             "Indice synthétique de libertés (ACP)",
+             "Indice de développement humain (0 à 1)")
 
-Des variables fortement asymétriques à droite : Le PIB_hab (médiane : 17 846 ; moyenne : 26 392 ; maximum : 136 772), le taux_chomage (médiane : 5,65 % ; moyenne : 7,55 % ; maximum : 34,01 %) et surtout le taux_inflation (médiane : 3,84 % ; moyenne : 7,09 % ; maximum : 154,76 %) subissent l'influence de valeurs extrêmes élevées.
+tab_desc <- data.frame(
+  Variable = noms_fr,
+  Moyenne = sapply(data[vars_quanti], mean),
+  Mediane = sapply(data[vars_quanti], median),
+  Ecart_type = sapply(data[vars_quanti], sd),
+  Minimum = sapply(data[vars_quanti], min),
+  Maximum = sapply(data[vars_quanti], max),
+  row.names = NULL
+)
 
-```{r desc-globale, include=FALSE, echo=FALSE}
-# Première analyse
-NROW(data)
-NCOL(data)
-names(data)
-lapply(data, class)
-summary(data[-1])
+kable(
+  tab_desc,
+  digits = 2,
+  col.names = c("Variable", "Moyenne", "Médiane", "Écart-type", "Minimum", "Maximum"),
+  caption = "Tableau 2 : Statistiques descriptives des variables quantitatives (139 pays)"
+)
 ```
 
-```{r desc-migration, include=FALSE, echo=FALSE}
-cat("Analyse du bonheur en fonction des classes migratoires\n\n")
-tapply(data$bonheur, data$classe_migration, summary)
+Le Tableau 2 met en évidence deux grands comportements parmi les variables quantitatives :
 
-cat("Analyse du PIB en fonction des classes migratoires\n\n")
-tapply(data$PIB_hab, data$classe_migration, summary)
+- Des indicateurs à distribution relativement équilibrée : le score de bonheur s'étend de 2,52 à 7,84 avec une médiane (5,58) quasi identique à la moyenne (5,57). L'indice de développement humain (médiane : 0,76 ; moyenne : 0,74) et l'espérance de vie en bonne santé (médiane : 63,58 ans ; moyenne : 62,64 ans) présentent également des écarts limités entre moyenne et médiane.
+- Des variables fortement asymétriques à droite : le PIB par habitant (médiane : 17 846 ; moyenne : 26 392 ; maximum : 136 772), le taux de chômage (médiane : 5,65 % ; moyenne : 7,55 % ; maximum : 34,01 %) et surtout le taux d'inflation (médiane : 3,84 % ; moyenne : 7,09 % ; maximum : 154,76 %) sont tirés vers le haut par quelques pays extrêmes.
 
-cat("Analyse du chomage en fonction des classes migratoires\n\n")
-tapply(data$taux_chomage, data$classe_migration, summary)
+```{r desc-quali, echo=FALSE}
+tab_mig <- as.data.frame(table(data$classe_migration))
+tab_mig$Part <- round(tab_mig$Freq / sum(tab_mig$Freq) * 100, 1)
+
+kable(
+  tab_mig,
+  col.names = c("Classe migratoire", "Effectif (pays)", "Part (%)"),
+  caption = "Tableau 3 : Répartition des pays par classe migratoire (quartiles)"
+)
 ```
 
-Nous avons croisé le score de bonheur, le produit intérieur brut (PIB) par habitant et le taux de chômage selon les quatre quartiles du taux de migration annuel net, afin d'observer comment ces indicateurs évoluent d'un profil migratoire à l'autre :
-
-Bonheur et classes migratoires : Le score de bonheur médian est très proche entre les trois premiers quartiles (5,28 en Q1, 5,14 en Q2 et 5,33 en Q3), mais il augmente nettement dans le dernier quartile des pays à forte immigration nette (médiane de 6,49 et moyenne de 6,41).
-
-PIB par habitant et classes migratoires : On retrouve le même décrochage pour la richesse : le PIB par habitant médian atteint 50 652 dans le quatrième quartile, contre seulement 8 623 à 16 713 dans les trois premiers. La relation entre richesse et migration n'est toutefois pas linéaire : le PIB médian est plus faible dans le deuxième quartile (8 623) que dans le premier (13 507), où la moyenne (19 280) est tirée vers le haut par un pays atypique (133 990).
-
-Taux de chômage et classes migratoires : Le taux de chômage varie peu selon les classes migratoires, avec des médianes proches (entre 5,18 % en Q3 et 6,62 % en Q1). On note simplement une dispersion plus forte dans le premier quartile (troisième quartile à 13,69 %) et une valeur extrême dans le quatrième (34,01 %).
-
-Ces trois croisements montrent que les pays du quatrième quartile migratoire se distinguent nettement par un niveau de richesse et un score de bonheur beaucoup plus élevés, tandis que le chômage ne permet pas de différencier les groupes. Pour la suite de notre modélisation, ces écarts justifient de tester des effets non linéaires (comme le logarithme du PIB par habitant) et de surveiller l'influence des pays atypiques.
+Du côté de la variable qualitative, le découpage en quartiles répartit logiquement les 139 pays en quatre classes de taille quasi identique, autour de 35 pays chacune (Tableau 3), ce qui évite tout déséquilibre d'effectifs dans la modélisation.
 
 ```{r hist-variables, echo=FALSE}
 TD1_long <- data %>%
@@ -253,91 +258,148 @@ TD1_long <- data %>%
     cols = everything(),
     names_to = "Variable",
     values_to = "Valeur"
-  )
+  ) %>%
+  mutate(Variable = factor(
+    Variable,
+    levels = c("bonheur", "PIB_hab", "esperance_vie", "taux_chomage",
+               "taux_inflation", "Controle_Corruption", "IDH", "liberte"),
+    labels = c("Score de bonheur", "PIB par habitant", "Espérance de vie",
+               "Taux de chômage (%)", "Taux d'inflation (%)",
+               "Contrôle de la corruption", "IDH", "Indice de libertés")
+  ))
 
 ggplot(TD1_long, aes(x = Valeur)) +
-  geom_histogram(bins = 15, color = "white") +
+  geom_histogram(bins = 15, color = "white", fill = "steelblue") +
   facet_wrap(~ Variable, scales = "free") +
   labs(
-    title = "Distribution des principales variables quantitatives",
+    title = "Figure 1 : Distribution des principales variables quantitatives",
     x = NULL,
-    y = "Nombre d'observations"
+    y = "Nombre de pays"
   ) +
   theme_minimal()
-
-# data[which.max(data$taux_inflation), ]
-# data[which.max(data$taux_chomage), ]
 ```
 
-Afin de disposer d'une vue générale de nos données, nous avons représenté la distribution de toutes nos variables quantitatives. L'observation de ces histogrammes permet de distinguer trois profils de répartition parmi les pays de notre échantillon :
-
-- Une distribution proche de la symétrie : Le score de bonheur (variable à expliquer) présente une répartition relativement centrée autour de valeurs intermédiaires (entre 4,5 et 6,5), sans déséquilibre marqué.
-- Des distributions concentrées vers les valeurs élevées : L'indice de développement humain (IDH) et l'espérance de vie montrent une majorité de pays regroupés dans la partie haute de l'échelle (IDH supérieur à 0,7 et espérance de vie supérieure à 60 ans), tandis que l'indice synthétique de libertés s'étale de façon assez homogène sur l'ensemble de son intervalle, avec un léger pic sur les valeurs les plus élevées.
-- De fortes asymétries à droite : Le produit intérieur brut par habitant, le taux de chômage, le taux d'inflation et, dans une moindre mesure, le contrôle de la corruption se caractérisent par une forte concentration de pays dans les valeurs faibles et un étalement vers la droite dû à quelques valeurs extrêmes très élevées (notamment autour de 150 % pour l'inflation).
-
-Ces graphiques confirment l'intérêt d'envisager une transformation logarithmique sur les variables les plus asymétriques (comme le revenu par habitant) et de rester attentifs à l'influence des pays atypiques lors de l'estimation de notre modèle linéaire.
+Les histogrammes de la Figure 1 permettent de visualiser directement la forme de ces distributions. Le score de bonheur est réparti de manière assez symétrique autour de valeurs intermédiaires (entre 4,5 et 6,5). L'IDH et l'espérance de vie en bonne santé concentrent au contraire la majorité des pays dans le haut de l'échelle (au-dessus de 0,7 et de 60 ans), tandis que l'indice de libertés s'étale plus régulièrement sur tout son intervalle avec un pic sur les valeurs hautes. Enfin, l'asymétrie à droite ressort nettement pour le PIB par habitant, le chômage, l'inflation et, dans une moindre mesure, le contrôle de la corruption, où la plupart des pays se regroupent sur des valeurs faibles alors que quelques cas isolés étirent l'axe vers la droite. Ces formes de distribution amènent naturellement à tester le logarithme du PIB par habitant et à garder un œil sur les valeurs extrêmes lors de l'estimation.
 
 ## Analyse descriptive bivariée des données
 
-```{r bivar-nuages, echo=FALSE}
+Nous étudions maintenant les liens entre le score de bonheur et nos variables explicatives, puis les corrélations des variables explicatives entre elles.
+
+```{r bivar-migration, echo=FALSE, message=FALSE, warning=FALSE}
+g_mig_b <- ggplot(data, aes(x = classe_migration, y = bonheur)) +
+  geom_boxplot(fill = "lightblue") +
+  labs(title = "Bonheur", x = "Classe migratoire", y = "Score de bonheur") +
+  theme_minimal()
+
+g_mig_p <- ggplot(data, aes(x = classe_migration, y = PIB_hab)) +
+  geom_boxplot(fill = "lightblue") +
+  labs(title = "PIB par habitant", x = "Classe migratoire", y = "PIB/hab (PPA)") +
+  theme_minimal()
+
+g_mig_c <- ggplot(data, aes(x = classe_migration, y = taux_chomage)) +
+  geom_boxplot(fill = "lightblue") +
+  labs(title = "Taux de chômage", x = "Classe migratoire", y = "Chômage (%)") +
+  theme_minimal()
+
+grid.arrange(
+  g_mig_b, g_mig_p, g_mig_c, ncol = 3,
+  top = "Figure 2 : Bonheur, PIB par habitant et chômage selon les classes migratoires"
+)
+```
+
+La Figure 2 compare le bonheur, le PIB par habitant et le taux de chômage selon les quatre classes migratoires. Pour le score de bonheur, la médiane varie peu entre les trois premiers quartiles (5,28 en Q1, 5,14 en Q2 et 5,33 en Q3), mais fait un net saut dans le dernier quartile des pays à forte immigration nette, où la médiane atteint 6,49 (moyenne de 6,41). On retrouve le même décrochage pour le PIB par habitant, dont la médiane grimpe à 50 652 dollars en Q4 contre 8 623 à 16 713 dollars dans les trois premiers groupes. La progression n'est pas linéaire entre Q1 et Q3 : le PIB médian est plus bas en Q2 (8 623) qu'en Q1 (13 507), et la moyenne de Q1 (19 280) est tirée vers le haut par un pays très riche (133 990). En revanche, le taux de chômage ne sépare pas vraiment les groupes : les médianes restent proches (entre 5,18 % en Q3 et 6,62 % en Q1), avec simplement une dispersion plus large en Q1 et une valeur extrême à 34,01 % en Q4.
+
+```{r bivar-nuages, echo=FALSE, message=FALSE, warning=FALSE}
 g_pib_brut <- ggplot(data, aes(x = PIB_hab, y = bonheur)) +
   geom_point(color = "steelblue", alpha = 0.7) +
   geom_smooth(method = "loess", se = FALSE, color = "darkgreen", linetype = "dashed") +
   geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
-  labs(title = "Bonheur vs PIB", x = "PIB par habitant", y = "Score de bonheur") +
+  labs(title = "Bonheur vs PIB par habitant", x = "PIB par habitant (PPA)", y = "Score de bonheur") +
   theme_minimal()
 
 g_pib_log <- ggplot(data, aes(x = log(PIB_hab), y = bonheur)) +
   geom_point(color = "steelblue", alpha = 0.7) +
   geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
-  labs(title = "Bonheur vs logarithme du PIB", x = "Logarithme du PIB par habitant", y = "Score de bonheur") +
+  labs(title = "Bonheur vs log du PIB par habitant", x = "Logarithme du PIB par habitant", y = "Score de bonheur") +
   theme_minimal()
 
 g_vie <- ggplot(data, aes(x = esperance_vie, y = bonheur)) +
   geom_point(color = "steelblue", alpha = 0.7) +
   geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
-  labs(title = "Bonheur vs espérance de vie", x = "Espérance de vie", y = "Score de bonheur") +
+  labs(title = "Bonheur vs espérance de vie", x = "Espérance de vie en bonne santé (ans)", y = "Score de bonheur") +
   theme_minimal()
 
 g_idh <- ggplot(data, aes(x = IDH, y = bonheur)) +
   geom_point(color = "steelblue", alpha = 0.7) +
   geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
-  labs(title = "Bonheur vs indice de développement humain", x = "Indice de développement humain", y = "Score de bonheur") +
+  labs(title = "Bonheur vs IDH", x = "Indice de développement humain", y = "Score de bonheur") +
   theme_minimal()
 
-grid.arrange(g_pib_brut, g_pib_log, g_vie, g_idh, ncol = 2)
+grid.arrange(
+  g_pib_brut, g_pib_log, g_vie, g_idh, ncol = 2,
+  top = "Figure 3 : Relation entre le bonheur et les indicateurs de richesse, santé et développement"
+)
 ```
 
-Ce premier graphique représente bien nos attentes précédentes, l'impact du PIB sur le bonheur semble ralentir plus le PIB augmente. Nous pouvons constater que la droite de régression ici en rouge, bien que positive, ne peut pas représenter les relations entre les deux variables. Nous avons donc décidé de représenter le même graphique en prenant le logarithme du PIB.
+Sur la Figure 3, le premier nuage de points montre bien que le lien entre PIB par habitant brut et bonheur n'est pas linéaire : la courbe en pointillés grimpe vite chez les pays pauvres puis s'aplatit nettement chez les pays les plus riches, si bien que la droite rouge ajuste mal l'ensemble des points. En passant au logarithme du PIB par habitant (en haut à droite), les points s'alignent beaucoup mieux autour de la droite, ce qui confirme l'intérêt d'utiliser cette transformation dans nos régressions. Les deux graphiques du bas montrent aussi une relation linéaire positive et assez nette entre le bonheur, l'espérance de vie en bonne santé et l'IDH.
 
-Ce deuxième graphique permet de représenter une corrélation positive entre le logarithme du PIB par habitant et le bonheur. La droite de régression linéaire permet de représenter de façon plus précise et pour toutes les valeurs le lien entre les deux valeurs.
+```{r bivar-nuages-2, echo=FALSE, message=FALSE, warning=FALSE}
+g_cor <- ggplot(data, aes(x = Controle_Corruption, y = bonheur)) +
+  geom_point(color = "steelblue", alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
+  labs(title = "Bonheur vs contrôle de la corruption", x = "Contrôle de la corruption (0 à 100)", y = "Score de bonheur") +
+  theme_minimal()
 
-Les 2 derniers graphiques ont une corrélation positive qui peut se représenter également avec une droite de régression.
+g_lib <- ggplot(data, aes(x = liberte, y = bonheur)) +
+  geom_point(color = "steelblue", alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
+  labs(title = "Bonheur vs indice de libertés", x = "Indice synthétique de libertés (ACP)", y = "Score de bonheur") +
+  theme_minimal()
+
+g_chom <- ggplot(data, aes(x = taux_chomage, y = bonheur)) +
+  geom_point(color = "steelblue", alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
+  labs(title = "Bonheur vs taux de chômage", x = "Taux de chômage (%)", y = "Score de bonheur") +
+  theme_minimal()
+
+g_inf <- ggplot(data, aes(x = taux_inflation, y = bonheur)) +
+  geom_point(color = "steelblue", alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
+  labs(title = "Bonheur vs taux d'inflation", x = "Taux d'inflation (%)", y = "Score de bonheur") +
+  theme_minimal()
+
+grid.arrange(
+  g_cor, g_lib, g_chom, g_inf, ncol = 2,
+  top = "Figure 4 : Relation entre le bonheur, la gouvernance et la conjoncture"
+)
+```
+
+Pour les autres variables (Figure 4), le contrôle de la corruption et l'indice de libertés évoluent positivement avec le bonheur, même si les points sont plus dispersés que pour le revenu ou la santé. À l'inverse, le lien négatif avec le chômage et l'inflation paraît beaucoup plus faible. Sur le dernier graphique, un pays isolé à plus de 150 % d'inflation écrase presque tout le nuage sur la gauche : il faudra donc vérifier son poids dans nos régressions.
 
 ```{r bivar-cor, echo=FALSE}
-mat_cor <- cor(data[, c("bonheur", "PIB_hab", "esperance_vie", "taux_chomage", "taux_inflation", "Controle_Corruption", "IDH", "liberte")],
-               use = "complete.obs")
+vars_cor <- data[, c("bonheur", "PIB_hab", "esperance_vie", "taux_chomage",
+                     "taux_inflation", "Controle_Corruption", "IDH", "liberte")]
+colnames(vars_cor) <- c("Bonheur", "PIB/hab", "Esp. de vie", "Chômage",
+                        "Inflation", "Corruption", "IDH", "Libertés")
+
+mat_cor <- cor(vars_cor, use = "complete.obs")
 
 corrplot(
   mat_cor,
   method = "color",
   type = "upper",
+  diag = FALSE,
   addCoef.col = "black",
   number.cex = 0.7,
   tl.col = "black",
   tl.srt = 35,
-  title = "Graphique 5 : Corrélations linéaires entre indicateurs",
+  title = "Figure 5 : Corrélations linéaires entre indicateurs",
   mar = c(0, 0, 2, 0)
 )
 ```
 
-La matrice des corrélations linéaires met en évidence deux enseignements majeurs pour la construction de notre modèle :
+Enfin, la matrice de corrélation (Figure 5) résume les liens linéaires entre indicateurs. Le score de bonheur est fortement corrélé à l'IDH (0,80), à l'espérance de vie en bonne santé (0,77), au PIB par habitant (0,74), au contrôle de la corruption (0,70) et, plus modérément, à l'indice de libertés (0,57), alors que l'inflation (-0,25) et le chômage (-0,22) affichent des corrélations négatives faibles. Mais on observe aussi de très fortes corrélations entre variables explicatives : l'espérance de vie et l'IDH atteignent 0,90 (l'espérance de vie entrant directement dans le calcul de l'IDH), le PIB par habitant est corrélé à 0,81 avec l'IDH et à 0,81 avec le contrôle de la corruption, et ce dernier est lui-même fortement lié à l'IDH (0,74) et aux libertés (0,71). Ces chiffres confirment qu'il vaut mieux ne pas mettre l'IDH avec le PIB par habitant et l'espérance de vie dans le même modèle, et qu'il faudra rester vigilant sur la colinéarité entre nos autres variables lors de l'estimation par les MCO.
 
-Des liens forts et positifs avec le bonheur : Le score de bonheur est fortement et positivement corrélé à l'indice de développement humain (0,80), à l'espérance de vie (0,77), au produit intérieur brut par habitant (0,74), au contrôle de la corruption (0,70) et, plus modérément, à l'indice de libertés (0,57). À l'inverse, le taux d'inflation (-0,25) et le taux de chômage (-0,22) présentent des corrélations négatives faibles avec le bonheur.
-
-Un risque marqué de multicolinéarité entre variables explicatives : Plusieurs indicateurs de développement et de gouvernance sont très fortement corrélés entre eux, notamment l'espérance de vie et l'indice de développement humain (0,90, ce qui peut s'expliquer dans le fait que l'IDH est calculé en partie à l'aide de l'espérance de vie), le produit intérieur brut par habitant avec l'indice de développement humain (0,81) et le contrôle de la corruption (0,81), ainsi que le contrôle de la corruption avec l'indice de développement humain (0,74) et l'indice de libertés (0,71).
-
-Ces corrélations élevées entre variables explicatives risquent de provoquer un problème de colinéarité dans la régression multiple, ce qui nous imposera une certaine vigilance quant au résultat.
 
 # Analyse et discussion des résultats
 
