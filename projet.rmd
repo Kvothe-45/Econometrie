@@ -417,4 +417,4 @@ Perspectives d’amélioration ou de recherche future
 
 - <https://statistiques-locales.insee.fr/#c=home>
 
-\`
+\
