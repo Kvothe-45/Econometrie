@@ -39,23 +39,23 @@ bonheur <- read.csv("bonheur_2021.csv")
 
 Même si cette phrase parle d'abord d'épanouissement personnel, elle illustre bien une limite connue en économie. Tout comme l'argent ne suffit pas à résumer le bonheur d'un individu, le produit intérieur brut (PIB) ne suffit pas à mesurer le niveau de développement d'un pays. La richesse par habitant reste un indicateur utile, mais elle ne dit rien de l'état de santé de la population, du marché du travail ou du fonctionnement des institutions.
 
-Depuis les travaux de Richard Easterlin en 1974 (cités par Di Tella et al., 2003 ; Senik, 2014), de nombreux économistes complètent l'analyse classique en regardant directement le bien-être déclaré par les habitants dans des enquêtes internationales. Comme l'explique Claudia Senik (2014) dans *L'Économie du bonheur*, ces données subjectives ne relèvent pas uniquement de la psychologie : les pays plus riches affichent en moyenne des scores plus élevés, mais un même gain de revenu pèse davantage sur le bonheur d'un pays pauvre que sur celui d'un pays déjà très riche. Dans ce mémoire, nous cherchons donc à répondre à la question suivante : **dans quelle mesure les écarts de bonheur entre pays en 2021 s'expliquent-ils par des facteurs économiques, sanitaires, démographiques et institutionnels ?**
+Depuis les travaux de Richard Easterlin en 1974 (cités par Di Tella et al., 2003 ; Senik, 2014), de nombreux économistes complètent l'analyse classique en regardant directement le bien-être déclaré par les habitants dans des enquêtes internationales. Comme l'explique Claudia Senik (2014) dans *L'Économie du bonheur*, ces données subjectives ne relèvent pas uniquement de la psychologie : les pays plus riches affichent en moyenne des scores plus élevés, mais un même gain de revenu pèse davantage sur le bonheur d'un pays pauvre que sur celui d'un pays déjà très riche. Dans ce projet, nous cherchons donc à répondre à la question suivante : **dans quelle mesure les écarts de bonheur entre pays en 2021 s'expliquent-ils par des facteurs économiques, humains, démographiques et institutionnels ?**
 
 ## Motivation et intérêt du sujet
 
-L'année 2021 est intéressante à étudier car elle reste marquée par les conséquences économiques et sociales de la pandémie de Covid-19, avec des situations très différentes selon les pays en matière d'emploi, d'inflation ou de protection sociale. Sur le plan économique, mieux comprendre ce qui influence la satisfaction moyenne d'une population aide aussi à réfléchir aux priorités publiques : faut-il chercher avant tout la croissance du PIB par habitant, contenir le chômage et l'inflation, investir dans la santé ou renforcer la qualité des institutions ?
+L'année 2021 est intéressante à étudier car elle reste marquée par les conséquences économiques et sociales de la pandémie de Covid-19, avec des situations très différentes selon les pays en matière d'emploi, d'inflation ou de protection sociale. Sur le plan économique, mieux comprendre ce qui influence la satisfaction moyenne d'une population aide aussi à réfléchir aux priorités publiques : faut-il chercher avant tout la croissance du PIB par habitant, contenir le chômage et l'inflation, investir dans le développement humain (santé et éducation) ou renforcer la qualité des institutions ?
 
 ## Questions de recherche et hypothèses
 
-Pour choisir nos variables et poser nos hypothèses, nous nous appuyons sur deux références principales. La première est le chapitre 2 du *World Happiness Report* (Helliwell et al., 2026), qui montre que plus des trois quarts des écarts de bonheur entre pays sont expliqués par six facteurs : le logarithme du PIB par habitant, le soutien social, l'espérance de vie en bonne santé, la liberté de faire ses choix, la générosité et la perception de la corruption. Comme quatre de ces six variables viennent du même sondage que le score de bonheur, les auteurs signalent un risque de biais. Nous avons donc choisi d'utiliser des indicateurs institutionnels externes (contrôle de la corruption, libertés civiles et droits politiques) et d'y ajouter des variables économiques et démographiques.
+Pour choisir nos variables et poser nos hypothèses, nous nous appuyons sur deux références principales. La première est le chapitre 2 du *World Happiness Report* (Helliwell et al., 2026), qui montre que plus des trois quarts des écarts de bonheur entre pays sont expliqués par six facteurs : le logarithme du PIB par habitant, le soutien social, l'espérance de vie en bonne santé, la liberté de faire ses choix, la générosité et la perception de la corruption. Comme quatre de ces six variables viennent du même sondage que le score de bonheur, les auteurs signalent un risque de biais. Nous avons donc choisi d'utiliser des indicateurs institutionnels externes (contrôle de la corruption, libertés civiles et droits politiques) et d'y ajouter des variables économiques, humaines et démographiques.
 
 La seconde référence est l'article de Di Tella, MacCulloch et Oswald (2003), qui montre qu'à revenu égal, la situation économique pèse directement sur le bien-être national. Une hausse du chômage (qui inquiète aussi les personnes qui ont un emploi) ou une hausse des prix fait baisser la satisfaction déclarée, alors qu'une protection sociale plus généreuse amortit ces difficultés. Les auteurs vérifient également que les scores de bonheur sont cohérents avec la réalité en montrant qu'ils varient en sens inverse des taux nationaux de suicide.
 
-À partir de ces lectures, nous attendons un effet positif du revenu par habitant, de l'espérance de vie en bonne santé, du contrôle de la corruption, des libertés civiles et politiques, des recettes fiscales (prises au départ comme indicateur de la capacité redistributive de l'État) et du solde migratoire net. À l'inverse, le taux de chômage et le taux d'inflation devraient avoir un effet négatif sur le bonheur moyen.
+À partir de ces lectures, nous attendons un effet positif du revenu par habitant, de l'indice de développement humain (IDH), du contrôle de la corruption, des libertés civiles et politiques, des recettes fiscales (prises au départ comme indicateur de la capacité redistributive de l'État) et du solde migratoire net. À l'inverse, le taux de chômage et le taux d'inflation devraient avoir un effet négatif sur le bonheur moyen.
 
 ## Objectifs et contributions du projet
 
-Notre objectif est d'abord de réunir une base de données internationale cohérente sur l'année 2021 à partir de plusieurs sources officielles, puis d'estimer le poids de chaque facteur grâce à une régression linéaire. Nous vérifierons ensuite si nos résultats tiennent face aux problèmes habituels sur des données par pays (variables corrélées entre elles, pays atypiques, variance inégale des erreurs ou relation non linéaire avec le revenu). Enfin, nous prolongerons l'étude avec une analyse complémentaire : l'analyse du lien entre bonheur et suicide.
+Notre objectif est d'abord de réunir une base de données internationale cohérente sur l'année 2021 à partir de plusieurs sources officielles, puis d'estimer le poids de chaque facteur grâce à une régression linéaire. Nous vérifierons ensuite si nos résultats tiennent face aux problèmes habituels sur des données par pays (variables corrélées entre elles, pays atypiques, variance inégale des erreurs ou relation non linéaire avec le revenu). Enfin, nous prolongerons l'étude avec une analyse complémentaire portant sur le lien entre bonheur déclaré et mortalité par suicide.
 
 ## Plan du projet
 
@@ -65,7 +65,7 @@ Le rapport suit quatre grandes étapes. La section 2 présente la méthodologie,
 
 ## Le modèle de régression linéaire
 
-Afin d'expliquer le bonheur à travers différentes variables, nous avons mis en place une régression linéaire. Autrement dit, nous avons construit une équation qui permet de déterminer le bonheur en fonction d'une constante $\beta_0$, additionnée à des coefficients $\beta_1, \beta_2, \dots$ qui sont chacun associés à une variable explicative différente $X_{1i}, X_{2i}, \dots$ (par exemple la richesse du pays ou l'espérance de vie). Notre modèle contient tout de même des erreurs, représentées par la variable aléatoire $\varepsilon_i$ : elles correspondent à la part du bonheur que nos variables n'arrivent pas à expliquer.
+Afin d'expliquer le bonheur à travers différentes variables, nous avons mis en place une régression linéaire. Autrement dit, nous avons construit une équation qui permet de déterminer le bonheur en fonction d'une constante $\beta_0$, additionnée à des coefficients $\beta_1, \beta_2, \dots$ qui sont chacun associés à une variable explicative différente $X_{1i}, X_{2i}, \dots$ (par exemple la richesse du pays ou l'indice de développement humain). Notre modèle contient tout de même des erreurs, représentées par la variable aléatoire $\varepsilon_i$ : elles correspondent à la part du bonheur que nos variables n'arrivent pas à expliquer.
 
 $$Y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \cdots + \beta_p X_{pi} + \varepsilon_i$$
 
@@ -85,14 +85,9 @@ Lorsque les hypothèses 1 à 4 sont respectées, l'estimateur des MCO est sans b
 
 Notre modèle initial est donc le suivant :
 
-$$
-\begin{aligned}
-\text{Bonheur}_i &= \beta_0 + \beta_1 \text{PIB}_i + \beta_2 \text{EspVie}_i + \beta_3 \text{Chômage}_i + \beta_4 \text{Inflation}_i + \beta_5 \text{Corruption}_i \\
-&\quad + \beta_6 \text{Libertés}_i + \beta_7 \text{IDH}_i + \beta_8 \text{MigQ2}_i + \beta_9 \text{MigQ3}_i + \beta_{10} \text{MigQ4}_i + \varepsilon_i
-\end{aligned}
-$$
+$$\begin{aligned} \text{Bonheur}_i &= \beta_0 + \beta_1 \text{PIB}_i + \beta_2 \text{IDH}_i + \beta_3 \text{Chômage}_i + \beta_4 \text{Inflation}_i + \beta_5 \text{Corruption}_i \\ &\quad + \beta_6 \text{Libertés}_i + \beta_7 \text{MigQ2}_i + \beta_8 \text{MigQ3}_i + \beta_9 \text{MigQ4}_i + \varepsilon_i \end{aligned}$$
 
-où $\text{MigQ2}_i, \text{MigQ3}_i, \text{MigQ4}_i$ sont les variables indicatrices des classes migratoires (le quartile $Q_1$ servant de référence).
+où $\text{Libertés}_i$ est la variable issue de l'ACP et $\text{MigQ2}_i, \text{MigQ3}_i, \text{MigQ4}_i$ sont les variables indicatrices des classes migratoires (le quartile $Q_1$ servant de référence).
 
 Néanmoins, nous avons réalisé par la suite plusieurs tests afin de déterminer le meilleur modèle possible.
 
@@ -120,23 +115,24 @@ Nos données sont des données de pays à une date donnée (données en coupe tr
 
 ## Cadre des données
 
-L'étude porte sur des données recueillies pour la seule année 2021 et couvre l'ensemble des grandes régions du monde. L'individu statistique retenu est le pays. L'échantillon de départ compte 149 pays, ce qui correspond exactement au périmètre géographique du *World Happiness Report 2021*. Chaque ligne de la base rassemble les indicateurs économiques, sanitaires, démographiques et institutionnels d'un même pays pour cette année, issus de plusieurs organismes internationaux.
+L'étude porte sur des données recueillies pour la seule année 2021 et couvre l'ensemble des grandes régions du monde. L'individu statistique retenu est le pays. L'échantillon de départ compte 149 pays, ce qui correspond exactement au périmètre géographique du *World Happiness Report 2021*. Chaque ligne de la base rassemble les indicateurs économiques, humains, démographiques et institutionnels d'un même pays pour cette année, issus de plusieurs organismes internationaux.
 
 La variable que nous cherchons à expliquer est le score national moyen de bonheur, issu du *Gallup World Poll* et publié dans le *World Happiness Report*. Chaque année, l'institut Gallup interroge environ 1 000 personnes par pays, puis applique une pondération pour obtenir une moyenne nationale représentative de la population résidente. Le rapport suit trois dimensions du bien-être : les évaluations de vie, les émotions positives et les émotions négatives. Le classement mondial repose toutefois uniquement sur l'évaluation de vie, mesurée par l'échelle de Cantril : chaque personne note sa vie actuelle de 0 (la pire vie possible) à 10 (la meilleure vie possible). Le rapport privilégie cette note globale aux émotions de la veille, jugées trop variables d'un jour à l'autre. Ce classement n'est donc pas un score fabriqué à partir de critères économiques, mais la moyenne directe des réponses des habitants ; les six facteurs présentés en introduction servent seulement ensuite à expliquer ces scores dans une régression.
 
-Pour expliquer ces écarts avec des indicateurs objectifs, nous avons collecté neuf séries réparties en quatre thèmes. Elles sont toutes rapportées à la taille ou à la population du pays pour pouvoir comparer les pays entre eux :
+Pour expliquer ces écarts avec des indicateurs objectifs, nous avons collecté dix séries réparties en quatre thèmes. Elles sont toutes rapportées à la taille ou à la population du pays pour pouvoir comparer les pays entre eux :
 
 1.  Macroéconomie : la richesse matérielle est mesurée par le PIB par habitant en parité de pouvoir d'achat (PPA) et en dollars internationaux constants de 2021, afin de neutraliser les écarts de niveau des prix entre pays.
 2.  Conjoncture et action publique : le taux de chômage (en pourcentage de la population active), le taux d'inflation annuel des prix à la consommation (en pourcentage) et les recettes fiscales rapportées au PIB (en pourcentage du PIB).
-3.  Santé et démographie : l'espérance de vie en bonne santé à la naissance (en années), qui mesure le nombre moyen d'années vécues sans incapacité majeure, et le taux annuel de migration nette (pour 1 000 habitants), qui reflète l'attractivité migratoire d'un territoire.
+3.  Développement humain, santé et démographie : l'indice de développement humain (compris entre 0 et 1), qui agrège revenu, santé et éducation, l'espérance de vie en bonne santé à la naissance (en années), qui mesure le nombre moyen d'années vécues sans incapacité majeure, et le taux annuel de migration nette (pour 1 000 habitants), qui reflète l'attractivité migratoire d'un territoire.
 4.  Institutions et gouvernance : le score de contrôle de la corruption de la Banque mondiale, gradué de 0 (corruption très élevée) à 100 (intégrité maximale), ainsi que les deux indicateurs de *Freedom House* mesurant respectivement les libertés civiles (sur 60) et les droits politiques (sur 40, avec des valeurs pouvant descendre jusqu'à -2 dans les régimes les plus répressifs).
 
-Deux variables supplémentaires figurent dans la table de départ en vue des analyses complémentaires de fin de rapport : l'indice de développement humain (compris entre 0 et 1), qui agrège revenu, santé et éducation, et le taux brut de mortalité par suicide (en nombre de décès pour 100 000 habitants). Le Tableau 1 récapitule l'ensemble de ces séries, leurs définitions, leurs unités et leurs sources.
+Une variable supplémentaire figure dans la table de départ en vue de l'analyse complémentaire de fin de rapport : le taux brut de mortalité par suicide (en nombre de décès pour 100 000 habitants). Le Tableau 1 récapitule l'ensemble de ces séries, leurs définitions, leurs unités et leurs sources.
 
 | Code de la série | Définition | Unité | Source |
 |:-----------------|:-----------------|:----------------:|-----------------:|
 | Cantril Ladder | Score national moyen d'évaluation de la vie (variable à expliquer) | Note de 0 à 10 | World Happiness Report (*Gallup World Poll*) |
 | NY.GDP.PCAP.PP.KD | PIB par habitant en parité de pouvoir d'achat (prix constants 2021) | Dollars int. 2021 | Banque mondiale (WDI) |
+| HDI | Indice de développement humain (revenu, santé, éducation) | Indice de 0 à 1 | PNUD (via *Our World in Data*) |
 | WHOSIS_000002 | Espérance de vie en bonne santé à la naissance | Années | OMS (*Global Health Observatory*) |
 | SL.UEM.TOTL.ZS | Taux de chômage total (estimation modélisée OIT) | \% de la pop. active | Banque mondiale (WDI) / OIT |
 | FP.CPI.TOTL.ZG | Variation annuelle des prix à la consommation (inflation) | \% annuel | Banque mondiale (WDI) / FMI |
@@ -145,7 +141,6 @@ Deux variables supplémentaires figurent dans la table de départ en vue des ana
 | FH_FIW (CL) | Score de libertés civiles (expression, association, État de droit) | Score de 0 à 60 | Freedom House (via Data360) |
 | FH_FIW (PR) | Score de droits politiques (processus électoral, pluralisme) | Score de -2 à 40 | Freedom House (via Data360) |
 | Net migration rate | Solde migratoire annuel rapporté à la population moyenne | Pour 1 000 habitants | Nations Unies (via *Our World in Data*) |
-| HDI | Indice de développement humain (analyse complémentaire) | Indice de 0 à 1 | PNUD (via *Our World in Data*) |
 | SDGSUICIDE | Taux brut de mortalité par suicide (analyse complémentaire) | Décès pour 100 000 hab. | OMS (*Global Health Observatory*) |
 
 *Tableau 1 : Présentation des variables, unités et sources de la base de données (année 2021).*
@@ -196,7 +191,7 @@ data$Taux_migration_annuel_net <- NULL
 
 **Recettes fiscales.** Nous avons supprimé la variable des recettes fiscales car elle présentait trop de valeurs manquantes (26,8 % des pays, soit 40 observations). Les autres options auraient fragilisé l'estimation : supprimer tous les pays concernés aurait fait perdre plus d'un quart de l'échantillon, tandis qu'une imputation par la moyenne ou par simulation aurait artificiellement biaisé les relations.
 
-**Taux de suicide** Nous avons retiré le taux de suicide du jeu de données dédié à la modélisation principale, car il reflète davantage une conséquence du mal-être qu'une cause du bonheur. Il reste toutefois disponible dans la table brute pour l'analyse complémentaire.
+**Taux de suicide et espérance de vie en bonne santé.** Nous avons retiré le taux de suicide du jeu de données dédié à la modélisation principale, car il reflète davantage une conséquence du mal-être qu'une cause du bonheur. Il reste toutefois disponible dans la table brute pour l'analyse complémentaire. De même, nous conservons l'espérance de vie en bonne santé dans la base nettoyée pour l'analyse descriptive, mais nous l'écartons du modèle principal au profit de l'IDH : ces deux indicateurs étant corrélés à 0,90 (la santé entrant directement dans le calcul de l'IDH), les mettre ensemble créerait une forte colinéarité, alors que l'IDH intègre également la dimension éducative.
 
 **Libertés civiles et droits politiques.** Ces deux indicateurs étant corrélés à 95 %, nous avons réalisé une analyse en composantes principales (ACP) et retenu uniquement le premier axe, qui résume 97,69 % de l'information commune. Ce nouvel indice synthétique de libertés réduit la dimension du modèle et élimine la colinéarité entre les deux séries initiales, même si son échelle devient moins directe à interpréter.
 
@@ -204,20 +199,20 @@ data$Taux_migration_annuel_net <- NULL
 
 ## Analyse descriptive univariée des données
 
-Après nettoyage, notre base compte 139 pays. Elle rassemble la variable à expliquer (le score de bonheur), sept variables explicatives principales (PIB par habitant, espérance de vie en bonne santé, chômage, inflation, contrôle de la corruption, indice de libertés et classe migratoire) ainsi que l'IDH, conservé pour la suite. Toutes ces variables sont quantitatives continues, sauf le nom du pays (qualitative nominale) et la classe migratoire (qualitative ordinale).
+Après nettoyage, notre base compte 139 pays. Elle rassemble la variable à expliquer (le score de bonheur), sept variables explicatives principales (PIB par habitant, indice de développement humain, chômage, inflation, contrôle de la corruption, indice de libertés et classe migratoire) ainsi que l'espérance de vie en bonne santé, présentée ici à titre descriptif. Toutes ces variables sont quantitatives continues, sauf le nom du pays (qualitative nominale) et la classe migratoire (qualitative ordinale).
 
 ```{r desc-globale, echo=FALSE}
-vars_quanti <- c("bonheur", "PIB_hab", "esperance_vie", "taux_chomage",
-                 "taux_inflation", "Controle_Corruption", "liberte", "IDH")
+vars_quanti <- c("bonheur", "PIB_hab", "IDH", "esperance_vie", "taux_chomage",
+                 "taux_inflation", "Controle_Corruption", "liberte")
 
 noms_fr <- c("Score de bonheur (0 à 10)",
              "PIB par habitant (PPA, 2021)",
+             "Indice de développement humain (0 à 1)",
              "Espérance de vie en bonne santé (années)",
              "Taux de chômage (%)",
              "Taux d'inflation (%)",
              "Contrôle de la corruption (0 à 100)",
-             "Indice synthétique de libertés (ACP)",
-             "Indice de développement humain (0 à 1)")
+             "Indice synthétique de libertés (ACP)")
 
 tab_desc <- data.frame(
   Variable = noms_fr,
@@ -257,7 +252,7 @@ Du côté de la variable qualitative, le découpage en quartiles répartit logiq
 
 ```{r hist-variables, echo=FALSE}
 TD1_long <- data %>%
-  select(bonheur, PIB_hab, esperance_vie, taux_chomage, taux_inflation, Controle_Corruption, IDH, liberte) %>%
+  select(bonheur, PIB_hab, IDH, esperance_vie, taux_chomage, taux_inflation, Controle_Corruption, liberte) %>%
   pivot_longer(
     cols = everything(),
     names_to = "Variable",
@@ -265,11 +260,11 @@ TD1_long <- data %>%
   ) %>%
   mutate(Variable = factor(
     Variable,
-    levels = c("bonheur", "PIB_hab", "esperance_vie", "taux_chomage",
-               "taux_inflation", "Controle_Corruption", "IDH", "liberte"),
-    labels = c("Score de bonheur", "PIB par habitant", "Espérance de vie",
+    levels = c("bonheur", "PIB_hab", "IDH", "esperance_vie", "taux_chomage",
+               "taux_inflation", "Controle_Corruption", "liberte"),
+    labels = c("Score de bonheur", "PIB par habitant", "IDH", "Espérance de vie",
                "Taux de chômage (%)", "Taux d'inflation (%)",
-               "Contrôle de la corruption", "IDH", "Indice de libertés")
+               "Contrôle de la corruption", "Indice de libertés")
   ))
 
 ggplot(TD1_long, aes(x = Valeur)) +
@@ -283,7 +278,7 @@ ggplot(TD1_long, aes(x = Valeur)) +
   theme_minimal()
 ```
 
-Les histogrammes de la Figure 1 permettent de visualiser directement la forme de ces distributions. Le score de bonheur est réparti de manière assez symétrique autour de valeurs intermédiaires (entre 4,5 et 6,5). L'IDH et l'espérance de vie en bonne santé concentrent au contraire la majorité des pays dans le haut de l'échelle (au-dessus de 0,7 et de 60 ans), tandis que l'indice de libertés s'étale plus régulièrement sur tout son intervalle avec un pic sur les valeurs hautes, à l'inverse du contrôle de la corruption qui a un pic sur les valeurs basses. Enfin, l'asymétrie à droite ressort nettement pour le PIB par habitant, le chômage et l'inflation où la plupart des pays se regroupent sur des valeurs faibles alors que quelques cas isolés étirent l'axe vers la droite. Ces formes de distribution amènent naturellement à tester le logarithme du PIB par habitant et à garder un œil sur les valeurs extrêmes lors de l'estimation.
+Les histogrammes de la Figure 1 permettent de visualiser directement la forme de ces distributions. Le score de bonheur est réparti de manière assez symétrique autour de valeurs intermédiaires (entre 4,5 et 6,5). L'IDH et l'espérance de vie en bonne santé concentrent au contraire la majorité des pays dans le haut de l'échelle (au-dessus de 0,7 et de 60 ans), tandis que l'indice de libertés s'étale plus régulièrement sur tout son intervalle avec un pic sur les valeurs hautes, à l'inverse du contrôle de la corruption qui a un pic sur les valeurs basses. Enfin, l'asymétrie à droite ressort nettement pour le PIB par habitant, le chômage et l'inflation, où la plupart des pays se regroupent sur des valeurs faibles alors que quelques cas isolés étirent l'axe vers la droite. Ces formes de distribution amènent naturellement à tester le logarithme du PIB par habitant et à garder un œil sur les valeurs extrêmes lors de l'estimation.
 
 ## Analyse descriptive bivariée des données
 
@@ -314,7 +309,6 @@ grid.arrange(
 La Figure 2 compare le bonheur, le PIB par habitant et le taux de chômage selon les quatre classes migratoires. Pour le score de bonheur, la médiane varie peu entre les trois premiers quartiles (5,28 en Q1, 5,14 en Q2 et 5,33 en Q3), mais fait un net saut dans le dernier quartile des pays à forte immigration nette, où la médiane atteint 6,49 (moyenne de 6,41). On retrouve le même décrochage pour le PIB par habitant, dont la médiane grimpe à 50 652 dollars en Q4 contre 8 623 à 16 713 dollars dans les trois premiers groupes. La progression n'est pas linéaire entre Q1 et Q3 : le PIB médian est plus bas en Q2 (8 623) qu'en Q1 (13 507), et la moyenne de Q1 (19 280) est tirée vers le haut par un pays très riche (133 990). En revanche, le taux de chômage ne sépare pas vraiment les groupes : les médianes restent proches (entre 5,18 % en Q3 et 6,62 % en Q1), avec simplement une dispersion plus large en Q1 et une valeur extrême à 34,01 % en Q4.
 
 ```{r bivar-nuages, echo=FALSE, message=FALSE, warning=FALSE}
-
 g_pib_brut <- ggplot(data, aes(x = PIB_hab, y = bonheur)) +
   geom_point(color = "steelblue", alpha = 0.7) +
   geom_smooth(method = "loess", se = FALSE, color = "darkgreen", linetype = "dashed") +
@@ -328,50 +322,25 @@ g_pib_log <- ggplot(data, aes(x = log(PIB_hab), y = bonheur)) +
   labs(title = "Bonheur vs log du PIB par habitant", x = "Logarithme du PIB par habitant", y = "Score de bonheur") +
   theme_minimal()
 
-g_vie <- ggplot(data, aes(x = esperance_vie, y = bonheur)) +
-  geom_point(color = "steelblue", alpha = 0.7) +
-  geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
-  labs(title = "Bonheur vs espérance de vie", x = "Espérance de vie en bonne santé (ans)", y = "Score de bonheur") +
-  theme_minimal()
-
 g_idh <- ggplot(data, aes(x = IDH, y = bonheur)) +
   geom_point(color = "steelblue", alpha = 0.7) +
   geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
   labs(title = "Bonheur vs IDH", x = "Indice de développement humain", y = "Score de bonheur") +
   theme_minimal()
 
+g_vie <- ggplot(data, aes(x = esperance_vie, y = bonheur)) +
+  geom_point(color = "steelblue", alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
+  labs(title = "Bonheur vs espérance de vie", x = "Espérance de vie en bonne santé (ans)", y = "Score de bonheur") +
+  theme_minimal()
+
 grid.arrange(
-  g_pib_brut, g_pib_log, g_vie, g_idh, ncol = 2,
-  top = "Figure 3 : Relation entre le bonheur et les indicateurs de richesse, santé et développement"
+  g_pib_brut, g_pib_log, g_idh, g_vie, ncol = 2,
+  top = "Figure 3 : Relation entre le bonheur et les indicateurs de richesse, développement et santé"
 )
-
-#valeurs des médians et moyennes
-
-#median(data[which(data$classe_migration == "Q1"),]$bonheur)
-#median(data[which(data$classe_migration == "Q2"),]$bonheur)
-#median(data[which(data$classe_migration == "Q3"),]$bonheur)
-#median(data[which(data$classe_migration == "Q4"),]$bonheur)
-#mean(data[which(data$classe_migration == "Q4"),]$bonheur)
-
-#PIB 
-#median(data[which(data$classe_migration == "Q1"), ]$PIB_hab) 
-#median(data[which(data$classe_migration == "Q2"), ]$PIB_hab) 
-#median(data[which(data$classe_migration == "Q3"), ]$PIB_hab) 
-#median(data[which(data$classe_migration == "Q4"), ]$PIB_hab) 
-#(data[which(data$classe_migration == "Q1"), ]$PIB_hab)   
-#max(data[which(data$classe_migration == "Q1"), ]$PIB_hab)    
-
-#Taux de chomage
-#median(data[which(data$classe_migration == "Q1"), ]$taux_chomage) 
-#median(data[which(data$classe_migration == "Q2"), ]$taux_chomage)
-#median(data[which(data$classe_migration == "Q3"), ]$taux_chomage) 
-#median(data[which(data$classe_migration == "Q4"), ]$taux_chomage)
-#max(data[which(data$classe_migration == "Q4"), ]$taux_chomage)    
-
-
 ```
 
-Sur la Figure 3, le premier nuage de points montre bien que le lien entre PIB par habitant brut et bonheur n'est pas linéaire : la courbe en pointillés vert grimpe vite chez les pays pauvres puis s'aplatit nettement chez les pays les plus riches, si bien que la droite rouge ajuste mal l'ensemble des points. En passant au logarithme du PIB par habitant (en haut à droite), les points s'alignent beaucoup mieux autour de la droite, ce qui confirme l'intérêt d'utiliser cette transformation dans nos régressions. Les deux graphiques du bas montrent aussi une relation linéaire positive et assez nette entre le bonheur, l'espérance de vie en bonne santé et l'IDH.
+Sur la Figure 3, le premier nuage de points montre bien que le lien entre PIB par habitant brut et bonheur n'est pas linéaire : la courbe verte en pointillés grimpe vite chez les pays pauvres puis s'aplatit nettement chez les pays les plus riches, si bien que la droite rouge ajuste mal l'ensemble des points. En passant au logarithme du PIB par habitant (en haut à droite), les points s'alignent beaucoup mieux autour de la droite, ce qui confirme l'intérêt d'utiliser cette transformation dans nos régressions. Les deux graphiques du bas montrent aussi une relation linéaire positive et assez nette entre le bonheur, l'IDH et l'espérance de vie en bonne santé.
 
 ```{r bivar-nuages-2, echo=FALSE, message=FALSE, warning=FALSE}
 g_cor <- ggplot(data, aes(x = Controle_Corruption, y = bonheur)) +
@@ -402,16 +371,15 @@ grid.arrange(
   g_cor, g_lib, g_chom, g_inf, ncol = 2,
   top = "Figure 4 : Relation entre le bonheur, la gouvernance et la conjoncture"
 )
-
 ```
 
-Pour les autres variables (Figure 4), le contrôle de la corruption et l'indice de libertés évoluent positivement avec le bonheur, même si les points sont plus dispersés que pour le revenu ou la santé. À l'inverse, le lien négatif avec le chômage et l'inflation paraît beaucoup plus faible. En effet, la majorité des données se trouvent dans un interval restreint, ce qui rend difficile la visualisation d'un éventuel lien. Sur le dernier graphique particulièrement, un pays isolé à plus de 150 % d'inflation écrase presque tout le nuage sur la gauche : il faudra donc vérifier son poids dans nos régressions.
+Pour les autres variables (Figure 4), le contrôle de la corruption et l'indice de libertés évoluent positivement avec le bonheur, même si les points sont plus dispersés que pour le revenu ou le développement humain. À l'inverse, le lien négatif avec le chômage et l'inflation paraît beaucoup plus faible. En effet, la majorité des données se trouvent dans un intervalle restreint, ce qui rend difficile la visualisation d'un éventuel lien. Sur le dernier graphique particulièrement, un pays isolé à plus de 150 % d'inflation écrase presque tout le nuage sur la gauche : il faudra donc vérifier son poids dans nos régressions.
 
 ```{r bivar-cor, echo=FALSE}
-vars_cor <- data[, c("bonheur", "PIB_hab", "esperance_vie", "taux_chomage",
-                     "taux_inflation", "Controle_Corruption", "IDH", "liberte")]
-colnames(vars_cor) <- c("Bonheur", "PIB/hab", "Esp. de vie", "Chômage",
-                        "Inflation", "Corruption", "IDH", "Libertés")
+vars_cor <- data[, c("bonheur", "PIB_hab", "IDH", "esperance_vie", "taux_chomage",
+                     "taux_inflation", "Controle_Corruption", "liberte")]
+colnames(vars_cor) <- c("Bonheur", "PIB/hab", "IDH", "Esp. de vie", "Chômage",
+                        "Inflation", "Corruption", "Libertés")
 
 mat_cor <- cor(vars_cor, use = "complete.obs")
 
@@ -429,19 +397,16 @@ corrplot(
 )
 ```
 
-Enfin, la matrice de corrélation (Figure 5) résume les liens linéaires entre indicateurs. Le score de bonheur est fortement corrélé à l'IDH (0,80), à l'espérance de vie en bonne santé (0,77), au PIB par habitant (0,74), au contrôle de la corruption (0,70) et, plus modérément, à l'indice de libertés (0,57), alors que l'inflation (-0,25) et le chômage (-0,22) affichent des corrélations négatives faibles. Mais on observe aussi de très fortes corrélations entre variables explicatives : l'espérance de vie et l'IDH atteignent 0,90 (l'espérance de vie entrant directement dans le calcul de l'IDH), le PIB par habitant est corrélé à 0,81 avec l'IDH et à 0,81 avec le contrôle de la corruption, et ce dernier est lui-même fortement lié à l'IDH (0,74) et aux libertés (0,71). Ces chiffres confirment qu'il vaut mieux ne pas mettre l'IDH avec le PIB par habitant et l'espérance de vie dans le même modèle, et qu'il faudra rester vigilant sur la colinéarité entre nos autres variables lors de l'estimation par les MCO.
-
+Enfin, la matrice de corrélation (Figure 5) résume les liens linéaires entre indicateurs. Le score de bonheur est fortement corrélé à l'IDH (0,80), à l'espérance de vie en bonne santé (0,77), au PIB par habitant (0,74), au contrôle de la corruption (0,70) et, plus modérément, à l'indice de libertés (0,57), alors que l'inflation (-0,25) et le chômage (-0,22) affichent des corrélations négatives faibles. Mais on observe aussi de très fortes corrélations entre variables explicatives : l'espérance de vie et l'IDH atteignent 0,90 (l'espérance de vie entrant directement dans le calcul de l'IDH), le PIB par habitant est corrélé à 0,81 avec l'IDH et à 0,81 avec le contrôle de la corruption, et ce dernier est lui-même fortement lié à l'IDH (0,74) et aux libertés (0,71). Ces chiffres confirment qu'il vaut mieux ne pas mettre simultanément l'espérance de vie et l'IDH dans le modèle principal : nous retenons donc l'IDH et écartons l'espérance de vie. Comme le PIB par habitant reste fortement corrélé à l'IDH et au contrôle de la corruption, il faudra également rester vigilant sur la colinéarité lors de l'estimation par les MCO.
 
 # Analyse et discussion des résultats
 
 ## Modélisation principale
 
-on va
-
 Présentation et interprétation des résultats obtenus : utiliser un tableau récapitulatif des modèles principaux testés
 
 ```{r mod-principal, echo=FALSE}
-mod_complet <- lm(bonheur ~ PIB_hab + esperance_vie + taux_chomage + taux_inflation + Controle_Corruption + IDH + classe_migration + liberte, data = data)
+mod_complet <- lm(bonheur ~ PIB_hab + IDH + taux_chomage + taux_inflation + Controle_Corruption + classe_migration + liberte, data = data)
 
 summary(mod_complet)
 ```
@@ -462,30 +427,29 @@ Rappel de la problématique et de la méthodologie
 
 Synthèse des résultats principaux
 
-Contributions du mémoire, apports scientifiques et/ou applicatifs
+Contributions du projet, apports scientifiques et/ou applicatifs
 
 Perspectives d'amélioration ou de recherche future
-
 
 # Bibliographie - Sources des données
 
 ## Références bibliographiques
 
 - Di Tella, R., MacCulloch, R. J., & Oswald, A. J. (2003). *The Macroeconomics of Happiness*. Review of Economics and Statistics, 85(4), 809-827.
-- Helliwell, J. F., Layard, R., Sachs, J. D., De Neve, J.-E., Aknin, L. B., & Wang, S. (2026). *World Happiness Report* (chapitre 2). Wellbeing Research Centre, University of Oxford.
+- Helliwell, J. F. et al. (2026). *World Happiness Report 2026* (chapitre 2). Wellbeing Research Centre, University of Oxford. <https://doi.org/10.18724/whr-db0f-2b39>
 - Senik, C. (2014). *L'Économie du bonheur*. Éditions du Seuil / La République des idées.
 
 ## Sources des données
 
-- **Score de bonheur (échelle de Cantril) :** [World Happiness Report – Dashboard] (données issues du *Gallup World Poll*, année 2021).
-- **PIB par habitant (PPA, dollars internationaux constants 2021) :** [Banque mondiale – WDI (`NY.GDP.PCAP.PP.KD`)].
-- **Indice de développement humain (IDH) :** [Human Development Index (HDI) by Country] (données issues du PNUD).
+- **Score de bonheur (échelle de Cantril) :** [World Happiness Report – Dashboard](https://data.worldhappiness.report/map) (données issues du *Gallup World Poll*, année 2021).
+- **PIB par habitant (PPA, dollars internationaux constants 2021) :** [Banque mondiale – WDI (`NY.GDP.PCAP.PP.KD`)](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD).
+- **Indice de développement humain (IDH) :** [PNUD via Our World in Data – Human Development Index](https://ourworldindata.org/human-development-index).
 - **Espérance de vie en bonne santé à la naissance :** [Organisation mondiale de la santé (OMS) – Healthy life expectancy](https://data.who.int/indicators/i/48D9B0C/C64284D).
-- **Taux de chômage total (% de la population active, estimation modélisée OIT) :** [Banque mondiale – WDI (`SL.UEM.TOTL.ZS`)].
-- **Taux d'inflation (prix à la consommation, % annuel) :** [Banque mondiale – WDI (`FP.CPI.TOTL.ZG`)].
-- **Contrôle de la corruption :** [Global Data Lab – Governance / Corruption](https://globaldatalab.org/governance/maps/fullsci/).
+- **Taux de chômage total (% de la population active, estimation modélisée OIT) :** [Banque mondiale – WDI (`SL.UEM.TOTL.ZS`)](https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS).
+- **Taux d'inflation (prix à la consommation, % annuel) :** [Banque mondiale – WDI (`FP.CPI.TOTL.ZG`)](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG).
+- **Contrôle de la corruption :** [Banque mondiale – Worldwide Governance Indicators (`GOV_WGI_CC_SC`)](https://databank.worldbank.org/source/worldwide-governance-indicators).
 - **Libertés civiles :** [Banque mondiale (Data360) / Freedom House – Civil Liberties (`FH_FIW_CL`)](https://data360.worldbank.org/en/indicator/FH_FIW_CL?view=map).
 - **Droits politiques :** [Banque mondiale (Data360) / Freedom House – Political Rights (`FH_FIW_PR`)](https://data360.worldbank.org/en/indicator/FH_FIW_PR).
-- **Recettes fiscales (% du PIB, variable écartée au nettoyage) :** [Banque mondiale (Data360) – Tax Revenue (`FP_TAX_REV`)](https://data360.worldbank.org/en/indicator/FP_TAX_REV?REVENUE_CATEGORY=_T&SECTOR=S13).
-- **Taux annuel de migration nette (pour 1 000 habitants) :** [Nations Unies / Our World in Data – Net migration rate].
+- **Recettes fiscales (% du PIB, variable écartée au nettoyage) :** [Banque mondiale – WDI (`GC.TAX.TOTL.GD.ZS`)](https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS).
+- **Taux annuel de migration nette (pour 1 000 habitants) :** Nations Unies (*World Population Prospects*, via *Our World in Data*).
 - **Taux brut de mortalité par suicide (pour 100 000 habitants, analyse complémentaire) :** [Organisation mondiale de la santé (OMS) – Suicide mortality rate](https://data.who.int/indicators/i/F08B4FD/16BBF41).
