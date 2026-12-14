@@ -67,9 +67,11 @@ Le rapport suit quatre grandes étapes. La section 2 présente la méthodologie,
 
 Afin d'expliquer le bonheur à travers différentes variables, nous avons mis en place une régression linéaire. Autrement dit, nous avons construit une équation qui permet de déterminer le bonheur en fonction d'une constante $\beta_0$, additionnée à des coefficients $\beta_1, \beta_2, \dots$ qui sont chacun associés à une variable explicative différente $X_{1i}, X_{2i}, \dots$ (par exemple la richesse du pays ou l'indice de développement humain). Notre modèle contient tout de même des erreurs, représentées par la variable aléatoire $\varepsilon_i$ : elles correspondent à la part du bonheur que nos variables n'arrivent pas à expliquer.
 
-$$Y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \cdots + \beta_p X_{pi} + \varepsilon_i$$
+Notre modèle initial est donc le suivant :
 
-où $Y_i$ est le score de bonheur du pays $i$.
+$$\begin{aligned} \text{Bonheur}_i &= \beta_0 + \beta_1 \text{PIB}_i + \beta_2 \text{IDH}_i + \beta_3 \text{Chômage}_i + \beta_4 \text{Inflation}_i + \beta_5 \text{Corruption}_i \\ &\quad + \beta_6 \text{Libertés}_i + \beta_7 \text{MigQ2}_i + \beta_8 \text{MigQ3}_i + \beta_9 \text{MigQ4}_i + \varepsilon_i \end{aligned}$$
+
+où $\text{Libertés}_i$ est la variable issue de l'ACP et $\text{MigQ2}_i, \text{MigQ3}_i, \text{MigQ4}_i$ sont les variables indicatrices des classes migratoires (le quartile $Q_1$ servant de référence).
 
 Afin de trouver les coefficients $\beta$, nous avons utilisé la méthode d'estimation des moindres carrés ordinaires (MCO). Elle consiste à minimiser la somme des carrés des erreurs de notre modèle, c'est-à-dire à minimiser la somme des écarts au carré entre les valeurs produites par notre modèle et les valeurs réelles.
 
@@ -82,12 +84,6 @@ Cette méthode repose sur plusieurs hypothèses :
 5.  **Normalité des erreurs** : $\varepsilon \mid X \sim \mathcal{N}(0, \sigma^2 I_n)$. Cette hypothèse n'est pas nécessaire pour calculer les coefficients, mais elle l'est pour que les tests et les intervalles de confiance soient exacts.
 
 Lorsque les hypothèses 1 à 4 sont respectées, l'estimateur des MCO est sans biais, c'est-à-dire que $E(\hat\beta) = \beta$ (en moyenne, nous retrouvons les vrais coefficients), et il est de variance minimale parmi les estimateurs linéaires sans biais (théorème de Gauss-Markov).
-
-Notre modèle initial est donc le suivant :
-
-$$\begin{aligned} \text{Bonheur}_i &= \beta_0 + \beta_1 \text{PIB}_i + \beta_2 \text{IDH}_i + \beta_3 \text{Chômage}_i + \beta_4 \text{Inflation}_i + \beta_5 \text{Corruption}_i \\ &\quad + \beta_6 \text{Libertés}_i + \beta_7 \text{MigQ2}_i + \beta_8 \text{MigQ3}_i + \beta_9 \text{MigQ4}_i + \varepsilon_i \end{aligned}$$
-
-où $\text{Libertés}_i$ est la variable issue de l'ACP et $\text{MigQ2}_i, \text{MigQ3}_i, \text{MigQ4}_i$ sont les variables indicatrices des classes migratoires (le quartile $Q_1$ servant de référence).
 
 Néanmoins, nous avons réalisé par la suite plusieurs tests afin de déterminer le meilleur modèle possible.
 
@@ -176,7 +172,13 @@ data$Tax_Revenue_PIB <- NULL
 data$Suicide_taux_100k <- NULL
 
 # Suppression des 10 pays comportant encore au moins une valeur manquante
+nrow(bonheur)
+
+data[rowSums(is.na(data))>0,]$Country_Name
+
 data <- na.omit(data)
+nrow(bonheur)
+
 
 # Découpage du solde migratoire net en quartiles
 data$classe_migration <- cut(
@@ -187,6 +189,7 @@ data$classe_migration <- cut(
 )
 
 data$Taux_migration_annuel_net <- NULL
+
 ```
 
 **Recettes fiscales.** Nous avons supprimé la variable des recettes fiscales car elle présentait trop de valeurs manquantes (26,8 % des pays, soit 40 observations). Les autres options auraient fragilisé l'estimation : supprimer tous les pays concernés aurait fait perdre plus d'un quart de l'échantillon, tandis qu'une imputation par la moyenne ou par simulation aurait artificiellement biaisé les relations.
@@ -195,7 +198,11 @@ data$Taux_migration_annuel_net <- NULL
 
 **Libertés civiles et droits politiques.** Ces deux indicateurs étant corrélés à 95 %, nous avons réalisé une analyse en composantes principales (ACP) et retenu uniquement le premier axe, qui résume 97,69 % de l'information commune. Ce nouvel indice synthétique de libertés réduit la dimension du modèle et élimine la colinéarité entre les deux séries initiales, même si son échelle devient moins directe à interpréter.
 
-**Valeurs manquantes résiduelles et solde migratoire.** Après ces choix, 10 pays comportaient encore au moins une donnée manquante ; nous les avons retirés afin de travailler sur un échantillon complet et homogène de 139 pays. Enfin, nous avons transformé le taux annuel de migration nette en une variable qualitative à quatre classes correspondant aux quartiles (de Q1, regroupant les pays à plus forte émigration nette, jusqu'à Q4, regroupant les pays à plus forte immigration nette), ce qui permet de comparer plus facilement différents profils migratoires.
+**Valeurs manquantes résiduelles** Après ces choix, 10 pays comportaient encore au moins une donnée manquante ; nous les avons retirés afin de travailler sur un échantillon complet et homogène de 139 pays. Cependant, cela apporte un biais à notre échantillon qui ne comportera pas :
+-les territoires qui ont un statut particulier ou contestés sur le plan international (Kosovo, North Cyprus, Palestinian Territories, Taiwan Province of China, Hong Kong S.A.R. of China).
+-les territoires marqués par des conflits, des crises économiques majeures ou une faible transparence statistique (Yemen, Venezuela, Myanmar, Turkmenistan, Swaziland). Les conclusions de notre modèle seront donc moins représentatives et moins pertinentes pour ces contextes spécifiques. 
+
+**Solde migratoire** Enfin, nous avons transformé le taux annuel de migration nette en une variable qualitative à quatre classes correspondant aux quartiles (de Q1, regroupant les pays à plus forte émigration nette, jusqu'à Q4, regroupant les pays à plus forte immigration nette), ce qui permet de comparer plus facilement différents profils migratoires.
 
 ## Analyse descriptive univariée des données
 
@@ -406,7 +413,7 @@ Enfin, la matrice de corrélation (Figure 5) résume les liens linéaires entre 
 Présentation et interprétation des résultats obtenus : utiliser un tableau récapitulatif des modèles principaux testés
 
 ```{r mod-principal, echo=FALSE}
-mod_complet <- lm(bonheur ~ PIB_hab + IDH + taux_chomage + taux_inflation + Controle_Corruption + classe_migration + liberte, data = data)
+mod_complet <- lm(bonheur ~ log(PIB_hab) + IDH + taux_chomage + taux_inflation + Controle_Corruption + classe_migration + liberte, data = data)
 
 summary(mod_complet)
 ```
