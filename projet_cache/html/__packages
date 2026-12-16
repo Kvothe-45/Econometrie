@@ -13,3 +13,10 @@ dplyr
 stringr
 forcats
 lubridate
+stargazer
+MASS
+carData
+car
+zoo
+lmtest
+sandwich
