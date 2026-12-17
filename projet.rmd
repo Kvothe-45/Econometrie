@@ -604,9 +604,6 @@ stargazer(mod_complet, mod_BIC_Q4,mod_BIC_Q4_clean,title="Modèles de régressio
 
 ## Robustesse des résultats
 
-Hypothèses des MCO - normalité / hétéroscédasticité / ...
-
-
 Avant de retenir définitivement notre modèle final (`mod_BIC_Q4_clean`, estimé sur les 132 pays après retrait des valeurs influentes), nous devons vérifier que les principales hypothèses des moindres carrés ordinaires (MCO) sont bien respectées afin de garantir la validité des écarts-types et des tests statistiques (Fisher et Student). Comme nos données sont des données en coupe transversale de pays sans ordre temporel ni spatial justifié, nous ne réalisons pas de test d'autocorrélation ni de correction HAC (Newey-West), qui n'ont de sens que sur des séries temporelles.
 
 ### Colinéarité entre variables explicatives
@@ -757,9 +754,37 @@ Appartenance à la classe migratoire Q4 : Le coefficient est positif et signific
 
 ## Analyses complémentaires
 
-- Transformation de variables / effets non linéaires
-- Changement structurel
-- Effets croisés de variables
+Suite à la validation des hypothèses des MCO de notre modèle final sur un échantillon de 132 pays, nous avons effectué des analyses complémentaires en recherchant d'éventuels effets non linéaires supplémentaires, en réalisant le test de Chow sur un changement structurel selon le profil migratoire des pays et enfin en analysant le lien entre le bonheur déclaré et le taux de mortalité par suicide. 
+
+### Effets non linéaires (modèles quadratiques)
+
+Dans un premier temps, nous avons testé l'ajout de termes quadratiques dans notre modèle final afin de vérifier si la relation entre le bonheur et nos variables quantitatives continues présente une courbure supplémentaire. Pour cela, nous avons comparée notre modèle de référence avec :
+
+- un modèle ajoutant `I(log(PIB_hab)^2)`, `I(taux_chomage^2)` ou `I(liberte^2)`.
+
+```{r, echo=FALSE, include=FALSE}
+
+mod_quad_logpib   <- lm(bonheur ~ log(PIB_hab) + I(log(PIB_hab)^2) + taux_chomage + liberte + Q4, data = data_clean)
+
+mod_quad_chom     <- lm(bonheur ~ log(PIB_hab) + taux_chomage + I(taux_chomage^2) + liberte + Q4, data = data_clean)
+
+mod_quad_lib      <- lm(bonheur ~ log(PIB_hab) + taux_chomage + liberte + I(liberte^2) + Q4, data = data_clean)
+```
+
+```{r, results='asis', echo=FALSE}
+
+stargazer(
+  mod_BIC_Q4_clean, mod_quad_logpib, mod_quad_chom, mod_quad_lib,
+  title = "Comparaison du modèle final et de spécifications quadratiques (132 pays)",
+  type = "html",
+  digits = 1,
+  column.labels = c("Référence", "PIB²", "log(PIB)²", "Chômage²", "Libertés²"),
+  dep.var.labels = "Score de bonheur",
+  model.names = FALSE
+)
+
+
+```
 
 # Conclusion générale et perspectives
 

@@ -4625,7 +4625,6 @@ F Statistic
 <div id="robustesse-des-résultats" class="section level2" number="4.2">
 <h2><span class="header-section-number">4.2</span> Robustesse des
 résultats</h2>
-<p>Hypothèses des MCO - normalité / hétéroscédasticité / …</p>
 <p>Avant de retenir définitivement notre modèle final
 (<code>mod_BIC_Q4_clean</code>, estimé sur les 132 pays après retrait
 des valeurs influentes), nous devons vérifier que les principales
@@ -5131,11 +5130,535 @@ lien causal direct.</p>
 <div id="analyses-complémentaires" class="section level2" number="4.3">
 <h2><span class="header-section-number">4.3</span> Analyses
 complémentaires</h2>
+<p>Suite à la validation des hypothèses des MCO de notre modèle final
+sur un échantillon de 132 pays, nous avons effectué des analyses
+complémentaires en recherchant d’éventuels effets non linéaires
+supplémentaires, en réalisant le test de Chow sur un changement
+structurel selon le profil migratoire des pays et enfin en analysant le
+lien entre le bonheur déclaré et le taux de mortalité par suicide.</p>
+<div id="effets-non-linéaires-modèles-quadratiques" class="section level3" number="4.3.1">
+<h3><span class="header-section-number">4.3.1</span> Effets non
+linéaires (modèles quadratiques)</h3>
+<p>Dans un premier temps, nous avons testé l’ajout de termes
+quadratiques dans notre modèle final afin de vérifier si la relation
+entre le bonheur et nos variables quantitatives continues présente une
+courbure supplémentaire. Pour cela, nous avons comparée notre modèle de
+référence avec :</p>
 <ul>
-<li>Transformation de variables / effets non linéaires</li>
-<li>Changement structurel</li>
-<li>Effets croisés de variables</li>
+<li>un modèle ajoutant <code>I(log(PIB_hab)^2)</code>,
+<code>I(taux_chomage^2)</code> ou <code>I(liberte^2)</code>.</li>
 </ul>
+<table style="text-align:center">
+<caption>
+<strong>Comparaison du modèle final et de spécifications quadratiques
+(132 pays)</strong>
+</caption>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="4">
+<em>Dependent variable:</em>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td colspan="4" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="4">
+Score de bonheur
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+Référence
+</td>
+<td>
+PIB²
+</td>
+<td>
+log(PIB)²
+</td>
+<td>
+Chômage²
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(1)
+</td>
+<td>
+(2)
+</td>
+<td>
+(3)
+</td>
+<td>
+(4)
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+log(PIB_hab)
+</td>
+<td>
+0.6<sup>***</sup>
+</td>
+<td>
+0.3
+</td>
+<td>
+0.6<sup>***</sup>
+</td>
+<td>
+0.5<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.05)
+</td>
+<td>
+(0.7)
+</td>
+<td>
+(0.05)
+</td>
+<td>
+(0.1)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+I(log(PIB_hab)2)
+</td>
+<td>
+</td>
+<td>
+0.01
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+(0.04)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+taux_chomage
+</td>
+<td>
+-0.05<sup>***</sup>
+</td>
+<td>
+-0.05<sup>***</sup>
+</td>
+<td>
+-0.1<sup>**</sup>
+</td>
+<td>
+-0.04<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.01)
+</td>
+<td>
+(0.01)
+</td>
+<td>
+(0.02)
+</td>
+<td>
+(0.01)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+I(taux_chomage2)
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+0.000
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+(0.001)
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+liberte
+</td>
+<td>
+0.2<sup>***</sup>
+</td>
+<td>
+0.2<sup>***</sup>
+</td>
+<td>
+0.2<sup>***</sup>
+</td>
+<td>
+0.2<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.04)
+</td>
+<td>
+(0.04)
+</td>
+<td>
+(0.04)
+</td>
+<td>
+(0.04)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+I(liberte2)
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+0.1<sup>**</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+(0.03)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Q4
+</td>
+<td>
+0.3<sup>**</sup>
+</td>
+<td>
+0.2<sup>**</sup>
+</td>
+<td>
+0.3<sup>**</sup>
+</td>
+<td>
+0.2
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.1)
+</td>
+<td>
+(0.1)
+</td>
+<td>
+(0.1)
+</td>
+<td>
+(0.1)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Constant
+</td>
+<td>
+0.2
+</td>
+<td>
+1.4
+</td>
+<td>
+0.2
+</td>
+<td>
+0.5
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.5)
+</td>
+<td>
+(3.2)
+</td>
+<td>
+(0.5)
+</td>
+<td>
+(0.5)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Observations
+</td>
+<td>
+132
+</td>
+<td>
+132
+</td>
+<td>
+132
+</td>
+<td>
+132
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+R<sup>2</sup>
+</td>
+<td>
+0.8
+</td>
+<td>
+0.8
+</td>
+<td>
+0.8
+</td>
+<td>
+0.8
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Adjusted R<sup>2</sup>
+</td>
+<td>
+0.8
+</td>
+<td>
+0.7
+</td>
+<td>
+0.7
+</td>
+<td>
+0.8
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Residual Std. Error
+</td>
+<td>
+0.5 (df = 127)
+</td>
+<td>
+0.5 (df = 126)
+</td>
+<td>
+0.5 (df = 126)
+</td>
+<td>
+0.5 (df = 126)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+F Statistic
+</td>
+<td>
+100.1<sup>***</sup> (df = 4; 127)
+</td>
+<td>
+79.5<sup>***</sup> (df = 5; 126)
+</td>
+<td>
+79.5<sup>***</sup> (df = 5; 126)
+</td>
+<td>
+83.7<sup>***</sup> (df = 5; 126)
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<em>Note:</em>
+</td>
+<td colspan="4" style="text-align:right">
+<sup><em></sup>p&lt;0.1; <sup><strong></sup>p&lt;0.05;
+<sup></strong></em></sup>p&lt;0.01
+</td>
+</tr>
+</table>
+</div>
 </div>
 </div>
 <div id="conclusion-générale-et-perspectives" class="section level1" number="5">
