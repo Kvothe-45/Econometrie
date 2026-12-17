@@ -777,14 +777,31 @@ stargazer(
   mod_BIC_Q4_clean, mod_quad_logpib, mod_quad_chom, mod_quad_lib,
   title = "Comparaison du modèle final et de spécifications quadratiques (132 pays)",
   type = "html",
-  digits = 1,
-  column.labels = c("Référence", "PIB²", "log(PIB)²", "Chômage²", "Libertés²"),
+  digits = 3,
+  column.labels = c("Référence", "log(PIB)²", "Chômage²", "Libertés²"),
   dep.var.labels = "Score de bonheur",
   model.names = FALSE
 )
 
 
 ```
+
+On peut constater qu'une fois le logarithme appliqué, le carré I(log(PIB_hab)^2) n'est plus du tout significatif. 
+La transformation logarithmique capte donc déjà très bien la non-linéarité du revenu.
+
+Taux de chômage : le terme quadratique n'est pas significatif, ce qui confirme qu'une relation linéaire suffit également pour le chômage. 
+
+Indice synthétique de libertés : le terme quadratique I(liberte^2) est en revanche positif et significatif, et fait légèrement monter le $R^2$ ajusté (de 0,752 à 0,759). La variable liberte étant issu d'une ACP, cela rend son terme quadratique difficilement interprétable. De plus, son gain d'ajustement restant très faible, nous avons décidé de ne pas le conserver dans le modèle final. 
+
+
+### Changement structurel selon la classe migratoire (test de Chow)
+
+Nous pourrions envisager d'estimer un modèle distinct pour chacune des quatre classes migratoires (Q1, Q2, Q3, Q4), mais avec seulement une trentaine de pays par quartile (31 à 35), les estimations deviendraient très imprécises. En revanche, comme la Figure 2 mettait en évidence un net décrochage entre le groupe à forte immigration nette (Q4, 35 pays) et les trois premiers quartiles réunis (Q1–Q3, 97 pays), nous testons un changement structurel entre ces deux sous-échantillons à l'aide du test de Chow.L'hypothèse nulle H0 est que les coefficients du modèle (constante, $\ln(\text{PIB\_hab})$, chômage et libertés) sont identiques dans les pays Q4 et dans les autres pays.
+
+
+
+
+
 
 # Conclusion générale et perspectives
 
