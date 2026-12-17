@@ -28,6 +28,7 @@ library(stargazer)
 library(MASS)
 library(car)
 library(lmtest)
+library(sandwich)
 
 # Importation des données (le fichier doit être dans le même dossier que ce document)
 bonheur <- read.csv("bonheur_2021.csv")
@@ -675,7 +676,7 @@ plot(mod_BIC_Q4_clean, which = 3, main = "Scale-Location (homoscédasticité)")
 
 ```{r, echo=FALSE, include=FALSE}
 
-# Test de Breusch-Pagan (version studentisée de Koenker)
+# Test de Breusch-Pagan 
 bptest(mod_BIC_Q4_clean, studentize = TRUE)
 
 # Test de White (variables, carrés et interactions)
@@ -684,27 +685,47 @@ form_white <- ~ (log(PIB_hab) + taux_chomage + liberte + Q4)^2 +
 
 bptest(mod_BIC_Q4_clean, varformula = form_white, data = data_clean, studentize = TRUE)
 
+# Test sur le modèle avec les variables influentes.
+
+# Test de Breusch-Pagan 
+bptest(mod_BIC_Q4, studentize = TRUE)
+
+# Test de White 
+form_white_2 <- ~ (log(PIB_hab) + taux_chomage + liberte + Q4)^2 +
+                I(log(PIB_hab)^2) + I(taux_chomage^2) + I(liberte^2)
+
+bptest(mod_BIC_Q4, varformula = form_white_2, data = data, studentize = TRUE)
+
+
 ```
 
 Sur le graphique Scale-Location, la courbe de tendance reste globalement plate sans augmentation marquée de la dispersion des résidus. Les deux tests formels aboutissent à la même conclusion :
 
--Test de Breusch-Pagan : $BP_{obs} = 3{,}73$ avec une p-value de $0{,}444 > 0{,}05$, nous ne rejetons pas l'hypothèse nulle d'homoscédasticité.
+-Test de Breusch-Pagan : $BP_{obs} = 3{,}73$ avec une p-value de $0{,}444 > 0{,}05$, nous ne rejetons pas l'hypothèse nulle d'homoscédasticité au seuil de 5%, ce qui indique l'absence de lien linéaire significatif entre les variables explicatives et la variance des résidus.
 
--Test de White : $W_{obs} = 9{,}80$ avec une p-value de $0{,}710 > 0{,}05$, nous ne rejetons pas non plus l'hypothèse nulle d'homoscédasticité.
+-Test de White : $W_{obs} = 9{,}80$ avec une p-value de $0{,}710 > 0{,}05$, nous ne rejetons pas non plus l'hypothèse nulle d'homoscédasticité au seuil de 5%, ce qui suggère que la variance des résidus ne dépend pas non plus de formes quadratiques ou d'interactions entre les variables explicatives.
 
-Notons que même avant le retrait des 7 pays influents (sur les 139 pays), l'homoscédasticité n'était pas rejetée au seuil de 5 % (p-value de $0{,}092$ pour Breusch-Pagan et de $0{,}539$ pour White). Le retrait des pays extrêmes a toutefois permis de stabiliser encore davantage la variance des erreurs.
+Notons que même avant le retrait des 7 pays influents (sur les 139 pays), l'homoscédasticité n'était pas rejetée au seuil de 5 % (p-value de $0{,}092$ pour Breusch-Pagan et de $0{,}335$ pour White). Le retrait des pays extrêmes a toutefois permis de stabiliser encore davantage la variance des erreurs.
 
 ### Correction de White et interprétation du modèle final
 
-Bien que les tests de Breusch-Pagan et de White ne détectent pas d'hétéroscédasticité dans notre modèle final, il est d'usage sur des données macroéconomiques internationales (où les pays ont des tailles et des structures très différentes) de vérifier par précaution la sensibilité de nos résultats à l'aide de la correction de White (HC0). 
-Comme vu en cours, cette méthode conserve exactement les mêmes coefficients estimés par les MCO mais recalcule la matrice de variance-covariance afin d'obtenir des écarts-types robustes à une éventuelle hétéroscédasticité.
+Bien que les tests de Breusch-Pagan et de White ne détectent pas d'hétéroscédasticité dans notre modèle final, nous allons tout de même vérifier par précaution la sensibilité de nos résultats à l'aide de la correction de White (HC0). 
 
-```{r, echo=FALSE}
+Cette méthode conserve exactement les mêmes coefficients estimés par les MCO mais recalcule la matrice de variance-covariance afin d'obtenir des écarts-types robustes à une éventuelle hétéroscédasticité.
 
-library(sandwich)
+```{r, echo=FALSE, include=FALSE}
 
 cov_robuste_hc0 <- hccm(mod_BIC_Q4_clean, type = "hc0")
 reg_robuste_hc0 <- coeftest(mod_BIC_Q4_clean, vcov = cov_robuste_hc0)
+
+reg_robuste_hc0
+
+summary(mod_BIC_Q4_clean)
+
+
+```
+
+```{r, results='asis', echo=FALSE}
 
 stargazer(
   mod_BIC_Q4_clean, reg_robuste_hc0,
@@ -722,16 +743,16 @@ stargazer(
 La comparaison des deux colonnes montre que nos résultats sont très robustes : les écarts-types corrigés par la méthode de White sont presque identiques (et même légèrement plus faibles) que les écarts-types MCO classiques, et les quatre variables explicatives conservent exactement le même niveau de significativité. 
 Les hypothèses des MCO étant validées, nous pouvons donc retenir et interpréter en confiance notre modèle final sur les 132 pays :
 
-$$\widehat{\text{Bonheur}}_i = 0{,}158 + 0{,}590 \ln(\text{PIB\_hab}_i) - 0{,}047 \text{Chômage}_i + 0{,}156 \text{Libertés}_i + 0{,}258 \text{Q4}_i$$
-Qualité globale du modèle : Le $R^2$ ajusté atteint 0,752, ce qui signifie que 75,2 % de la variabilité du score de bonheur entre ces 132 pays est expliquée par nos quatre variables. Le test de Fisher global ($F_{obs} = 100{,}1$, $p < 2{,}2 \times 10^{-16}$) confirme que le modèle est globalement très satisfaisant.   
+$$\widehat{\text{Bonheur}}_i = 0{,}158 + 0{,}590 \ln(\text{PIB\_hab}_i) - 0{,}047 \text{Chômage}_i$$ $$+ 0{,}156 \text{Libertés}_i + 0{,}258 \text{Q4}_i$$
+Qualité globale du modèle : Le $R^2$ ajusté atteint 0,752, ce qui signifie que 75,2 % de la variabilité du score de bonheur entre ces 132 pays est expliquée par nos quatre variables.    
 
-Richesse matérielle ($\ln(\text{PIB\_hab})$) : Le coefficient est positif et très fortement significatif ($\hat{\beta}_1 = 0{,}590$, $p < 0{,}001$). Comme il s'agit d'un modèle niveau-log, une augmentation de 1 % du PIB par habitant est associée, toutes choses égales par ailleurs, à une hausse moyenne de $0{,}0059$ point du score de bonheur (soit environ $+0{,}059$ point pour une hausse de 10 % du PIB par habitant). Cet effet décroissant confirme l'intuition économique présentée en introduction : un même gain de revenu améliore beaucoup plus le bien-être dans un pays pauvre que dans un pays déjà riche. 
+Richesse matérielle ($\ln(\text{PIB\_hab})$) : Le coefficient est positif et très fortement significatif ($\hat{\beta}_1 = 0{,}590$, $p < 0{,}001$). Comme il s'agit d'un modèle niveau-log, une augmentation de 1 % du PIB par habitant est associée, toutes choses égales par ailleurs, à une hausse moyenne de $0{,}0059$ point du score de bonheur (soit environ $+0{,}059$ point pour une hausse de 10 % du PIB par habitant). 
 
 Taux de chômage : Le coefficient est négatif et très fortement significatif ($\hat{\beta}_2 = -0{,}047$, $p < 0{,}001$). Toutes choses égales par ailleurs, une hausse d'un point de pourcentage du taux de chômage est associée à une baisse moyenne de 0,047 point du score de bonheur, ce qui rejoint les résultats de Di Tella et al. (2003) sur le coût psychologique et social du chômage. 
 
 Indice synthétique de libertés : Le coefficient est positif et très fortement significatif ($\hat{\beta}_3 = 0{,}156$, $p < 0{,}001$). Une hausse d'une unité de l'indice synthétique de libertés civiles et de droits politiques est associée, toutes choses égales par ailleurs, à une augmentation moyenne de 0,156 point du score de bonheur.
 
-Appartenance à la classe migratoire Q4 : Le coefficient est positif et significatif au seuil de 5 % ($\hat{\beta}_4 = 0{,}258$, $p = 0{,}025$ en MCO et $p = 0{,}015$ avec la correction de White). À niveau de richesse, de chômage et de libertés identiques, les pays appartenant au quartile à plus forte immigration nette (Q4) affichent en moyenne un score de bonheur supérieur de 0,258 point par rapport aux autres pays (classes Q1, Q2 et Q3 réunies). Comme nous travaillons sur des données en coupe transversale, ce résultat traduit une association statistique (les pays attractifs sur le plan migratoire offrent souvent des conditions de vie et des perspectives favorables) plutôt qu'un lien causal direct. 
+Appartenance à la classe migratoire Q4 : Le coefficient est positif et significatif au seuil de 5 % ($\hat{\beta}_4 = 0{,}258$, $p = 0{,}025$ en MCO et $p = 0{,}015$ avec la correction de White). À niveau de richesse, de chômage et de libertés identiques, les pays appartenant au quartile à plus forte immigration nette (Q4) affichent en moyenne un score de bonheur supérieur de 0,258 point par rapport aux autres pays (classes Q1, Q2 et Q3 réunies). Ce résultat semble traduire une association statistique (les pays avec un solde migratoire plus élevé ont tendance à avoir de meilleurs conditions de vie) plutôt qu'un lien causal direct. 
 
 
 ## Analyses complémentaires
