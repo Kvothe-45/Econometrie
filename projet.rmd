@@ -23,15 +23,24 @@ library(gridExtra)   # plusieurs graphiques dans une même fenêtre
 library(corrplot)    # matrice de corrélation
 library(knitr)       # tableaux
 library(pastecs)     # tableaux descriptifs
+library(MASS)
 library(tidyverse)   # manipulation et mise en forme des données
 library(stargazer)
-library(MASS)
 library(car)
 library(lmtest)
 library(sandwich)
 
 # Importation des données (le fichier doit être dans le même dossier que ce document)
 bonheur <- read.csv("bonheur_2021.csv")
+```
+
+```{css, echo=FALSE}
+section.normal p, section.normal li {
+  text-align: justify;
+}
+section.normal table p {
+  text-align: left;
+}
 ```
 
 [Master 1 MAS - Université de Rennes](https://eco.univ-rennes.fr/master-mathematiques-appliquees-statistique)
@@ -70,11 +79,11 @@ Le rapport suit quatre grandes étapes. La section 2 présente la méthodologie,
 
 ## Le modèle de régression linéaire
 
-Afin d'expliquer le bonheur à travers différentes variables, nous avons mis en place une régression linéaire. Autrement dit, nous avons construit une équation qui permet de déterminer le bonheur en fonction d'une constante $\beta_0$, additionnée à des coefficients $\beta_1, \beta_2, \dots$ qui sont chacun associés à une variable explicative différente $X_{1i}, X_{2i}, \dots$ (par exemple la richesse du pays ou l'indice de développement humain). Notre modèle contient tout de même des erreurs, représentées par la variable aléatoire $\varepsilon_i$ : elles correspondent à la part du bonheur que nos variables n'arrivent pas à expliquer.
+Afin d'expliquer le bonheur à travers différentes variables, nous avons mis en place une régression linéaire. Autrement dit, nous avons construit une équation qui permet de déterminer le bonheur en fonction d'une constante $\beta_0$, additionnée à des coefficients $\beta_1, \beta_2, \dots$ qui sont chacun associés à une variable explicative différente (par exemple la richesse du pays ou l'indice de développement humain). Notre modèle contient tout de même des erreurs, représentées par la variable aléatoire $\varepsilon_i$ : elles correspondent à la part du bonheur que nos variables n'arrivent pas à expliquer.
 
 Notre modèle initial est donc le suivant :
 
-$$\begin{aligned} \text{Bonheur}_i &= \beta_0 + \beta_1 \text{PIB}_i + \beta_2 \text{IDH}_i + \beta_3 \text{Chômage}_i + \beta_4 \text{Inflation}_i + \beta_5 \text{Corruption}_i \\ &\quad + \beta_6 \text{Libertés}_i + \beta_7 \text{MigQ2}_i + \beta_8 \text{MigQ3}_i + \beta_9 \text{MigQ4}_i + \varepsilon_i \end{aligned}$$
+$$\begin{aligned} \text{Bonheur}_i &= \beta_0 + \beta_1 \ln(\text{PIB}_i) + \beta_2 \text{IDH}_i + \beta_3 \text{Chômage}_i + \beta_4 \text{Inflation}_i + \beta_5 \text{Corruption}_i \\ &\quad + \beta_6 \text{Libertés}_i + \beta_7 \text{MigQ2}_i + \beta_8 \text{MigQ3}_i + \beta_9 \text{MigQ4}_i + \varepsilon_i \end{aligned}$$
 
 où $\text{Libertés}_i$ est la variable issue de l'ACP et $\text{MigQ2}_i, \text{MigQ3}_i, \text{MigQ4}_i$ sont les variables indicatrices des classes migratoires (le quartile $Q_1$ servant de référence).
 
@@ -127,24 +136,24 @@ Pour expliquer ces écarts avec des indicateurs objectifs, nous avons collecté 
 3.  Développement humain, santé et démographie : l'indice de développement humain (compris entre 0 et 1), qui agrège revenu, santé et éducation, l'espérance de vie en bonne santé à la naissance (en années), qui mesure le nombre moyen d'années vécues sans incapacité majeure, et le taux annuel de migration nette (pour 1 000 habitants), qui reflète l'attractivité migratoire d'un territoire.
 4.  Institutions et gouvernance : le score de contrôle de la corruption de la Banque mondiale, gradué de 0 (corruption très élevée) à 100 (intégrité maximale), ainsi que les deux indicateurs de *Freedom House* mesurant respectivement les libertés civiles (sur 60) et les droits politiques (sur 40, avec des valeurs pouvant descendre jusqu'à -2 dans les régimes les plus répressifs).
 
-Une variable supplémentaire figure dans la table de départ en vue de l'analyse complémentaire de fin de rapport : le taux brut de mortalité par suicide (en nombre de décès pour 100 000 habitants). Le Tableau 1 récapitule l'ensemble de ces séries, leurs définitions, leurs unités et leurs sources.
+Une variable supplémentaire figure dans la table de départ en vue de l'analyse complémentaire de fin de rapport : le taux brut de mortalité par suicide (en nombre de décès pour 100 000 habitants). Le Tableau 1 récapitule l'ensemble de ces séries, leurs définitions, leurs unités, leur attribution dans l'étude et leurs sources.
 
-| Code de la série | Définition | Unité | Source |
-|:-----------------|:-----------------|:----------------:|-----------------:|
-| Cantril Ladder | Score national moyen d'évaluation de la vie (variable à expliquer) | Note de 0 à 10 | World Happiness Report (*Gallup World Poll*) |
-| NY.GDP.PCAP.PP.KD | PIB par habitant en parité de pouvoir d'achat (prix constants 2021) | Dollars int. 2021 | Banque mondiale (WDI) |
-| HDI | Indice de développement humain (revenu, santé, éducation) | Indice de 0 à 1 | PNUD (via *Our World in Data*) |
-| WHOSIS_000002 | Espérance de vie en bonne santé à la naissance | Années | OMS (*Global Health Observatory*) |
-| SL.UEM.TOTL.ZS | Taux de chômage total (estimation modélisée OIT) | \% de la pop. active | Banque mondiale (WDI) / OIT |
-| FP.CPI.TOTL.ZG | Variation annuelle des prix à la consommation (inflation) | \% annuel | Banque mondiale (WDI) / FMI |
-| GC.TAX.TOTL.GD.ZS | Recettes fiscales de l'administration centrale | \% du PIB | Banque mondiale (WDI) / FMI |
-| GOV_WGI_CC_SC | Contrôle de la corruption (0 = très corrompu, 100 = intègre) | Score de 0 à 100 | Banque mondiale (WGI) |
-| FH_FIW (CL) | Score de libertés civiles (expression, association, État de droit) | Score de 0 à 60 | Freedom House (via Data360) |
-| FH_FIW (PR) | Score de droits politiques (processus électoral, pluralisme) | Score de -2 à 40 | Freedom House (via Data360) |
-| Net migration rate | Solde migratoire annuel rapporté à la population moyenne | Pour 1 000 habitants | Nations Unies (via *Our World in Data*) |
-| SDGSUICIDE | Taux brut de mortalité par suicide (analyse complémentaire) | Décès pour 100 000 hab. | OMS (*Global Health Observatory*) |
+| Code de la série | Définition | Unité | Attribution dans l'étude | Source |
+|:-----------------|:-----------------|:----------------:|:-----------------|:-----------------|
+| Cantril Ladder | Score national moyen d'évaluation de la vie | Note de 0 à 10 | Variable expliquée ($Y$) | World Happiness Report (*Gallup World Poll*) |
+| NY.GDP.PCAP.PP.KD | PIB par habitant en parité de pouvoir d'achat (prix constants 2021) | Dollars int. 2021 | Modèle principal | Banque mondiale |
+| HDI | Indice de développement humain (revenu, santé, éducation) | Indice de 0 à 1 | Modèle principal | PNUD (via *Our World in Data*) |
+| WHOSIS_000002 | Espérance de vie en bonne santé à la naissance | Années | Analyse descriptive (écartée du modèle principal) | OMS (*Global Health Observatory*) |
+| SL.UEM.TOTL.ZS | Taux de chômage total (estimation modélisée OIT) | \% de la pop. active | Modèle principal | Banque mondiale / OIT |
+| FP.CPI.TOTL.ZG | Variation annuelle des prix à la consommation (inflation) | \% annuel | Modèle principal | Banque mondiale / FMI |
+| GC.TAX.TOTL.GD.ZS | Recettes fiscales de l'administration centrale | \% du PIB | Écartée au nettoyage (valeurs manquantes) | Banque mondiale / FMI |
+| GOV_WGI_CC_SC | Contrôle de la corruption (0 = très corrompu, 100 = intègre) | Score de 0 à 100 | Modèle principal | Banque mondiale |
+| FH_FIW (CL) | Score de libertés civiles (expression, association, État de droit) | Score de 0 à 60 | Modèle principal, ACP | Freedom House |
+| FH_FIW (PR) | Score de droits politiques (processus électoral, pluralisme) | Score de -2 à 40 | Modèle principal, ACP | Freedom House |
+| Net migration rate | Solde migratoire annuel rapporté à la population moyenne | Pour 1 000 habitants | Modèle principal, quartiles | Nations Unies (via *Our World in Data*) |
+| SDGSUICIDE | Taux brut de mortalité par suicide | Décès pour 100 000 hab. | Analyse complémentaire | OMS (*Global Health Observatory*) |
 
-*Tableau 1 : Présentation des variables, unités et sources de la base de données (année 2021).*
+*Tableau 1 : Présentation des variables, unités, attributions et sources de la base de données (année 2021).*
 
 ## Prétraitement et nettoyage des données
 
@@ -178,12 +187,10 @@ data$Suicide_taux_100k <- NULL
 
 # Suppression des 10 pays comportant encore au moins une valeur manquante
 nrow(bonheur)
-
-data[rowSums(is.na(data))>0,]$Country_Name
+data[rowSums(is.na(data)) > 0, ]$Country_Name
 
 data <- na.omit(data)
-nrow(bonheur)
-
+nrow(data)
 
 # Découpage du solde migratoire net en quartiles
 data$classe_migration <- cut(
@@ -203,11 +210,14 @@ data$Taux_migration_annuel_net <- NULL
 
 **Libertés civiles et droits politiques.** Ces deux indicateurs étant corrélés à 95 %, nous avons réalisé une analyse en composantes principales (ACP) et retenu uniquement le premier axe, qui résume 97,69 % de l'information commune. Ce nouvel indice synthétique de libertés réduit la dimension du modèle et élimine la colinéarité entre les deux séries initiales, même si son échelle devient moins directe à interpréter.
 
-**Valeurs manquantes résiduelles** Après ces choix, 10 pays comportaient encore au moins une donnée manquante ; nous les avons retirés afin de travailler sur un échantillon complet et homogène de 139 pays. Cependant, cela apporte un biais à notre échantillon qui ne comportera pas :
--les territoires qui ont un statut particulier ou contestés sur le plan international (Kosovo, North Cyprus, Palestinian Territories, Taiwan Province of China, Hong Kong S.A.R. of China).
--les territoires marqués par des conflits, des crises économiques majeures ou une faible transparence statistique (Yemen, Venezuela, Myanmar, Turkmenistan, Swaziland). Les conclusions de notre modèle seront donc moins représentatives et moins pertinentes pour ces contextes spécifiques. 
+**Valeurs manquantes résiduelles.** Après ces choix, 10 pays comportaient encore au moins une donnée manquante ; nous les avons retirés afin de travailler sur un échantillon complet et homogène de 139 pays. Cette suppression apporte par contre un léger biais de sélection car les observations écartées correspondent à deux profils particuliers :
 
-**Solde migratoire** Enfin, nous avons transformé le taux annuel de migration nette en une variable qualitative à quatre classes correspondant aux quartiles (de Q1, regroupant les pays à plus forte émigration nette, jusqu'à Q4, regroupant les pays à plus forte immigration nette), ce qui permet de comparer plus facilement différents profils migratoires.
+- Des territoires ayant un statut particulier ou contesté sur le plan international (*Kosovo*, *North Cyprus*, *Palestinian Territories*, *Taiwan Province of China*, *Hong Kong S.A.R. of China*).
+- Des pays marqués par des conflits, des crises économiques majeures ou une faible transparence statistique (*Yemen*, *Venezuela*, *Myanmar*, *Turkmenistan*, *Swaziland*).
+
+Les 10 pays retirés affichent un score moyen de bonheur inférieur à celui de l'échantillon conservé (5,08 contre 5,57, et 4,47 en moyenne pour les cinq pays en situation de crise ou d'instabilité). Les conclusions de notre modèle sont donc moins représentatives pour ces contextes extrêmes.
+
+**Solde migratoire.** Enfin, nous avons transformé le taux annuel de migration nette en une variable qualitative à quatre classes correspondant aux quartiles (de Q1, regroupant les pays à plus forte émigration nette, jusqu'à Q4, regroupant les pays à plus forte immigration nette), ce qui permet de comparer plus facilement différents profils migratoires.
 
 ## Analyse descriptive univariée des données
 
@@ -318,20 +328,12 @@ g_mig_I <- ggplot(data, aes(x = classe_migration, y = IDH)) +
   theme_minimal()
 
 grid.arrange(
-  g_mig_b, g_mig_p, g_mig_c, g_mig_I, ncol = 4,
+  g_mig_b, g_mig_p, g_mig_c, g_mig_I, ncol = 2,
   top = "Figure 2 : Bonheur, PIB par habitant, chômage et IDH selon les classes migratoires"
 )
-
 ```
 
-```{r bivar-migration-2, echo=FALSE, include=FALSE}
-
-#median(data[which(data$classe_migration=="Q4"),]$IDH)
-
-```
-
-
-La Figure 2 compare le bonheur, le PIB par habitant, le taux de chômage et l'IDH selon les quatre classes migratoires. Pour le score de bonheur, la médiane varie peu entre les trois premiers quartiles (5,28 en Q1, 5,14 en Q2 et 5,33 en Q3), mais fait un net saut dans le dernier quartile des pays à forte immigration nette, où la médiane atteint 6,49 (moyenne de 6,41). On retrouve le même décrochage pour le PIB par habitant, dont la médiane grimpe à 50 652 dollars en Q4 contre 8 623 à 16 713 dollars dans les trois premiers groupes. La progression n'est pas linéaire entre Q1 et Q3 : le PIB médian est plus bas en Q2 (8 623) qu'en Q1 (13 507), et la moyenne de Q1 (19 280) est tirée vers le haut par un pays très riche (133 990). Cela est aussi le cas pour l'IDH dont la médiane est passée pour les 3 premier quartile de 0,73 en Q1, 0.69 en Q2, 0.76 en Q3 à 0.91 en Q4 ! En revanche, le taux de chômage ne sépare pas vraiment les groupes : les médianes restent proches (entre 5,18 % en Q3 et 6,62 % en Q1), avec simplement une dispersion plus large en Q1 et une valeur extrême à 34,01 % en Q4.
+La Figure 2 compare le bonheur, le PIB par habitant, le taux de chômage et l'IDH selon les quatre classes migratoires. Pour le score de bonheur, la médiane varie peu entre les trois premiers quartiles (5,28 en Q1, 5,14 en Q2 et 5,33 en Q3), mais fait un net saut dans le dernier quartile des pays à forte immigration nette, où la médiane atteint 6,49 (moyenne de 6,41). On retrouve le même décrochage pour le PIB par habitant, dont la médiane grimpe à 50 652 dollars en Q4 contre 8 623 à 16 713 dollars dans les trois premiers groupes. La progression n'est pas linéaire entre Q1 et Q3 : le PIB médian est plus bas en Q2 (8 623) qu'en Q1 (13 507), et la moyenne de Q1 (19 280) est tirée vers le haut par un pays très riche (133 990). Cela est aussi le cas pour l'IDH dont la médiane est passée pour les 3 premiers quartiles de 0,73 en Q1, 0,69 en Q2, 0,76 en Q3 à 0,91 en Q4. En revanche, le taux de chômage ne sépare pas vraiment les groupes : les médianes restent proches (entre 5,18 % en Q3 et 6,62 % en Q1), avec simplement une dispersion plus large en Q1 et une valeur extrême à 34,01 % en Q4.
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 g_pib_brut <- ggplot(data, aes(x = PIB_hab, y = bonheur)) +
@@ -428,90 +430,69 @@ Enfin, la matrice de corrélation (Figure 5) résume les liens linéaires entre 
 
 ## Modélisation principale
 
-Présentation et interprétation des résultats obtenus : utiliser un tableau récapitulatif des modèles principaux testés
+Nous commençons par estimer le modèle initial complet par les moindres carrés ordinaires sur nos 139 pays.
 
-```{r, echo=FALSE}
+```{r mod-principal, echo=FALSE}
 mod_complet <- lm(bonheur ~ log(PIB_hab) + IDH + taux_chomage + taux_inflation + Controle_Corruption + classe_migration + liberte, data = data)
 
 summary(mod_complet)
-
-#qf(0.95, 9, 129)
-
 ```
-Le R2 ajusté nous indique que le modèle explique 73.44 % de la variabilité du bonheur dans les pays. C'est à dire par les variables explicatives du log du PIB par habitant, l'IDH, le taux de chômage, le taux d'inflation, le contrôle de la corruption, la migration et la liberté.
 
-On utilise le test de Fisher : H0 : tous les coefficients sont nuls sauf la constante, c'est à dire β_1 = β_2 = β_3 = β_4 = β_5 = β_6 = β_7 = β_8 = β_9 = 0
+Le $R^2$ ajusté indique que le modèle explique 73,44 % de la variabilité du bonheur entre les pays à partir du logarithme du PIB par habitant, de l'IDH, du taux de chômage, du taux d'inflation, du contrôle de la corruption, des classes migratoires et de l'indice de libertés.
 
-La statique du test de Fisher Fobs = 43.4 > 1.95 (9 et 129 degrés de liberté) et la p-value: < 2.2e-16 < 0.05 (5%) donc on rejette l'hypothèse nulle, il y a au moins un coefficient différent de zéro et le modèle est globalement satisfaisant. Le modèle, c'est à dire le logarithme du PIB par habitant, l'IDH, le chômage, l'inflation, le contrôle de la corruption, les classes migratoires et l'indice de libertés apportent ensemble une information statistiquement significative sur le score de bonheur, par rapport à un modèle avec la seule constante.
+Pour connaitre la significativité globale du modèle on utilise le test de Fisher. L'hypothèse nulle est que tous les coefficients sont nuls sauf la constante ($H_0 : \beta_1 = \beta_2 = \dots = \beta_9 = 0$). On obtient $F_{obs} = 43{,}40$ (pour 9 et 129 degrés de liberté et au seuil de 5 %) avec une p-value inférieure à $2{,}2 \times 10^{-16}$. On rejette $H_0$, le modèle est globalement satisfaisant et les variables explicatives apportent une information significative par rapport à un modèle avec seulement la constante.
 
-Cependant, pour connaitre la significativité de chaque variable, on utilise le test de Student : 
-Pour le chômage, H0 : β_chomage = 0, tobs = -4.888, pvalue = 2.96e-06 <0.001.
+Pour la significativité individuelle de chaque variable on utilise le test de Student. Par exemple, pour le taux de chômage ($H_0 : \beta_{\text{chômage}} = 0$), la statistique vaut $t_{obs} = -4{,}888$ ($p = 2{,}96 \times 10^{-6} < 0{,}001$). Le coefficient est donc fortement significatif : une hausse d'un point de pourcentage du taux de chômage est associée, toutes choses égales par ailleurs, à une baisse moyenne de 0,044 point du score de bonheur. Quatre autres variables sont significatives au seuil de 5 % : l'IDH, l'inflation, l'indice de libertés et la classe migratoire Q4. Le logarithme du PIB par habitant, le contrôle de la corruption et les classes Q2 et Q3 ne le sont pas. Pour le PIB et le contrôle de la corruption, cela peut s'expliquer par leur très forte corrélation avec l'IDH déjà repérée sur la Figure 5.
 
-Donc, le coefficient β_chomage est fortement significatif, l'augmentation d'un point de pourcentage de chômage supplémentaire est associé, toutes choses égales par ailleurs, à une baisse de 0.0438 point du score de bonheur.
+Nous pouvons essayer d'autres modèles afin de ne conserver que les variables pertinentes et éviter ainsi le surapprentissage. Nous réalisons pour cela une comparaison entre les méthodes backward, forward et un mixte des deux en utilisant le BIC et l'AIC.
 
-Ici, 4 autres variables sont significatifs individuellement à 5% : l'IDH, l'inflation, les libertés et la classe Q4. Le log du PIB, le contrôle de la corruption, Q2 et Q3 ne le sont pas. Concernant le PIB et le contrôle de la corruption, cela peut venir de leur forte corrélation avec l'IDH que nous avons pu constater sur la Figure 5. 
+```{r selection-139, echo=FALSE, include=FALSE}
 
-Nous pouvons essayer d'autres modèles afin de ne conserver que les variables explicatives et éviter ainsi le surapprentissage.
-Nous avons réalisé pour cela une comparaison entre les méthodes backward, forward et un mixte des deux en utilisant le BIC et l'AIC.
-
-```{r, echo=FALSE, include=FALSE}
 mod_vide <- lm(bonheur ~ 1, data = data)
 n <- nobs(mod_complet)
 
-step.model_backward_AIC <- stepAIC(mod_complet, direction = "backward",
-                      trace = FALSE)
-summary(step.model_backward_AIC)
+step.model_backward_AIC <- stepAIC(mod_complet, direction = "backward", trace = FALSE)
+step.model_forward_AIC  <- stepAIC(mod_vide, scope = formula(mod_complet), direction = "forward", trace = FALSE)
+step.model_mixte_AIC    <- stepAIC(mod_complet, direction = "both", trace = FALSE)
 
-step.model_forward_AIC <- stepAIC(mod_vide, scope = formula(mod_complet), direction = "forward", 
-                      trace = FALSE)
-summary(step.model_forward_AIC)
-
-step.model_mixte_AIC <- stepAIC(mod_complet, direction = "both", 
-                      trace = FALSE)
-summary(step.model_mixte_AIC)
-
-step.model_backward_BIC <- stepAIC(mod_complet, direction = "backward",
-                      k = log(n), trace = FALSE)
-summary(step.model_backward_BIC)
-
-step.model_froward_BIC <- stepAIC(mod_vide, scope = formula(mod_complet), direction = "forward", 
-                      k = log(nobs(mod_complet)), trace = FALSE)
-summary(step.model_froward_BIC)
-
-step.model_mixte_BIC <- stepAIC(mod_complet, direction = "both", 
-                      k = log(n), trace = FALSE)
+step.model_backward_BIC <- stepAIC(mod_complet, direction = "backward", k = log(n), trace = FALSE)
+step.model_forward_BIC  <- stepAIC(mod_vide, scope = formula(mod_complet), direction = "forward", k = log(n), trace = FALSE)
+step.model_mixte_BIC    <- stepAIC(mod_complet, direction = "both", k = log(n), trace = FALSE)
 summary(step.model_mixte_BIC)
 
 ```
+Les procédures nous donnent les mêmes spécifications finales pour chaque critère, le tableau ci-dessous compare le modèle complet aux deux modèles issus de la sélection mixte (AIC et BIC).
 
-Nous avons dans un premier analysé toutes les sorties des différentes méthodes avant de ne conserver que la méthode mixte utilisant l'AIC et le BIC (et qui ne conserve que le meilleur modèle selon la méthode entre forward et backward). Cela nous a permis de réaliser un tableau comparatif entre les 3 différents modèles. 
 
-```{r, echo=FALSE, results='asis'}
-
-stargazer(mod_complet,step.model_mixte_AIC,step.model_mixte_BIC,title="Modèles de régression linéaire",align=TRUE, type="html", digits=3,           column.labels = c("Modèle complet", "AIC", "BIC"))
-
+```{r tab-selection-139, echo=FALSE, results='asis'}
+stargazer(
+  mod_complet, step.model_mixte_AIC, step.model_mixte_BIC,
+  title = "Comparaison du modèle complet et des modèles sélectionnés par AIC et BIC (139 pays)",
+  align = TRUE,
+  type = "html",
+  digits = 3,
+  column.labels = c("Modèle complet", "AIC", "BIC"),
+  dep.var.labels = "Score de bonheur",
+  model.names = FALSE
+)
 ```
 
-On peut tout d'abord observer que retirer le contrôle de la corruption (t = -0,15) ne coûte rien : le R² ajusté monte même légèrement (entre le modèle complet et le modèle retenue avec l'AIC) et que le modèle avec le plus grand R² ajusté (expliquant le mieux la variabilité du score de bonheur) est celui utilisant l'AIC.
 
-Néanmoins, nous avons décidé de garder le modèle utilisant le BIC car :
--il permet d'éviter le surapprentissage en pénalisant plus le modèle 
--il ne conserve que des variables fortement significatives à 1%
--il permet d'éviter un problème de colinéarité entre variable que nous avons pue constater dans la Figure 5 et Figure 2 et qui sont conservées dans le modèle AIC
--la perte d'ajustement est faible, le R² ajusté passe de 0,736 à 0,724, soit 0,012 de moins, pour 4 variables de moins.
+Retirer le contrôle de la corruption ($t = -0{,}151$) n'impacte pas l'ajustement, le $R^2$ ajusté augmente même légèrement, de 0,734 dans le modèle complet à 0,736 dans le modèle AIC. On préfère le modèle issu du critère BIC pour quatre raisons :
 
-```{r, echo=FALSE, include=FALSE}
+- Il limite le risque de surapprentissage en pénalisant davantage le nombre de paramètres.
+- Il ne conserve que des variables fortement significatives au seuil de 1 %.
+- Il enlève la colinéarité entre le logarithme du PIB par habitant et l'IDH, qui restent tous deux présents dans le modèle AIC.
+- La perte d'ajustement demeure légère, le $R^2$ ajusté passe de 0,736 à 0,724 (une baisse de 0,012) pour 4 paramètres supprimés.
 
+
+```{r anova-139, echo=FALSE, include=FALSE}
 anova(step.model_mixte_BIC, step.model_mixte_AIC)
-
 ```
 
-Cependant le test d'Anova entre le modèle BIC et AIC qui à comme H0 : B_Q2 = B_Q3 = B_Q4 = B_Controle_Corruption = B_log(PIB_hab) = 0 
-indique qu'avec une p-value de 0.038 < 0.05, on rejette H0 au risque de 5%, donc au moins un des coefficients est non nul.
+Le test de modèles emboîtés entre le modèle BIC et le modèle AIC, qui teste la nullité des quatre paramètres retirés ($H_0 : \beta_{\text{Q2}} = \beta_{\text{Q3}} = \beta_{\text{Q4}} = \beta_{\ln(\text{PIB})} = 0$), nous amène à rejeter $H_0$ au seuil de 5 % ($F = 2{,}62$, $p = 0{,}038$). Au moins l'une de ces variables apporte donc une information significative. Parmi elles seule la classe migratoire Q4 est significative, c'est cohérent avec le décrochage observé sur la Figure 2. Nous ajoutons donc la variable indicatrice `Q4` (égale à 1 si le pays appartient au dernier quartile de migration, 0 sinon) au modèle BIC puis nous réalisons de nouveau les tests d'anova.
 
-Etant donnée que la seule variable significative du modèle AIC par rapport au modèle BIC est Q4 et que nous avons pu distingué de plus grande variation entre la classe Q4 et les autres classes dans la figure 2, nous avons décidé de réitérer le test entre le modèle BIC avec la variable Q4 et le modèle BIC normal. 
-
-```{r, echo=FALSE, include=FALSE}
+```{r mod-bic-q4, echo=FALSE, include=FALSE}
 data$Q4 <- as.numeric(data$classe_migration == "Q4")
 
 mod_BIC_Q4 <- lm(bonheur ~ IDH + taux_chomage + taux_inflation + liberte + Q4, data = data)
@@ -520,87 +501,79 @@ summary(mod_BIC_Q4)
 anova(step.model_mixte_BIC, mod_BIC_Q4)
 anova(mod_BIC_Q4, step.model_mixte_AIC)
 anova(mod_BIC_Q4, mod_complet)
-
 ```
 
-Le résultat de ce test de Fisher à 1 contrainte (H0 : B_Q4 = 0) nous indique bien que la variable indicatrice Q4 apporte des informations importantes (on rejette H0 avec p = 0.03 < 0.05).
-De plus, le test d'anova de ce nouveau modèle sur celui de l'AIC et du modèle complet ne nous fait pas rejeter H0 : aucun des coefficient supplémentaire n'est différent de 0, autrement dit, aucune variable supplémentaire à notre modèle n'apporte des informations importantes. 
+Le test à une contrainte ($H_0 : \beta_{\text{Q4}} = 0$) confirme que l'indicatrice Q4 améliore significativement le modèle ($p = 0{,}0302 < 0{,}05$). Les tests ANOVA comparant ce nouveau modèle au modèle AIC ($p = 0{,}1388$) et au modèle complet ($p = 0{,}2397$) ne rejettent plus $H_0$, aucune des autres variables retirées n'apporte d'information statistiquement significative.
 
-Afin d'améliorer maintenant notre modèle principal, nous avons décidé de déterminer les pays influents avec la distance de cook et de créer un modèle sans eux. 
+Pour améliorer notre modèle principal on va examiner la présence éventuelle de pays influents à l'aide de la distance de Cook et du graphique des résidus selon le levier.
 
-```{r, echo=FALSE}
-plot(mod_BIC_Q4, which = 4, id.n = 7)
-abline(h = 4/139, col = "red", lty = 2)
-plot(mod_BIC_Q4, which = 5)
-
+```{r cook-139, echo=FALSE}
+par(mfrow = c(1, 2))
+plot(mod_BIC_Q4, which = 4, id.n = 7, main = "Distance de Cook")
+abline(h = 4/nrow(data), col = "red", lty = 2)
+plot(mod_BIC_Q4, which = 5, main = "Résidus vs levier")
+par(mfrow = c(1, 1))
 ```
 
-```{r, echo=FALSE, include=FALSE}
-data["74", ]
-data["149", ]
-data["29", ]
-data["30", ]
-data["16", ]
-data["1", ]
-data["77", ]
 
-(pays_influents <- data$Country_Name[cooks.distance(mod_BIC_Q4) > 4/139])
+```{r retrait-influents, echo=FALSE, include=FALSE}
+pays_influents <- data$Country_Name[cooks.distance(mod_BIC_Q4) > 4/nrow(data)]
+pays_influents
 
-data_clean <- data[!(data$Country_Name %in% pays_influents),]
+data_clean <- data[!(data$Country_Name %in% pays_influents), ]
 nrow(data_clean)
 
 reg_clean <- lm(bonheur ~ IDH + taux_chomage + taux_inflation + liberte + Q4, data = data_clean)
-
 summary(reg_clean)
-
 ```
+La ligne rouge en pointillés sur le graphique de gauche représente le seuil usuel de la distance de Cook ($4/139 \approx 0{,}029$). Sept pays dépassent ce seuil : le Liban (distance de Cook de 0,84, principalement liée à une inflation extrême de 154,8 %), le Zimbabwe (inflation de 98,5 %), la République du Congo (Brazzaville), le Botswana (chômage de 23,1 %), le Costa Rica (score de bonheur très élevé de 7,07 malgré 15,1 % de chômage), l'Afghanistan (bonheur le plus bas de la base à 2,52) et la Libye. Ces sept pays reflètent des situations réelles mais très atypiques par rapport au reste de l'échantillon. Leur retrait laisse un échantillon de 132 pays : l'ajustement progresse ($R^2$ ajusté passant de 0,731 à 0,748) et l'inflation perd sa significativité au seuil de 5 % ($p = 0{,}098$), ce qui prouve que son effet initial était largement porté par les cas d'hyperinflation du Liban et du Zimbabwe. Cette opération limite la portée du modèle aux situations économiques plus ordinaires.
 
-Nous avons tracer en rouge sur le premier graphique (Cook's distance) le seuil usuel (4/139) des pays dont l'impact est trop fort et avons remarqué que 7 pays l'a dépassaient. Le Lebanon (pays 74) est le pays avec la plus forte influence (distance de cook), due notamment à son inflation de 150%. Les 6 autres pays sont : Afghanistan, Botswana, Congo (Brazzaville), Libya et Zimbabwe. 
-Ils correspondent à des situations réelles (inflation très élevée, chômage très fort, bonheur, espérance de vie ou contrôle de la corruption très faible) mais pour lesquelles nous n'avons pas beaucoup d'échantillon (comme nous avons pue le remarquer dans la Figure 1), d'où leurs forte influence. 
-Nous avons donc créé un nouveau jeux de donnée sans eux afin d'affiner notre modèle, même si cela à pour conséquence de restreindre le modèle aux pays aux situations "ordinaires" au détrimant de certains pays en développement. 
-En conservant ces 132 pays pour le modèle principal, nous pouvons remarquer que l'inflation est moins significative mais qu'il permet de mieux expliquer la variabilité du score de bonheur (R2 ajusté passant de 0.731 à 0.748). 
 
-Nous avons donc décider de réitéré les étapes précédentes pour retrouver le meilleur modèle possible en utilisant le nouveau jeux de donnée. 
+Nous réitérons la procédure de sélection sur cet échantillon de 132 pays afin de trouver la spécification la plus pertinente.
 
-```{r, echo=FALSE, include=FALSE}
 
+```{r selection-132, echo=FALSE, include=FALSE}
 mod_complet_clean <- lm(bonheur ~ log(PIB_hab) + IDH + taux_chomage + taux_inflation + Controle_Corruption + classe_migration + liberte, data = data_clean)
-
 summary(mod_complet_clean)
-```
 
-```{r, include=FALSE, echo=FALSE}
-
-mod_vide_clean <- lm(bonheur ~ 1, data = data_clean)
-n <- 132
-
-step.model_mixte_AIC_clean <- stepAIC(mod_complet_clean, direction = "both", 
-                      trace = FALSE)
+n_clean <- nobs(mod_complet_clean)
+step.model_mixte_AIC_clean <- stepAIC(mod_complet_clean, direction = "both", trace = FALSE)
 summary(step.model_mixte_AIC_clean)
 
-
-step.model_mixte_BIC_clean <- stepAIC(mod_complet_clean, direction = "both", 
-                      k = log(n), trace = FALSE)
+step.model_mixte_BIC_clean <- stepAIC(mod_complet_clean, direction = "both", k = log(n_clean), trace = FALSE)
 summary(step.model_mixte_BIC_clean)
 
 anova(step.model_mixte_BIC_clean, step.model_mixte_AIC_clean)
 
-#on ajoute Q4 au modèle pour la même raison : il est le seul significatif, une différence claire apparait dans les analyses descriptives et cela permet de ne plus rejeter H0 pour le test d'anova (tout les coefficients supplémentaires sont nulles)
+# Ajout de Q4 pour la même raison que sur les 139 pays
 mod_BIC_Q4_clean <- lm(bonheur ~ log(PIB_hab) + taux_chomage + liberte + Q4, data = data_clean)
+# Autre modèle qui remplace ln(PIB_hab) par l'IDH pour comparer les deux indicateurs
+mod_IDH_Q4_clean <- lm(bonheur ~ IDH + taux_chomage + liberte + Q4, data = data_clean)
 
-summary(mod_BIC_Q4_clean)
-
+anova(step.model_mixte_BIC_clean, mod_BIC_Q4_clean)
 anova(mod_BIC_Q4_clean, step.model_mixte_AIC_clean)
 anova(mod_BIC_Q4_clean, mod_complet_clean)
-
-```
-Nous obtenons un modèle avec comme R2 0.75, 3 variable fortement explicative : logarithme du PIB par habitant, le taux de chômage et la liberté ainsi que l'indicatrice d'appartenance à la classe Q4 de la migration qui est explicative avec une p value de 0.025.
-```{r, results='asis', echo=FALSE}
-
-stargazer(mod_complet, mod_BIC_Q4,mod_BIC_Q4_clean,title="Modèles de régression linéaire",align=TRUE, type="html", digits=3,           column.labels = c("Modèle initial", "Modèle avec valeurs abérrantes", "Modèle final sans valeurs abérrantes"))
-
 ```
 
+
+Sur les 132 pays, le taux d'inflation n'est plus retenu par le critère BIC. De plus, comme le logarithme du PIB par habitant et l'IDH sont corrélés à 0,97, les deux variables se substituent presque exactement l'une à l'autre. Après le retrait des pays influents, le critère BIC retient désormais le logarithme du PIB par habitant à la place de l'IDH. Comme précédemment, le test Anova entre le modèle BIC et le modèle AIC rejette $H_0$ ($p = 0{,}039$), mais l'ajout de l'indicatrice `Q4` ($p = 0{,}025$) suffit à rendre non significatif l'écart avec le modèle AIC ($p = 0{,}167$) et avec le modèle complet ($p = 0{,}223$).
+
+Le tableau récapitulatif suivant compare l'évolution de nos modèles principaux et met face à face, sur les 132 pays, la spécification finale retenue avec le logarithme du PIB par habitant et sa variante alternative utilisant l'IDH.
+
+```{r tab-recap-modeles, results='asis', echo=FALSE}
+stargazer(
+  mod_complet, mod_BIC_Q4, mod_BIC_Q4_clean, mod_IDH_Q4_clean,
+  title = "Récapitulatif des modèles principaux et comparaison ln(PIB) vs IDH",
+  align = TRUE,
+  type = "html",
+  digits = 3,
+  column.labels = c("Initial (139)", "BIC + Q4 (139)", "Final ln(PIB) (132)", "Alternatif IDH (132)"),
+  dep.var.labels = "Score de bonheur",
+  model.names = FALSE
+)
+```
+
+La comparaison des deux dernières colonnes montre que les deux spécifications racontent la même chose, les signes et les ordres de grandeur du chômage, des libertés et de Q4 sont très stables et la richesse ou le développement humain domine l'explication du bonheur. Le modèle qui repose sur le logarithme du PIB par habitant obtient cependant un ajustement un peu supérieur ($R^2$ ajusté de 0,752 contre 0,745 pour le modèle avec IDH) et une statistique de Fisher plus élevée (100,06 contre 96,42). C'est donc ce modèle (`mod_BIC_Q4_clean`) que nous retenons pour les tests de robustesse.
 
 ## Robustesse des résultats
 
@@ -610,28 +583,32 @@ Avant de retenir définitivement notre modèle final (`mod_BIC_Q4_clean`, estim�
 
 Dans le modèle complet initial, nous avions remarqué que le logarithme du PIB par habitant et le contrôle de la corruption n'étaient pas significatifs individuellement, alors qu'ils étaient fortement corrélés au bonheur et à l'IDH sur la Figure 5. Pour mesurer précisément ce problème de multicolinéarité, nous calculons les facteurs d'inflation de la variance (VIF) ainsi que leur racine carrée, qui indique de combien de fois l'écart-type d'un coefficient est multiplié par rapport à une situation où la variable serait décorrélée des autres régresseurs.
 
-```{r, echo=FALSE}
+```{r vif-diag, echo=FALSE}
 vif_complet <- vif(mod_complet_clean)
+kable(
+  round(vif_complet, 2),
+  caption = "Tableau 4 : Analyse de colinéarité (VIF) sur le modèle complet à 132 pays"
+)
 
-kable(vif_complet, caption = "Tableau 4 : Diagnostic de colinéarité (VIF) sur le modèle complet (132 pays)")
-      
 vif_final <- vif(mod_BIC_Q4_clean)
 tab_vif_final <- data.frame(
-  Variable = names(vif_final),
+  Variable = c("log(PIB)", "chômage", "libertés", "Q4"),
   VIF = round(vif_final, 2),
   Racine_VIF = round(sqrt(vif_final), 2),
   row.names = NULL
 )
-kable(tab_vif_final, caption = "Tableau 5 : Diagnostic de colinéarité (VIF) sur le modèle final retenu (132 pays)")
-
+kable(
+  tab_vif_final,
+  col.names = c("Variable", "VIF", "Racine du VIF"),
+  caption = "Tableau 5 : Analyse de colinéarité (VIF) sur le modèle final retenu à 132 pays"
+)
 ```
 
-Les résultats confirment notre intuition : dans le modèle complet, les VIF du logarithme du PIB par habitant (16,62) et de l'IDH (17,39) sont très élevés. Leur racine carrée dépasse 4, ce qui signifie que l'écart-type de leurs coefficients est plus de 4 fois plus grand qu'il ne le serait sans colinéarité, rendant leurs effets difficiles à séparer. 
-À l'inverse, dans notre modèle final (mod_BIC_Q4_clean), tous les VIF sont très faibles et proches de 1 (entre 1,01 pour le taux de chômage et 1,57 pour le logarithme du PIB par habitant), avec des racines de VIF inférieures à 1,26. Notre sélection de variables a donc permis d'éliminer le problème de multicolinéarité.
-
+Les résultats confirment notre intuition : dans le modèle complet, les VIF du logarithme du PIB par habitant (16,62) et de l'IDH (17,39) sont très élevés. Leur racine carrée dépasse 4, ce qui signifie que l'écart-type de leurs coefficients est plus de 4 fois plus grand qu'il ne le serait sans colinéarité, rendant leurs effets difficiles à séparer. À l'inverse, dans notre modèle final (mod_BIC_Q4_clean), tous les VIF sont très faibles et proches de 1 (entre 1,01 pour le taux de chômage et 1,57 pour le logarithme du PIB par habitant), avec des racines de VIF inférieures à 1,26. Notre sélection de variables a donc permis d'éliminer le problème de multicolinéarité.
 
 ### Normalité et moyenne nulle des résidus
-Nous vérifions ensuite les hypothèses portant sur les résidus $\hat{\varepsilon}_i$ de notre modèle final : la moyenne nulle (attendue pour un modèle avec constante) et la normalité, nécessaire pour que les tests de Student et de Fisher soient exacts à distance finie.   
+
+Nous vérifions ensuite les hypothèses portant sur les résidus $\hat{\varepsilon}_i$ de notre modèle final : la moyenne nulle (attendue pour un modèle avec constante) et la normalité, nécessaire pour que les tests de Student et de Fisher soient exacts à distance finie.
 
 ```{r, echo=FALSE}
 
@@ -641,6 +618,7 @@ plot(mod_BIC_Q4_clean, which = 2, main = "QQ-plot des résidus")
 par(mfrow = c(1, 1))
 
 ```
+
 ```{r, echo=FALSE, include=FALSE}
 mean(mod_BIC_Q4_clean$residuals)
 
@@ -651,62 +629,54 @@ shapiro.test(mod_BIC_Q4$residuals)
 
 ```
 
-Visuellement, sur le graphique quantile-quantile (QQ-plot), les points s'alignent très bien le long de la droite théorique de la loi normale, sans décrochage marqué aux extrémités. Les tests formels confirment ce diagnostic :   
+Visuellement, sur le graphique quantile-quantile (QQ-plot), les points s'alignent très bien le long de la droite théorique de la loi normale, sans décrochage marqué aux extrémités. Les tests formels confirment ce diagnostic :
 
--Test de moyenne nulle : la moyenne estimée des résidus est quasi nulle ($-1{,}14 \times 10^{-17}$) et la p-value du test de Student vaut $1 > 0{,}05$, ce qui valide l'hypothèse de résidus centrés.
+- Test de moyenne nulle : la moyenne des résidus est quasi nulle ($-1{,}14 \times 10^{-17}$) et la p-value du test de Student vaut $1 > 0{,}05$, ce qui valide l'hypothèse de résidus centrés.
 
--Test de normalité de Shapiro-Wilk : l'hypothèse nulle H0 est que les résidus suivent une loi normale. La statistique vaut $W = 0{,}996$ avec une p-value de $0{,}972 > 0{,}05$ : nous ne rejetons donc pas H0. L'hypothèse de normalité des erreurs est parfaitement respectée (elle l'était également avant le retrait des 7 pays atypiques, avec une p-value de $0{,}780$). 
-
+- Test de normalité de Shapiro-Wilk : sous l'hypothèse nulle $H_0$ de normalité des résidus, la statistique vaut $W = 0{,}996$ avec une p-value de $0{,}972 > 0{,}05$. Nous ne rejetons donc pas $H_0$, l'hypothèse de normalité des erreurs est bien respectée (elle l'était également avant le retrait des 7 pays atypiques, avec une p-value de $0{,}780$).
 
 ### Hétéroscédasticité (tests de Breusch-Pagan et de White)
 
-Nous vérifions maintenant l'hypothèse d'homoscédasticité, c'est-à-dire que la variance des erreurs est constante pour tous les pays. Graphiquement, sur le graphique ci-dessous Scale-Location (racine carrée des résidus standardisés en fonction des valeurs ajustées), une courbe rouge à peu près horizontale indique que la variance reste stable. 
-Nous complétons cette lecture par deux tests formels dont l'hypothèse nulle H0 est l'homoscédasticité des aléas :  
+Nous vérifions maintenant l'hypothèse d'homoscédasticité, c'est-à-dire que la variance des erreurs est constante pour tous les pays. Sur le graphique Scale-Location (racine carrée des résidus standardisés en fonction des valeurs ajustées), une ligne rouge à peu près horizontale indique que la variance reste stable. Nous complétons cette lecture par deux tests dont l'hypothèse nulle H0 est l'homoscédasticité des aléas :
 
--Le test de Breusch-Pagan qui teste si le carré des résidus dépend linéairement des variables explicatives du modèle.
-
--Le test de White, plus général, qui régresse le carré des résidus sur les variables explicatives, leurs carrés et leurs effets croisés afin de détecter des formes non linéaires d'hétéroscédasticité
+- Le test de Breusch-Pagan, qui vérifie si le carré des résidus dépend linéairement des variables explicatives du modèle.
+- Le test de White qui est plus général et régresse le carré des résidus sur les variables explicatives, leurs carrés et leurs effets croisés afin de détecter des formes non linéaires d'hétéroscédasticité.
 
 ```{r, echo=FALSE}
 plot(mod_BIC_Q4_clean, which = 3, main = "Scale-Location (homoscédasticité)")
 ```
 
-```{r, echo=FALSE, include=FALSE}
-
+```{r hetero-tests, echo=FALSE, include=FALSE}
+# Modèle final de 132 pays :
 # Test de Breusch-Pagan 
 bptest(mod_BIC_Q4_clean, studentize = TRUE)
 
-# Test de White (variables, carrés et interactions)
+# Test de White
 form_white <- ~ (log(PIB_hab) + taux_chomage + liberte + Q4)^2 +
                 I(log(PIB_hab)^2) + I(taux_chomage^2) + I(liberte^2)
-
 bptest(mod_BIC_Q4_clean, varformula = form_white, data = data_clean, studentize = TRUE)
 
-# Test sur le modèle avec les variables influentes.
 
-# Test de Breusch-Pagan 
+# Vérification sur le modèle avant la suppression des 7 pays :
+# Test de Breusch-Pagan
 bptest(mod_BIC_Q4, studentize = TRUE)
 
-# Test de White 
-form_white_2 <- ~ (log(PIB_hab) + taux_chomage + liberte + Q4)^2 +
-                I(log(PIB_hab)^2) + I(taux_chomage^2) + I(liberte^2)
-
-bptest(mod_BIC_Q4, varformula = form_white_2, data = data, studentize = TRUE)
-
-
+# Test de White
+form_white_139 <- ~ (IDH + taux_chomage + taux_inflation + liberte + Q4)^2 +
+                    I(IDH^2) + I(taux_chomage^2) + I(taux_inflation^2) + I(liberte^2)
+bptest(mod_BIC_Q4, varformula = form_white_139, data = data, studentize = TRUE)
 ```
 
-Sur le graphique Scale-Location, la courbe de tendance reste globalement plate sans augmentation marquée de la dispersion des résidus. Les deux tests formels aboutissent à la même conclusion :
+Sur le graphique la courbe de tendance reste globalement plate sans augmentation marquée de la dispersion des résidus. Les deux tests formels aboutissent à la même conclusion :
 
--Test de Breusch-Pagan : $BP_{obs} = 3{,}73$ avec une p-value de $0{,}444 > 0{,}05$, nous ne rejetons pas l'hypothèse nulle d'homoscédasticité au seuil de 5%, ce qui indique l'absence de lien linéaire significatif entre les variables explicatives et la variance des résidus.
+- Test de Breusch-Pagan : $BP_{obs} = 3{,}73$ avec une p-value de $0{,}444 > 0{,}05$. Nous ne rejetons pas $H_0$ au seuil de 5 %, ce qui indique l'absence de lien linéaire significatif entre les variables explicatives et la variance des résidus.
+- Test de White : $W_{obs} = 9{,}80$ avec une p-value de $0{,}710 > 0{,}05$. Nous ne rejetons pas non plus $H_0$ au seuil de 5 %, ce qui suggère que la variance des résidus ne dépend pas non plus de formes quadratiques ou d'interactions entre les variables explicatives.
 
--Test de White : $W_{obs} = 9{,}80$ avec une p-value de $0{,}710 > 0{,}05$, nous ne rejetons pas non plus l'hypothèse nulle d'homoscédasticité au seuil de 5%, ce qui suggère que la variance des résidus ne dépend pas non plus de formes quadratiques ou d'interactions entre les variables explicatives.
-
-Notons que même avant le retrait des 7 pays influents (sur les 139 pays), l'homoscédasticité n'était pas rejetée au seuil de 5 % (p-value de $0{,}092$ pour Breusch-Pagan et de $0{,}335$ pour White). Le retrait des pays extrêmes a toutefois permis de stabiliser encore davantage la variance des erreurs.
+On remarque que même avant le retrait des 7 pays influents, l'homoscédasticité n'était pas rejetée au seuil de 5 % (p-value de $0{,}0924$ pour Breusch-Pagan et de $0{,}539$ pour White). Le retrait des pays extrêmes a par contre permis de stabiliser encore davantage la variance des erreurs.
 
 ### Correction de White et interprétation du modèle final
 
-Bien que les tests de Breusch-Pagan et de White ne détectent pas d'hétéroscédasticité dans notre modèle final, nous allons tout de même vérifier par précaution la sensibilité de nos résultats à l'aide de la correction de White (HC0). 
+Bien que les tests de Breusch-Pagan et de White ne détectent pas d'hétéroscédasticité dans notre modèle final, nous allons tout de même vérifier par précaution la sensibilité de nos résultats à l'aide de la correction de White (HC0).
 
 Cette méthode conserve exactement les mêmes coefficients estimés par les MCO mais recalcule la matrice de variance-covariance afin d'obtenir des écarts-types robustes à une éventuelle hétéroscédasticité.
 
@@ -718,7 +688,6 @@ reg_robuste_hc0 <- coeftest(mod_BIC_Q4_clean, vcov = cov_robuste_hc0)
 reg_robuste_hc0
 
 summary(mod_BIC_Q4_clean)
-
 
 ```
 
@@ -737,64 +706,230 @@ stargazer(
 
 ```
 
-La comparaison des deux colonnes montre que nos résultats sont très robustes : les écarts-types corrigés par la méthode de White sont presque identiques (et même légèrement plus faibles) que les écarts-types MCO classiques, et les quatre variables explicatives conservent exactement le même niveau de significativité. 
-Les hypothèses des MCO étant validées, nous pouvons donc retenir et interpréter en confiance notre modèle final sur les 132 pays :
+La comparaison des deux colonnes montre que nos résultats sont très robustes : les écarts-types corrigés par la méthode de White sont presque identiques (et même légèrement plus faibles) que les écarts-types MCO classiques, et les quatre variables explicatives conservent exactement le même niveau de significativité. Les hypothèses des MCO étant validées, nous pouvons donc retenir et interpréter en confiance notre modèle final sur les 132 pays :
 
-$$\widehat{\text{Bonheur}}_i = 0{,}158 + 0{,}590 \ln(\text{PIB\_hab}_i) - 0{,}047 \text{Chômage}_i$$ $$+ 0{,}156 \text{Libertés}_i + 0{,}258 \text{Q4}_i$$
-Qualité globale du modèle : Le $R^2$ ajusté atteint 0,752, ce qui signifie que 75,2 % de la variabilité du score de bonheur entre ces 132 pays est expliquée par nos quatre variables.    
 
-Richesse matérielle ($\ln(\text{PIB\_hab})$) : Le coefficient est positif et très fortement significatif ($\hat{\beta}_1 = 0{,}590$, $p < 0{,}001$). Comme il s'agit d'un modèle niveau-log, une augmentation de 1 % du PIB par habitant est associée, toutes choses égales par ailleurs, à une hausse moyenne de $0{,}0059$ point du score de bonheur (soit environ $+0{,}059$ point pour une hausse de 10 % du PIB par habitant). 
+$$\begin{aligned} \widehat{\text{Bonheur}}_i &= 0{,}158 + 0{,}590 \ln(\text{PIB\_hab}_i) - 0{,}047 \text{Chômage}_i \\ &\quad + 0{,}156 \text{Libertés}_i + 0{,}258 \text{Q4}_i \end{aligned}$$
 
-Taux de chômage : Le coefficient est négatif et très fortement significatif ($\hat{\beta}_2 = -0{,}047$, $p < 0{,}001$). Toutes choses égales par ailleurs, une hausse d'un point de pourcentage du taux de chômage est associée à une baisse moyenne de 0,047 point du score de bonheur, ce qui rejoint les résultats de Di Tella et al. (2003) sur le coût psychologique et social du chômage. 
+**Qualité globale du modèle.** Le $R^2$ ajusté atteint 0,752, ce qui signifie que 75,2 % de la variabilité du score de bonheur entre ces 132 pays est expliquée par nos quatre variables explicatives ($F = 100{,}06$, $p < 0{,}001$).
 
-Indice synthétique de libertés : Le coefficient est positif et très fortement significatif ($\hat{\beta}_3 = 0{,}156$, $p < 0{,}001$). Une hausse d'une unité de l'indice synthétique de libertés civiles et de droits politiques est associée, toutes choses égales par ailleurs, à une augmentation moyenne de 0,156 point du score de bonheur.
 
-Appartenance à la classe migratoire Q4 : Le coefficient est positif et significatif au seuil de 5 % ($\hat{\beta}_4 = 0{,}258$, $p = 0{,}025$ en MCO et $p = 0{,}015$ avec la correction de White). À niveau de richesse, de chômage et de libertés identiques, les pays appartenant au quartile à plus forte immigration nette (Q4) affichent en moyenne un score de bonheur supérieur de 0,258 point par rapport aux autres pays (classes Q1, Q2 et Q3 réunies). Ce résultat semble traduire une association statistique (les pays avec un solde migratoire plus élevé ont tendance à avoir de meilleurs conditions de vie) plutôt qu'un lien causal direct. 
+**Richesse matérielle ($\ln(\text{PIB\_hab})$).** Le coefficient est positif et très fortement significatif ($\hat{\beta}_1 = 0{,}590$, $p < 0{,}001$). Comme il s'agit d'un modèle niveau-log, une augmentation de 1 % du PIB par habitant est associée, toutes choses égales par ailleurs, à une hausse moyenne de 0,0059 point du score de bonheur (soit environ +0,059 point pour une hausse de 10 % du PIB par habitant).
 
+**Taux de chômage.** Le coefficient est négatif et très fortement significatif ($\hat{\beta}_2 = -0{,}047$, $p < 0{,}001$). Toutes choses égales par ailleurs, une hausse d'un point de pourcentage du taux de chômage est associée à une baisse moyenne de 0,047 point du score de bonheur, ce qui rejoint les résultats de Di Tella et al. (2003) sur le coût psychologique et social du chômage.
+
+**Indice synthétique de libertés.** Le coefficient est positif et très fortement significatif ($\hat{\beta}_3 = 0{,}156$, $p < 0{,}001$). Une hausse d'une unité de l'indice synthétique de libertés civiles et de droits politiques est associée, toutes choses égales par ailleurs, à une augmentation moyenne de 0,156 point du score de bonheur.
+
+
+**Appartenance à la classe migratoire Q4.** Le coefficient est positif et significatif au seuil de 5 % ($\hat{\beta}_4 = 0{,}258$, $p = 0{,}025$ en MCO et $p = 0{,}015$ avec la correction de White). À niveau de richesse, de chômage et de libertés identiques, les pays appartenant au quartile à plus forte immigration nette (Q4) affichent en moyenne un score de bonheur supérieur de 0,258 point par rapport aux autres pays (classes Q1, Q2 et Q3 réunies). Ce résultat semble traduire une association statistique (les pays avec un solde migratoire plus élevé ont tendance à avoir de meilleures conditions de vie) plutôt qu'un lien causal direct.
 
 ## Analyses complémentaires
 
-Suite à la validation des hypothèses des MCO de notre modèle final sur un échantillon de 132 pays, nous avons effectué des analyses complémentaires en recherchant d'éventuels effets non linéaires supplémentaires, en réalisant le test de Chow sur un changement structurel selon le profil migratoire des pays et enfin en analysant le lien entre le bonheur déclaré et le taux de mortalité par suicide. 
+Après avoir validé les hypothèses des MCO sur notre modèle final à 132 pays, nous prolongeons l'analyse dans quatre directions : la recherche d'éventuels effets non linéaires supplémentaires (termes quadratiques), le test d'un changement structurel entre pays pauvres et pays riches avec le test de Chow, l'étude d'effets croisés entre variables explicatives et enfin l'examen du lien entre bonheur déclaré et mortalité par suicide.
 
 ### Effets non linéaires (modèles quadratiques)
 
-Dans un premier temps, nous avons testé l'ajout de termes quadratiques dans notre modèle final afin de vérifier si la relation entre le bonheur et nos variables quantitatives continues présente une courbure supplémentaire. Pour cela, nous avons comparée notre modèle de référence avec :
+Dans un premier temps, nous testons l'ajout de termes quadratiques dans notre modèle final afin de vérifier si la relation entre le bonheur et nos trois variables quantitatives continues présente une courbure supplémentaire. Nous comparons donc notre modèle de référence à trois spécifications qui ajoutent respectivement `I(log(PIB_hab)^2)`, `I(taux_chomage^2)` et `I(liberte^2)`.
 
-- un modèle ajoutant `I(log(PIB_hab)^2)`, `I(taux_chomage^2)` ou `I(liberte^2)`.
+```{r quad-modeles, echo=FALSE, include=FALSE}
+mod_quad_logpib <- lm(bonheur ~ log(PIB_hab) + I(log(PIB_hab)^2) + taux_chomage + liberte + Q4, data = data_clean)
+mod_quad_chom   <- lm(bonheur ~ log(PIB_hab) + taux_chomage + I(taux_chomage^2) + liberte + Q4, data = data_clean)
+mod_quad_lib    <- lm(bonheur ~ log(PIB_hab) + taux_chomage + liberte + I(liberte^2) + Q4, data = data_clean)
 
-```{r, echo=FALSE, include=FALSE}
+summary(mod_quad_logpib)
+summary(mod_quad_chom)
+summary(mod_quad_lib)
 
-mod_quad_logpib   <- lm(bonheur ~ log(PIB_hab) + I(log(PIB_hab)^2) + taux_chomage + liberte + Q4, data = data_clean)
-
-mod_quad_chom     <- lm(bonheur ~ log(PIB_hab) + taux_chomage + I(taux_chomage^2) + liberte + Q4, data = data_clean)
-
-mod_quad_lib      <- lm(bonheur ~ log(PIB_hab) + taux_chomage + liberte + I(liberte^2) + Q4, data = data_clean)
+# Point de retournement pour l'indice de libertés
+-coef(mod_quad_lib)["liberte"] / (2 * coef(mod_quad_lib)["I(liberte^2)"])
 ```
 
-```{r, results='asis', echo=FALSE}
-
+```{r tab-quad, results='asis', echo=FALSE}
 stargazer(
   mod_BIC_Q4_clean, mod_quad_logpib, mod_quad_chom, mod_quad_lib,
-  title = "Comparaison du modèle final et de spécifications quadratiques (132 pays)",
+  title = "Comparaison du modèle final et de spécifications quadratiques",
+  align = TRUE,
   type = "html",
-  digits = 1,
-  column.labels = c("Référence", "PIB²", "log(PIB)²", "Chômage²", "Libertés²"),
+  digits = 3,
+  column.labels = c("Référence", "log(PIB)²", "Chômage²", "Libertés²"),
   dep.var.labels = "Score de bonheur",
   model.names = FALSE
 )
-
-
 ```
+
+Les deux premiers ajouts ne sont pas significatifs. Le carré du logarithme du PIB par habitant donne une p-value de 0,699 et fait légèrement baisser le $R^2$ ajusté (de 0,752 à 0,750), ce qui confirme que la transformation au log suffit déjà à capter la concavité de la relation entre richesse et bonheur. C'est pareil pour le carré du taux de chômage ($p = 0{,}767$, $R^2$ ajusté à 0,750), la relation linéaire négative retenue dans le modèle principal reste adaptée.
+
+Par contre le terme quadratique de l'indice de libertés est positif et significatif au seuil de 5 % ($\hat{\beta} = 0{,}075$, $p = 0{,}025$), ce qui fait progresser le $R^2$ ajusté de 0,752 à 0,759. Le point de retournement se situe à $-1{,}30$ (sur un intervalle allant de $-2{,}46$ à $2{,}06$ avec 25 pays en dessous de ce seuil). Cette forme indique que le gain de bonheur associé aux libertés civiles et politiques s'accélère à mesure que les pays s'éloignent des régimes les plus autoritaires. On remarque que l'ajout de ce terme fait perdre sa significativité à la variable migratoire Q4 ($p = 0{,}127$) car les pays les plus attractifs font aussi parti des démocraties les plus libres. Par souci de parcimonie et de lisibilité des coefficients, nous gardons le modèle linéaire comme spécification principale, tout en retenant cette non-linéarité potentielle des libertés.
+
+### Pays pauvres contre pays riches avec le test de Chow
+
+Nous examinons ensuite si les déterminants du bonheur agissent de la même manière dans les pays les plus pauvres et dans les pays les plus riches. Pour cela nous découpons nos 132 pays en quartiles de PIB par habitant et comparons les deux groupes extrêmes : le 1er quartile (33 pays les plus pauvres, avec un PIB par habitant inférieur ou égal à 6 512 dollars et un bonheur moyen de 4,58) face au 4ème quartile (33 pays les plus riches avec un PIB par habitant supérieur ou égal à 44 252 dollars et un bonheur moyen de 6,89). Comme seulement 3 pays du 1er quartile sont dans Q4, nous réalisons d'abord cette comparaison sur `log(PIB_hab)`, `taux_chomage` et `liberte`.
+
+```{r chow-riches-pauvres, echo=FALSE, include=FALSE}
+
+# Découpage en quartiles de PIB par habitant sur les 132 pays
+q_pib <- quantile(data_clean$PIB_hab, probs = seq(0, 1, 0.25))
+data_clean$groupe_pib <- cut(
+  data_clean$PIB_hab,
+  breaks = q_pib,
+  include.lowest = TRUE,
+  labels = c("Q1_Pauvres", "Q2", "Q3", "Q4_Riches")
+)
+
+data_q14 <- data_clean[data_clean$groupe_pib %in% c("Q1_Pauvres", "Q4_Riches"), ]
+data_q14$riche <- as.numeric(data_q14$groupe_pib == "Q4_Riches")
+
+# Modèles séparés et modèle empilé
+mod_q14_pool <- lm(bonheur ~ log(PIB_hab) + taux_chomage + liberte, data = data_q14)
+mod_pauvres  <- lm(bonheur ~ log(PIB_hab) + taux_chomage + liberte, data = data_q14[data_q14$riche == 0, ])
+mod_riches   <- lm(bonheur ~ log(PIB_hab) + taux_chomage + liberte, data = data_q14[data_q14$riche == 1, ])
+
+# Test de Chow manuel (somme des carrés des résidus)
+scr_tot <- sum(mod_q14_pool$residuals^2)
+scr_1   <- sum(mod_pauvres$residuals^2) 
+scr_2   <- sum(mod_riches$residuals^2)
+ddl_n   <- mod_q14_pool$df.residual - (mod_pauvres$df.residual + mod_riches$df.residual)
+ddl_d   <- mod_pauvres$df.residual + mod_riches$df.residual
+F_chow_q14 <- ((scr_tot - (scr_1 + scr_2)) / ddl_n) / ((scr_1 + scr_2) / ddl_d)
+p_chow_q14 <- pf(F_chow_q14, ddl_n, ddl_d, lower.tail = FALSE)
+
+# Vérification équivalente par modèle avec indicatrice et effets croisés
+mod_q14_inter <- lm(bonheur ~ (log(PIB_hab) + taux_chomage + liberte) * riche, data = data_q14)
+anova(mod_q14_pool, mod_q14_inter)
+
+# Vérifications complémentaires : 
+
+#coupure à la médiane du PIB sur l'ensemble des 132 pays
+data_clean$riche_med <- as.numeric(data_clean$PIB_hab >= median(data_clean$PIB_hab))
+mod_med_inter <- lm(bonheur ~ (log(PIB_hab) + taux_chomage + liberte + Q4) * riche_med, data = data_clean)
+anova(mod_BIC_Q4_clean, mod_med_inter)
+
+#changement structurel selon le profil migratoire (Q4 vs Q1-Q3)
+mod_sans_q4  <- lm(bonheur ~ log(PIB_hab) + taux_chomage + liberte, data = data_clean)
+mod_mig_int  <- lm(bonheur ~ (log(PIB_hab) + taux_chomage + liberte) * Q4, data = data_clean)
+anova(mod_sans_q4, mod_mig_int)
+anova(mod_BIC_Q4_clean, mod_mig_int)
+```
+
+```{r tab-chow-pib, results='asis', echo=FALSE}
+stargazer(
+  mod_q14_pool, mod_pauvres, mod_riches,
+  title = "Estimation séparée sur les pays pauvres (Q1 du PIB) et les pays riches (Q4 du PIB)",
+  align = TRUE,
+  type = "html",
+  digits = 3,
+  column.labels = c("Q1 + Q4 réunis (66)", "Pays pauvres Q1 (33)", "Pays riches Q4 (33)"),
+  dep.var.labels = "Score de bonheur",
+  model.names = FALSE
+)
+```
+
+La comparaison des deux met en évidence un contraste économique intéressant. Dans le groupe des 33 pays les plus pauvres, le bonheur est significativement lié aux conditions matérielles, le logarithme du PIB par habitant ($\hat{\beta} = 0{,}740$, $p = 0{,}002$) et le taux de chômage ($\hat{\beta} = -0{,}052$, $p = 0{,}036$) sont significatifs, alors que l'indice de libertés ne l'est pas ($p = 0{,}861$). À l'inverse dans le groupe des 33 pays les plus riches le taux de chômage perd sa significativité ($p = 0{,}821$), ce qui peut refléter le rôle amortisseur de la protection sociale évoqué par Di Tella et al. (2003), tandis que l'indice de libertés devient un facteur positif significatif ($\hat{\beta} = 0{,}176$, $p = 0{,}012$), en parallèle du revenu ($\hat{\beta} = 0{,}629$, $p = 0{,}030$).
+
+
+Pour vérifier si ces différences entre pays pauvres et pays riches sont statistiquement significatives, nous appliquons un test de Chow qui teste l'égalité des coefficients entre les deux groupes. Nous obtenons $F_{obs} = 0{,}76$ (4 et 58 degrés de liberté) avec une p-value de $0{,}559 > 0{,}05$. Nous ne rejetons donc pas $H_0$ au seuil de 5 % : il n'y a pas de changement structurel significatif entre les deux groupes. Cela s'explique par le petit nombre de pays dans chaque quartile (33 pays), qui rend les écarts plus difficiles à détecter, mais aussi par le fait que le logarithme du PIB prend déjà en compte une bonne part de la différence entre pays pauvres et pays riches. En séparant les 132 pays à la médiane du PIB par habitant (18 144 dollars, soit 66 pays de chaque côté), nous arrivons au même résultat ($F_{obs} = 0{,}85$, $p = 0{,}514$).
+
+Nous avons fait le même test selon le profil migratoire, en comparant les 35 pays du quartile Q4 aux 97 autres pays. Quand on teste ensemble la constante et les pentes, on reste juste au-dessus du seuil de 5 % ($F_{obs} = 2{,}37$, $p = 0{,}056$). Quand l'indicatrice Q4 est ajoutée au modèle, le test sur les pentes seules ne rejette pas non plus $H_0$ ($F_{obs} = 1{,}41$, $p = 0{,}242$). Ajouter simplement la variable Q4 dans notre modèle final suffit donc à prendre en compte l'écart de niveau de ce groupe.
+
+### Effets croisés
+
+Pour aller plus loin sans découper notre base de 132 pays, nous testons trois effets croisés directement dans notre modèle final : l'interaction entre le logarithme du PIB et les libertés (pour voir si les libertés comptent plus dans les pays riches), celle entre le logarithme du PIB et le chômage (pour voir si la richesse limite l'impact du chômage), et celle entre les libertés et la classe Q4.
+
+```{r effets-croises, echo=FALSE, include=FALSE}
+mod_int_pib_lib  <- lm(bonheur ~ log(PIB_hab) * liberte + taux_chomage + Q4, data = data_clean)
+mod_int_pib_chom <- lm(bonheur ~ log(PIB_hab) * taux_chomage + liberte + Q4, data = data_clean)
+mod_int_lib_q4   <- lm(bonheur ~ log(PIB_hab) + taux_chomage + liberte * Q4, data = data_clean)
+
+summary(mod_int_pib_lib)
+summary(mod_int_pib_chom)
+summary(mod_int_lib_q4)
+```
+
+```{r tab-effets-croises, results='asis', echo=FALSE}
+stargazer(
+  mod_BIC_Q4_clean, mod_int_pib_lib, mod_int_pib_chom, mod_int_lib_q4,
+  title = "Test d'effets croisés sur le modèle final",
+  align = TRUE,
+  type = "html",
+  digits = 3,
+  column.labels = c("Référence", "log(PIB) × Libertés", "log(PIB) × Chômage", "Libertés × Q4"),
+  dep.var.labels = "Score de bonheur",
+  model.names = FALSE
+)
+```
+
+Au seuil de 5 %, aucun de ces trois effets croisés n'est significatif, ce qui confirme la solidité de notre modèle final sans interaction. On remarque par contre deux interactions positives très proches du seuil de 5 % (significatives à 10 %) : `log(PIB) × Libertés` ($\hat{\beta} = 0{,}068$, $p = 0{,}052$) et `Libertés × Q4` ($\hat{\beta} = 0{,}138$, $p = 0{,}057$), qui font toutes les deux monter le $R^2$ ajusté à 0,757. Cela rejoint nos observations précédentes sur les pays riches et sur le terme quadratique, les libertés semblent peser un peu plus sur le bonheur une fois les besoins matériels de base couverts. À l'inverse, l'interaction entre le PIB et le chômage n'est pas du tout significative ($p = 0{,}320$).
+
+### Bonheur déclaré et taux de mortalité par suicide
+
+Pour terminer, nous reprenons l'idée de Di Tella, MacCulloch et Oswald (2003) en regardant si les pays les plus heureux ont aussi des taux de suicide plus faibles. Nous récupérons pour cela le taux brut de mortalité par suicide (pour 100 000 habitants) depuis la table de départ pour nos 132 pays, sans aucune valeur manquante.
+
+```{r suicide-calc, echo=FALSE, include=FALSE}
+data_suic <- merge(data_clean, bonheur[, c("Country_Name", "Suicide_taux_100k")], by = "Country_Name")
+
+cor.test(data_suic$bonheur, data_suic$Suicide_taux_100k)
+
+mod_suic_simple <- lm(Suicide_taux_100k ~ bonheur, data = data_suic)
+mod_suic_ctrl   <- lm(Suicide_taux_100k ~ bonheur + log(PIB_hab) + taux_chomage + liberte + Q4, data = data_suic)
+
+summary(mod_suic_simple)
+summary(mod_suic_ctrl)
+
+# Vérification avec écarts-types robustes de White (comme chez Di Tella et al.)
+cov_suic_hc0 <- hccm(mod_suic_ctrl, type = "hc0")
+coeftest(mod_suic_ctrl, vcov = cov_suic_hc0)
+```
+
+```{r fig-suicide, echo=FALSE, message=FALSE, warning=FALSE}
+ggplot(data_suic, aes(x = bonheur, y = Suicide_taux_100k)) +
+  geom_point(color = "steelblue", alpha = 0.75) +
+  geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
+  labs(
+    title = "Figure 6 : Taux brut de mortalité par suicide et score de bonheur (132 pays)",
+    x = "Score de bonheur (échelle de Cantril)",
+    y = "Taux de suicide (pour 100 000 habitants)"
+  ) +
+  theme_minimal()
+```
+
+```{r tab-suicide, results='asis', echo=FALSE}
+stargazer(
+  mod_suic_simple, mod_suic_ctrl,
+  title = "Lien entre bonheur déclaré et taux de mortalité par suicide (132 pays)",
+  align = TRUE,
+  type = "html",
+  digits = 3,
+  column.labels = c("Régression simple", "Avec variables de contrôle"),
+  dep.var.labels = "Taux de suicide (pour 100 000 hab.)",
+  model.names = FALSE
+)
+```
+
+À première vue, la Figure 6 et la régression simple donnent un résultat surprenant : le lien brut entre bonheur et taux de suicide est positif et significatif ($r = 0{,}26$, $\hat{\beta} = 1{,}447$, $p = 0{,}003$), même si le modèle explique très peu la variabilité du suicide ($R^2$ ajusté de 0,058). Plusieurs pays riches et plutôt bien notés sur le bonheur ont en effet des taux de suicide élevés, comme la Corée du Sud (27,5 pour 100 000 habitants), l'Uruguay (24,8) ou la Lituanie (22,1). À l'inverse, certains pays moins bien classés en bonheur déclarent des taux très bas (moins de 1,3 en Jordanie, en Égypte ou en Indonésie).
+
+En ajoutant les variables de contrôle de notre modèle principal (deuxième colonne), le résultat change : le coefficient du bonheur devient négatif ($\hat{\beta} = -0{,}993$), dans le sens attendu, mais il n'est pas significatif ($p = 0{,}281$ en MCO et $p = 0{,}258$ avec la correction de White). Par contre, l'indice de libertés reste fortement positif ($\hat{\beta} = 1{,}734$, $p < 0{,}001$) et le logarithme du PIB n'est significatif qu'au seuil de 10 % ($p = 0{,}080$).
+
+Nous pensons que cet écart par rapport à Di Tella et al. (2003), qui trouvaient un lien négatif significatif à 6 %, vient surtout du type de données utilisées. Ils travaillaient sur un panel de douze pays européens assez proches, suivis sur plusieurs années, ce qui permettait de neutraliser les différences propres à chaque pays. Ici, avec une seule année et 132 pays très différents, nous ne pouvons pas contrôler les facteurs culturels ou religieux, ni surtout la qualité très inégale des statistiques, dans les pays plus libres et plus développés, les suicides sont mieux enregistrés alors qu'ils sont souvent sous-déclarés dans les pays où le sujet reste tabou ou les registres moins complets.
 
 # Conclusion générale et perspectives
 
-Rappel de la problématique et de la méthodologie
 
-Synthèse des résultats principaux
+##Rappel de la problématique et de la méthodologie
 
-Contributions du projet, apports scientifiques et/ou applicatifs
+Ce travail avait pour objectif d'expliquer les écarts de score de bonheur entre pays en 2021 à partir d'indicateurs économiques, humains, démographiques et institutionnels issus de sources internationales indépendantes. Pour répondre à cette question, nous avons réuni une base de 149 pays, réduite à 139 pays complets après nettoyage (suppression des recettes fiscales trop lacunaires, agrégation par ACP des libertés civiles et des droits politiques corrélées à 95 %, et découpage du solde migratoire en quartiles), puis estimé des modèles de régression linéaire par les moindres carrés ordinaires. La combinaison de la sélection de variables par le critère BIC, des tests de modèles emboîtés (Fisher) et de l'analyse des points influents par la distance de Cook nous a conduits à un modèle final parcimonieux estimé sur 132 pays.
 
-Perspectives d'amélioration ou de recherche future
+##Synthèse des résultats principaux
+
+Nos résultats montrent que quatre facteurs suffisent à expliquer 75,2 % de la variabilité du bonheur entre pays, tout en respectant l'ensemble des hypothèses des MCO (absence de multicolinéarité avec des VIF inférieurs à 1,6, normalité des résidus validée par Shapiro-Wilk et homoscédasticité confirmée par les tests de Breusch-Pagan et de White, puis par la correction HC0). La richesse matérielle mesurée par le logarithme du PIB par habitant constitue le premier déterminant, confirmant l'effet positif mais décroissant du revenu sur le bien-être. À richesse donnée, le chômage réduit nettement le score moyen de bonheur, tandis que les libertés civiles et politiques ainsi que l'appartenance au quartile de plus forte immigration nette (Q4) lui sont positivement associées. À l'inverse, le contrôle de la corruption et l'IDH n'apportent pas d'information supplémentaire significative face au logarithme du PIB par habitant en raison de leur très forte colinéarité (corrélation de 0,97 entre $\ln(\text{PIB})$ et IDH), et l'effet initial de l'inflation disparaît dès que l'on retire les situations extrêmes d'hyperinflation (Liban et Zimbabwe).
+
+##Contributions du projet, apports scientifiques et/ou applicatifs
+
+Les analyses complémentaires apportent trois nuances utiles à cette lecture. Premièrement, la transformation logarithmique capte bien la non-linéarité du revenu, tandis que l'indice de libertés présente un effet quadratique convexe suggérant un gain de bonheur plus marqué dans les pays les plus démocratiques. Deuxièmement, même si le test de Chow ne conclut pas à une rupture structurelle statistiquement significative entre le quartile des pays les plus pauvres et celui des pays les plus riches, les estimations séparées et les effets croisés (à la limite du seuil de 5 %) suggèrent que les conditions matérielles et le chômage pèsent davantage dans les pays pauvres, alors que les libertés prennent plus d'importance une fois les besoins de base couverts. Troisièmement, le lien négatif attendu entre bonheur et taux de suicide n'apparaît pas significativement en coupe transversale mondiale, même avec variables de contrôle, ce qui illustre le poids des facteurs culturels et des écarts de qualité d'enregistrement statistique entre pays.
+
+##Perspectives d’amélioration ou de recherche future 
+
+Sur le plan des politiques publiques, ces résultats confirment qu'améliorer le niveau de vie ne suffit pas à lui seul : lutter contre le chômage et garantir les libertés civiles et politiques sont des leviers complémentaires qui comptent directement dans le bien-être déclaré. Plusieurs limites invitent toutefois à interpréter ces résultats comme des associations statistiques plutôt que des effets strictement causaux. L'étude porte sur une seule année marquée par la sortie de la crise sanitaire (2021), repose sur des données en coupe transversale qui ne neutralisent pas les spécificités culturelles de chaque pays, et exclut les 10 territoires aux données manquantes ainsi que 7 pays très atypiques, ce qui réduit sa portée pour les économies en situation de crise majeure. Pour prolonger ce travail, la piste la plus naturelle serait de passer à des données de panel sur plusieurs années avec effets fixes pays, afin d'étudier l'évolution du bonheur au cours du temps (paradoxe d'Easterlin) et de mieux contrôler les caractéristiques nationales permanentes. Il serait également pertinent d'intégrer des indicateurs d'inégalités internes (comme l'indice de Gini), de protection sociale ou de lien social, afin d'expliquer une part des 25 % de variance du bonheur qui reste encore inexpliquée par notre modèle.
+
 
 # Bibliographie - Sources des données
 
@@ -816,5 +951,5 @@ Perspectives d'amélioration ou de recherche future
 - **Libertés civiles :** [Banque mondiale (Data360) / Freedom House – Civil Liberties (`FH_FIW_CL`)](https://data360.worldbank.org/en/indicator/FH_FIW_CL?view=map).
 - **Droits politiques :** [Banque mondiale (Data360) / Freedom House – Political Rights (`FH_FIW_PR`)](https://data360.worldbank.org/en/indicator/FH_FIW_PR).
 - **Recettes fiscales (% du PIB, variable écartée au nettoyage) :** [Banque mondiale – WDI (`GC.TAX.TOTL.GD.ZS`)](https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS).
-- **Taux annuel de migration nette (pour 1 000 habitants) :** Nations Unies (*World Population Prospects*, via *Our World in Data*).
+- **Taux annuel de migration nette (pour 1 000 habitants) :** [Nations Unies via Our World in Data – Net migration rate](https://ourworldindata.org/grapher/net-migration-rate).
 - **Taux brut de mortalité par suicide (pour 100 000 habitants, analyse complémentaire) :** [Organisation mondiale de la santé (OMS) – Suicide mortality rate](https://data.who.int/indicators/i/F08B4FD/16BBF41).
