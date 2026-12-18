@@ -5807,6 +5807,7 @@ F Statistic
 </td>
 </tr>
 </table>
+<<<<<<< HEAD
 <p>Les deux premiers ajouts ne sont pas significatifs. Le carré du
 logarithme du PIB par habitant donne une p-value de 0,699 et fait
 légèrement baisser le <span class="math inline">\(R^2\)</span> ajusté
@@ -7038,6 +7039,37 @@ des statistiques, dans les pays plus libres et plus développés, les
 suicides sont mieux enregistrés alors qu’ils sont souvent sous-déclarés
 dans les pays où le sujet reste tabou ou les registres moins
 complets.</p>
+=======
+<p>On peut constater qu’une fois le logarithme appliqué, le carré
+I(log(PIB_hab)^2) n’est plus du tout significatif. La transformation
+logarithmique capte donc déjà très bien la non-linéarité du revenu.</p>
+<p>Taux de chômage : le terme quadratique n’est pas significatif, ce qui
+confirme qu’une relation linéaire suffit également pour le chômage.</p>
+<p>Indice synthétique de libertés : le terme quadratique I(liberte^2)
+est en revanche positif et significatif, et fait légèrement monter le
+<span class="math inline">\(R^2\)</span> ajusté (de 0,752 à 0,759). Cela
+suggère que les gains de bonheur associés aux libertés civiles et
+politiques sont plus marqués dans les pays déjà relativement libres que
+tout en bas de l’échelle. Néanmoins, l’indice liberte étant issu d’une
+ACP et donc centré autour de zéro, nous conservons la forme linéaire
+dans notre modèle principal par souci de parcimonie et de
+lisibilité.</p>
+</div>
+<div id="changement-structurel-selon-la-classe-migratoire-test-de-chow" class="section level3" number="4.3.2">
+<h3><span class="header-section-number">4.3.2</span> Changement
+structurel selon la classe migratoire (test de Chow)</h3>
+<p>Nous pourrions envisager d’estimer un modèle distinct pour chacune
+des quatre classes migratoires (Q1, Q2, Q3, Q4), mais avec seulement une
+trentaine de pays par quartile (31 à 35), les estimations deviendraient
+très imprécises. En revanche, comme la Figure 2 mettait en évidence un
+net décrochage entre le groupe à forte immigration nette (Q4, 35 pays)
+et les trois premiers quartiles réunis (Q1–Q3, 97 pays), nous testons un
+changement structurel entre ces deux sous-échantillons à l’aide du test
+de Chow.L’hypothèse nulle H0 est que les coefficients du modèle
+(constante, <span class="math inline">\(\ln(\text{PIB\_hab})\)</span>,
+chômage et libertés) sont identiques dans les pays Q4 et dans les autres
+pays.</p>
+>>>>>>> 5a2d9f391e2667cef611ea178522f969f839e9d8
 </div>
 </div>
 </div>

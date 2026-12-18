@@ -911,6 +911,7 @@ En ajoutant les variables de contrôle de notre modèle principal (deuxième col
 
 Nous pensons que cet écart par rapport à Di Tella et al. (2003), qui trouvaient un lien négatif significatif à 6 %, vient surtout du type de données utilisées. Ils travaillaient sur un panel de douze pays européens assez proches, suivis sur plusieurs années, ce qui permettait de neutraliser les différences propres à chaque pays. Ici, avec une seule année et 132 pays très différents, nous ne pouvons pas contrôler les facteurs culturels ou religieux, ni surtout la qualité très inégale des statistiques, dans les pays plus libres et plus développés, les suicides sont mieux enregistrés alors qu'ils sont souvent sous-déclarés dans les pays où le sujet reste tabou ou les registres moins complets.
 
+
 # Conclusion générale et perspectives
 
 
