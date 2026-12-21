@@ -3518,10 +3518,9 @@ test de Fisher. L’hypothèse nulle est que tous les coefficients sont
 nuls sauf la constante (<span class="math inline">\(H_0 : \beta_1 =
 \beta_2 = \dots = \beta_9 = 0\)</span>). On obtient <span class="math inline">\(F_{obs} = 43{,}40\)</span> (pour 9 et 129 degrés
 de liberté) avec une p-value inférieure à <span class="math inline">\(2{,}2 \times 10^{-16}\)</span>. Nous rejetons donc
-<span class="math inline">\(H_0\)</span> au seuil de 5 %, le modèle est
-globalement satisfaisant et les variables explicatives apportent une
-information significative par rapport à un modèle avec seulement la
-constante.</p>
+H0 au seuil de 5 %, le modèle est globalement satisfaisant et les
+variables explicatives apportent une information significative par
+rapport à un modèle avec seulement la constante.</p>
 <p>Pour la significativité individuelle de chaque variable nous
 utilisons le test de Student. Par exemple, pour le taux de chômage
 (<span class="math inline">\(H_0 : \beta_{\text{chômage}} = 0\)</span>),
@@ -4048,10 +4047,10 @@ F Statistic
 </td>
 </tr>
 </table>
-<p>Retirer le contrôle de la corruption (<span class="math inline">\(t =
--0{,}151\)</span>) n’impacte pas l’ajustement, le <span class="math inline">\(R^2\)</span> ajusté augmente même légèrement, de
-0,734 dans le modèle complet à 0,736 dans le modèle AIC. Nous préférons
-le modèle issu du critère BIC pour quatre raisons :</p>
+<p>Retirer le contrôle de la corruption n’impacte pas l’ajustement, le
+<span class="math inline">\(R^2\)</span> ajusté augmente même
+légèrement, de 0,734 dans le modèle complet à 0,736 dans le modèle AIC.
+Nous préférons le modèle issu du critère BIC pour quatre raisons :</p>
 <ul>
 <li>Il limite le risque de surapprentissage en pénalisant davantage le
 nombre de paramètres.</li>
@@ -4065,13 +4064,14 @@ baisse de 0,012) pour 4 paramètres supprimés.</li>
 <p>Le test de modèles emboîtés entre le modèle BIC et le modèle AIC, qui
 teste la nullité des quatre paramètres retirés (<span class="math inline">\(H_0 : \beta_{\text{Q2}} = \beta_{\text{Q3}} =
 \beta_{\text{Q4}} = \beta_{\ln(\text{PIB})} = 0\)</span>), nous amène à
-rejeter <span class="math inline">\(H_0\)</span> au seuil de 5 % (<span class="math inline">\(F = 2{,}62\)</span>, <span class="math inline">\(p
-= 0{,}038\)</span>). Au moins l’une de ces variables apporte donc une
-information significative. Parmi elles seule la classe migratoire Q4 est
-significative, c’est cohérent avec le décrochage observé sur la Figure
-2. Nous ajoutons donc la variable indicatrice <code>Q4</code> (égale à 1
-si le pays appartient au dernier quartile de migration, 0 sinon) au
-modèle BIC puis nous réalisons de nouveau les tests ANOVA.</p>
+rejeter H0 au seuil de 5 % (<span class="math inline">\(F =
+2{,}62\)</span>, <span class="math inline">\(p = 0{,}038\)</span>). Au
+moins l’une de ces variables apporte donc une information significative.
+Parmi elles seule la classe migratoire Q4 est significative, c’est
+cohérent avec le décrochage observé sur la Figure 2. Nous ajoutons donc
+la variable indicatrice Q4 (égale à 1 si le pays appartient au dernier
+quartile de migration, 0 sinon) au modèle BIC puis nous réalisons de
+nouveau les tests ANOVA.</p>
 <p>Le test à une contrainte (<span class="math inline">\(H_0 :
 \beta_{\text{Q4}} = 0\)</span>) confirme que l’indicatrice Q4 améliore
 significativement le modèle (<span class="math inline">\(p = 0{,}0302
@@ -4898,13 +4898,12 @@ confirment ce diagnostic :</p>
 (<span class="math inline">\(-1{,}14 \times 10^{-17}\)</span>) et la
 p-value du test de Student vaut <span class="math inline">\(1 &gt;
 0{,}05\)</span>, ce qui valide l’hypothèse de résidus centrés.</p></li>
-<li><p>Test de normalité de Shapiro-Wilk : sous l’hypothèse nulle <span class="math inline">\(H_0\)</span> de normalité des résidus, la
-statistique vaut <span class="math inline">\(W = 0{,}996\)</span> avec
-une p-value de <span class="math inline">\(0{,}972 &gt; 0{,}05\)</span>.
-Nous ne rejetons donc pas <span class="math inline">\(H_0\)</span>,
-l’hypothèse de normalité des erreurs est bien respectée (elle l’était
-également avant le retrait des 7 pays atypiques, avec une p-value de
-<span class="math inline">\(0{,}780\)</span>).</p></li>
+<li><p>Test de normalité de Shapiro-Wilk : sous l’hypothèse nulle H0 de
+normalité des résidus, la statistique vaut <span class="math inline">\(W
+= 0{,}996\)</span> avec une p-value de <span class="math inline">\(0{,}972 &gt; 0{,}05\)</span>. Nous ne rejetons
+donc pas H0, l’hypothèse de normalité des erreurs est bien respectée
+(elle l’était également avant le retrait des 7 pays atypiques, avec une
+p-value de <span class="math inline">\(0{,}780\)</span>).</p></li>
 </ul>
 </div>
 <div id="hétéroscédasticité-tests-de-breusch-pagan-et-de-white" class="section level3" number="4.2.3">
@@ -4915,8 +4914,8 @@ c’est-à-dire que la variance des erreurs est constante pour tous les
 pays. Sur le graphique Scale-Location (racine carrée des résidus
 standardisés en fonction des valeurs ajustées), une ligne rouge à peu
 près horizontale indique que la variance reste stable. Nous complétons
-cette lecture par deux tests dont l’hypothèse nulle <span class="math inline">\(H_0\)</span> est l’homoscédasticité des aléas
-:</p>
+cette lecture par deux tests dont l’hypothèse nulle H0 est
+l’homoscédasticité des aléas :</p>
 <ul>
 <li>Le test de Breusch-Pagan, qui vérifie si le carré des résidus dépend
 linéairement des variables explicatives du modèle.</li>
@@ -7057,35 +7056,32 @@ distance de Cook, nous avons retenu un modèle final simple estimé sur
 résultats principaux</h2>
 <p>Nos résultats montrent que quatre variables suffisent à expliquer
 75,2 % des écarts de bonheur entre ces pays, tout en respectant les
-hypothèses des MCO (VIF inférieurs à 1,6, normalité des résidus validée
-par Shapiro-Wilk et homoscédasticité confirmée par Breusch-Pagan, White
-et la correction HC0). Le logarithme du PIB par habitant est le premier
-déterminant, ce qui confirme l’effet positif mais décroissant de la
-richesse sur le bien-être. À niveau de richesse égal, le chômage fait
-nettement baisser le bonheur moyen, alors que les libertés civiles et
-politiques ainsi que l’appartenance au quartile de plus forte
-immigration nette (Q4) lui sont positivement associées. À l’inverse, le
-contrôle de la corruption et l’IDH n’apportent pas d’information
-supplémentaire significative face au logarithme du PIB par habitant, car
-ces variables sont très fortement corrélées entre elles (0,97 entre
-<span class="math inline">\(\ln(\text{PIB})\)</span> et l’IDH). Pour
-l’inflation, son effet initial disparaît dès que l’on retire les cas
-d’hyperinflation du Liban et du Zimbabwe.</p>
+hypothèses des MCO (non-colinéarité des variables, normalité des résidus
+validée par Shapiro-Wilk et homoscédasticité confirmée par
+Breusch-Pagan, White et la correction HC0). Le logarithme du PIB par
+habitant est le premier déterminant, ce qui confirme l’effet positif
+mais décroissant de la richesse sur le bien-être. À niveau de richesse
+égal, le chômage fait nettement baisser le bonheur moyen, alors que les
+libertés civiles et politiques ainsi que l’appartenance au quartile de
+plus forte immigration nette (Q4) lui sont positivement associées. À
+l’inverse, le contrôle de la corruption et l’IDH n’apportent pas
+d’information supplémentaire significative face au logarithme du PIB par
+habitant, car ces variables sont très fortement corrélées entre elles
+(0,97 entre <span class="math inline">\(\ln(\text{PIB})\)</span> et
+l’IDH). Pour l’inflation, son effet initial disparaît dès que l’on
+retire les cas d’hyperinflation du Liban et du Zimbabwe.</p>
 <p>Les analyses complémentaires permettent de nuancer ces résultats sur
-trois points. Premièrement, le passage au logarithme suffit à bien
-représenter la courbe du revenu, tandis que l’effet positif des libertés
-sur le bonheur semble se renforcer à mesure que les pays deviennent plus
-démocratiques. Deuxièmement, le test de Chow ne montre pas de différence
-statistiquement significative entre les pays les plus pauvres et les
-pays les plus riches. Les estimations séparées et les effets croisés
-(proches du seuil de 5 %) laissent toutefois penser que le revenu et le
-chômage pèsent davantage dans les pays pauvres, alors que les libertés
-prennent plus de place une fois les besoins de base couverts.
-Troisièmement, le lien négatif attendu entre bonheur et taux de suicide
-ne ressort pas de façon significative sur nos données d’une seule année,
-même avec des variables de contrôle. Cela rappelle le poids des facteurs
-culturels et des écarts dans la qualité d’enregistrement des décès selon
-les pays.</p>
+trois points. Premièrement, le passage au logarithme du PIB par habitant
+permet de mieux capter sa tendance. Deuxièmement, le test de Chow ne
+montre pas de différence statistiquement significative entre les pays
+les plus pauvres et les pays les plus riches. Les estimations séparées
+et les effets croisés laissent toutefois penser que le chômage pèse
+surtout dans les pays pauvres et que les libertés pèsent davantage dans
+les pays riches. Troisièmement, le lien négatif attendu entre bonheur et
+taux de suicide ne ressort pas de façon significative sur nos données
+d’une seule année, même avec des variables de contrôle. Cela rappelle le
+poids des facteurs culturels et des écarts dans la qualité
+d’enregistrement des décès selon les pays.</p>
 </div>
 <div id="contributions-du-projet-apports-scientifiques-etou-applicatifs" class="section level2" number="5.3">
 <h2><span class="header-section-number">5.3</span> Contributions du
