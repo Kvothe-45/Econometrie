@@ -260,6 +260,7 @@ Le Tableau 2 met en évidence deux grands comportements parmi les variables quan
 - Des variables fortement asymétriques à droite : le PIB par habitant (médiane : 17 846 ; moyenne : 26 392 ; maximum : 136 772), le taux de chômage (médiane : 5,65 % ; moyenne : 7,55 % ; maximum : 34,01 %) et surtout le taux d'inflation (médiane : 3,84 % ; moyenne : 7,09 % ; maximum : 154,76 %) sont tirés vers le haut par quelques pays extrêmes.
 
 ```{r desc-quali, echo=FALSE}
+
 tab_mig <- as.data.frame(table(data$classe_migration))
 tab_mig$Part <- round(tab_mig$Freq / sum(tab_mig$Freq) * 100, 1)
 
@@ -553,6 +554,9 @@ mod_IDH_Q4_clean <- lm(bonheur ~ IDH + taux_chomage + liberte + Q4, data = data_
 anova(step.model_mixte_BIC_clean, mod_BIC_Q4_clean)
 anova(mod_BIC_Q4_clean, step.model_mixte_AIC_clean)
 anova(mod_BIC_Q4_clean, mod_complet_clean)
+
+
+
 ```
 
 
