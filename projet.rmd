@@ -505,16 +505,17 @@ anova(mod_BIC_Q4, step.model_mixte_AIC)
 anova(mod_BIC_Q4, mod_complet)
 ```
 
-Le test à une contrainte ($H_0 : \beta_{\text{Q4}} = 0$) confirme que l'indicatrice Q4 améliore significativement le modèle ($p = 0{,}0302 < 0{,}05$). Les tests ANOVA comparant ce nouveau modèle au modèle AIC ($p = 0{,}1388$) et au modèle complet ($p = 0{,}2397$) ne rejettent plus $H_0$, aucune des autres variables retirées n'apporte d'information statistiquement significative.
+Le test à une contrainte ($H_0 : \beta_{\text{Q4}} = 0$) confirme que l'indicatrice Q4 améliore significativement le modèle ($p = 0{,}0302 < 0{,}05$). Les tests ANOVA comparant ce nouveau modèle au modèle AIC ($p = 0{,}1388$) et au modèle complet ($p = 0{,}2397$) ne rejettent plus H0, aucune des autres variables retirées n'apporte d'information statistiquement significative.
 
 Pour améliorer notre modèle principal nous examinons la présence éventuelle de pays influents à l'aide de la distance de Cook et du graphique des résidus selon le levier.
 
 ```{r cook-139, echo=FALSE}
-par(mfrow = c(1, 2))
-plot(mod_BIC_Q4, which = 4, id.n = 7, main = "Distance de Cook")
+par(mfrow = c(1, 2), oma = c(0, 0, 2.5, 0))
+plot(mod_BIC_Q4, which = 4, id.n = 7, main = "Distance de Cook", sub.caption = "")
 abline(h = 4/nrow(data), col = "red", lty = 2)
-plot(mod_BIC_Q4, which = 5, main = "Résidus vs levier")
-par(mfrow = c(1, 1))
+plot(mod_BIC_Q4, which = 5, main = "Résidus vs levier", sub.caption = "")
+mtext("Figure 6 : Détection des pays influents (distance de Cook et levier)", outer = TRUE, cex = 1.1, font = 2)
+par(mfrow = c(1, 1), oma = c(0, 0, 0, 0))
 ```
 
 
@@ -561,7 +562,7 @@ cor(log(data_clean$PIB_hab), data_clean$IDH)
 ```
 
 
-Sur les 132 pays, le taux d'inflation n'est plus retenu par le critère BIC. De plus, comme le logarithme du PIB par habitant et l'IDH sont corrélés à 0,97, les deux variables se substituent presque exactement l'une à l'autre. Après le retrait des pays influents, le critère BIC retient désormais le logarithme du PIB par habitant à la place de l'IDH. Comme précédemment, le test ANOVA entre le modèle BIC et le modèle AIC rejette $H_0$ ($p = 0{,}039$), mais l'ajout de l'indicatrice `Q4` ($p = 0{,}025$) suffit à rendre non significatif l'écart avec le modèle AIC ($p = 0{,}167$) et avec le modèle complet ($p = 0{,}223$).
+Sur les 132 pays, le taux d'inflation n'est plus retenu par le critère BIC. De plus, comme le logarithme du PIB par habitant et l'IDH sont corrélés à 0,97, les deux variables se substituent presque exactement l'une à l'autre. Après le retrait des pays influents, le critère BIC retient désormais le logarithme du PIB par habitant à la place de l'IDH. Comme précédemment, le test ANOVA entre le modèle BIC et le modèle AIC rejette H0 ($p = 0{,}039$), mais l'ajout de l'indicatrice `Q4` ($p = 0{,}025$) suffit à rendre non significatif l'écart avec le modèle AIC ($p = 0{,}167$) et avec le modèle complet ($p = 0{,}223$).
 
 Le tableau récapitulatif suivant compare l'évolution de nos modèles principaux et met face à face, sur les 132 pays, la spécification finale retenue avec le logarithme du PIB par habitant et sa variante alternative utilisant l'IDH.
 
@@ -615,13 +616,12 @@ Les résultats confirment notre intuition : dans le modèle complet, les VIF du 
 
 Nous vérifions ensuite les hypothèses portant sur les résidus $\hat{\varepsilon}_i$ de notre modèle final : la moyenne nulle (attendue pour un modèle avec constante) et la normalité, nécessaire pour que les tests de Student et de Fisher soient exacts à distance finie.
 
-```{r, echo=FALSE}
-
-par(mfrow = c(1, 2))
-plot(mod_BIC_Q4_clean, which = 1, main = "Résidus vs valeurs ajustées")
-plot(mod_BIC_Q4_clean, which = 2, main = "QQ-plot des résidus")
-par(mfrow = c(1, 1))
-
+```{r fig-residus, echo=FALSE}
+par(mfrow = c(1, 2), oma = c(0, 0, 2.5, 0))
+plot(mod_BIC_Q4_clean, which = 1, main = "Résidus vs valeurs ajustées",sub.caption = "")
+plot(mod_BIC_Q4_clean, which = 2, main = "QQ-plot des résidus", sub.caption = "")
+mtext("Figure 7 : Analyse des résidus du modèle final (132 pays)", outer = TRUE, cex = 1.1, font = 2)
+par(mfrow = c(1, 1), oma = c(0, 0, 0, 0))
 ```
 
 ```{r, echo=FALSE, include=FALSE}
@@ -647,8 +647,8 @@ Nous vérifions maintenant l'hypothèse d'homoscédasticité, c'est-à-dire que 
 - Le test de Breusch-Pagan, qui vérifie si le carré des résidus dépend linéairement des variables explicatives du modèle.
 - Le test de White qui est plus général et régresse le carré des résidus sur les variables explicatives, leurs carrés et leurs effets croisés afin de détecter des formes non linéaires d'hétéroscédasticité.
 
-```{r, echo=FALSE}
-plot(mod_BIC_Q4_clean, which = 3, main = "Scale-Location (homoscédasticité)")
+```{r fig-scale-location, echo=FALSE}
+plot(mod_BIC_Q4_clean, which = 3, main = "Figure 8 : Scale-Location (homoscédasticité)")
 ```
 
 ```{r hetero-tests, echo=FALSE, include=FALSE}
@@ -674,8 +674,8 @@ bptest(mod_BIC_Q4, varformula = form_white_139, data = data, studentize = TRUE)
 
 Sur le graphique la courbe de tendance reste globalement plate sans augmentation marquée de la dispersion des résidus. Les deux tests formels aboutissent à la même conclusion :
 
-- Test de Breusch-Pagan : $BP_{obs} = 3{,}73$ avec une p-value de $0{,}444 > 0{,}05$. Nous ne rejetons pas $H_0$ au seuil de 5 %, ce qui indique l'absence de lien linéaire significatif entre les variables explicatives et la variance des résidus.
-- Test de White : $W_{obs} = 9{,}80$ avec une p-value de $0{,}710 > 0{,}05$. Nous ne rejetons pas non plus $H_0$ au seuil de 5 %, ce qui suggère que la variance des résidus ne dépend pas non plus de formes quadratiques ou d'interactions entre les variables explicatives.
+- Test de Breusch-Pagan : $BP_{obs} = 3{,}73$ avec une p-value de $0{,}444 > 0{,}05$. Nous ne rejetons pas H0 au seuil de 5 %, ce qui indique l'absence de lien linéaire significatif entre les variables explicatives et la variance des résidus.
+- Test de White : $W_{obs} = 9{,}80$ avec une p-value de $0{,}710 > 0{,}05$. Nous ne rejetons pas non plus H0 au seuil de 5 %, ce qui suggère que la variance des résidus ne dépend pas non plus de formes quadratiques ou d'interactions entre les variables explicatives.
 
 Nous remarquons que même avant le retrait des 7 pays influents, l'homoscédasticité n'était pas rejetée au seuil de 5 % (p-value de $0{,}0924$ pour Breusch-Pagan et de $0{,}539$ pour White). Le retrait des pays extrêmes a par contre permis de stabiliser encore davantage la variance des erreurs.
 
@@ -832,9 +832,9 @@ stargazer(
 La comparaison des deux groupes met en évidence un contraste économique intéressant. Dans le groupe des 33 pays les plus pauvres, le bonheur est significativement lié aux conditions matérielles. Le logarithme du PIB par habitant ($\hat{\beta} = 0{,}740$, $p = 0{,}002$) et le taux de chômage ($\hat{\beta} = -0{,}052$, $p = 0{,}036$) sont significatifs, alors que l'indice de libertés ne l'est pas ($p = 0{,}861$). À l'inverse dans le groupe des 33 pays les plus riches le taux de chômage perd sa significativité ($p = 0{,}821$), ce qui peut refléter le rôle amortisseur de la protection sociale évoqué par Di Tella et al. (2003), tandis que l'indice de libertés devient un facteur positif significatif ($\hat{\beta} = 0{,}176$, $p = 0{,}012$), en parallèle du revenu ($\hat{\beta} = 0{,}629$, $p = 0{,}030$).
 
 
-Pour vérifier si ces différences entre pays pauvres et pays riches sont statistiquement significatives, nous appliquons un test de Chow qui teste l'égalité des coefficients entre les deux groupes. Nous obtenons $F_{obs} = 0{,}76$ (4 et 58 degrés de liberté) avec une p-value de $0{,}559 > 0{,}05$. Nous ne rejetons donc pas $H_0$ au seuil de 5 % : il n'y a pas de changement structurel significatif entre les deux groupes. Cela s'explique par le petit nombre de pays dans chaque quartile (33 pays), qui rend les écarts plus difficiles à détecter, mais aussi par le fait que le logarithme du PIB prend déjà en compte une bonne part de la différence entre pays pauvres et pays riches. En séparant les 132 pays à la médiane du PIB par habitant (18 144 dollars, soit 66 pays de chaque côté), nous arrivons au même résultat ($F_{obs} = 0{,}85$, $p = 0{,}514$).
+Pour vérifier si ces différences entre pays pauvres et pays riches sont statistiquement significatives, nous appliquons un test de Chow qui teste l'égalité des coefficients entre les deux groupes. Nous obtenons $F_{obs} = 0{,}76$ (4 et 58 degrés de liberté) avec une p-value de $0{,}559 > 0{,}05$. Nous ne rejetons donc pas H0 au seuil de 5 % : il n'y a pas de changement structurel significatif entre les deux groupes. Cela s'explique par le petit nombre de pays dans chaque quartile (33 pays), qui rend les écarts plus difficiles à détecter, mais aussi par le fait que le logarithme du PIB prend déjà en compte une bonne part de la différence entre pays pauvres et pays riches. En séparant les 132 pays à la médiane du PIB par habitant (18 144 dollars, soit 66 pays de chaque côté), nous arrivons au même résultat ($F_{obs} = 0{,}85$, $p = 0{,}514$).
 
-Nous avons fait le même test selon le profil migratoire, en comparant les 35 pays du quartile Q4 aux 97 autres pays. Quand nous testons ensemble la constante et les pentes, nous restons juste au-dessus du seuil de 5 % ($F_{obs} = 2{,}37$, $p = 0{,}056$). Quand l'indicatrice Q4 est ajoutée au modèle, le test sur les pentes seules ne rejette pas non plus $H_0$ ($F_{obs} = 1{,}41$, $p = 0{,}242$). Ajouter simplement la variable Q4 dans notre modèle final suffit donc à prendre en compte l'écart de niveau de ce groupe.
+Nous avons fait le même test selon le profil migratoire, en comparant les 35 pays du quartile Q4 aux 97 autres pays. Quand nous testons ensemble la constante et les pentes, nous restons juste au-dessus du seuil de 5 % ($F_{obs} = 2{,}37$, $p = 0{,}056$). Quand l'indicatrice Q4 est ajoutée au modèle, le test sur les pentes seules ne rejette pas non plus H0 ($F_{obs} = 1{,}41$, $p = 0{,}242$). Ajouter simplement la variable Q4 dans notre modèle final suffit donc à prendre en compte l'écart de niveau de ce groupe.
 
 ### Effets croisés
 
@@ -890,7 +890,7 @@ ggplot(data_suic, aes(x = bonheur, y = Suicide_taux_100k)) +
   geom_point(color = "steelblue", alpha = 0.75) +
   geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
   labs(
-    title = "Figure 6 : Taux brut de mortalité par suicide et score de bonheur (132 pays)",
+    title = "Figure 9 : Taux brut de mortalité par suicide et score de bonheur (132 pays)",
     x = "Score de bonheur (échelle de Cantril)",
     y = "Taux de suicide (pour 100 000 habitants)"
   ) +
@@ -910,7 +910,7 @@ stargazer(
 )
 ```
 
-À première vue, la Figure 6 et la régression simple donnent un résultat surprenant : le lien brut entre bonheur et taux de suicide est positif et significatif ($r = 0{,}26$, $\hat{\beta} = 1{,}447$, $p = 0{,}003$), même si le modèle explique très peu la variabilité du suicide ($R^2$ ajusté de 0,058). Plusieurs pays riches et plutôt bien notés sur le bonheur ont en effet des taux de suicide élevés, comme la Corée du Sud (27,5 pour 100 000 habitants), l'Uruguay (24,8) ou la Lituanie (22,1). À l'inverse, certains pays moins bien classés en bonheur déclarent des taux très bas (moins de 1,3 en Jordanie, en Égypte ou en Indonésie).
+À première vue, la Figure 9 et la régression simple donnent un résultat surprenant : le lien brut entre bonheur et taux de suicide est positif et significatif ($r = 0{,}26$, $\hat{\beta} = 1{,}447$, $p = 0{,}003$), même si le modèle explique très peu la variabilité du suicide ($R^2$ ajusté de 0,058). Plusieurs pays riches et plutôt bien notés sur le bonheur ont en effet des taux de suicide élevés, comme la Corée du Sud (27,5 pour 100 000 habitants), l'Uruguay (24,8) ou la Lituanie (22,1). À l'inverse, certains pays moins bien classés en bonheur déclarent des taux très bas (moins de 1,3 en Jordanie, en Égypte ou en Indonésie).
 
 En ajoutant les variables de contrôle de notre modèle principal (deuxième colonne), le résultat change : le coefficient du bonheur devient négatif ($\hat{\beta} = -0{,}993$), dans le sens attendu, mais il n'est pas significatif ($p = 0{,}281$ en MCO et $p = 0{,}258$ avec la correction de White). Par contre, l'indice de libertés reste fortement positif ($\hat{\beta} = 1{,}734$, $p < 0{,}001$) et le logarithme du PIB n'est significatif qu'au seuil de 10 % ($p = 0{,}080$).
 
