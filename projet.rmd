@@ -947,10 +947,10 @@ De plus, l'étude repose sur une photographie prise sur une seule année marqué
 
 ## Références bibliographiques
 
+- Cour et TD de Madame Veronique Thelen
 - Di Tella, R., MacCulloch, R. J., & Oswald, A. J. (2003). *The Macroeconomics of Happiness*. Review of Economics and Statistics, 85(4), 809-827.
 - Helliwell, J. F. et al. (2026). *World Happiness Report 2026* (chapitre 2). Wellbeing Research Centre, University of Oxford. <https://doi.org/10.18724/whr-db0f-2b39>
 - Senik, C. (2014). *L'Économie du bonheur*. Éditions du Seuil / La République des idées.
-
 
 ## Sources des données
 
